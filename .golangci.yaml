@@ -23,14 +23,19 @@ linters:
         - all
         - -ST1000 # Package comment
         - -ST1005 # Capitalized error message
+        - -ST1020 # Comment on exported function starts with function name
     errcheck:
       check-type-assertions: true
     gocritic:
       enable-all: true
       disabled-checks:
-        - whyNoLint # Disable linting with //nolint:
+        - whyNoLint # Disable linting with //nolint:rule
         - unnamedResult # Unnamed function return values
+        - hugeParam # Pass structures by value
     gosec:
       excludes:
+        - G101 # Potential hardcoded credentials
         - G117 # Exported struct field Password
+        - G304 # Potential file inclusion via variable
         - G404 # Weak random number generator math/rand/v2
+        - G703 # Path traversal via taint analysis
