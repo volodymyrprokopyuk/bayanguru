@@ -4,32 +4,28 @@ pieces:
   # IIDBF2021, lcs: cpr
   - { id: 1737, tit: "Диби-диби", sub: ukrfs,
       arr: О. Бубнов, art: hrm, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: flk, gnr: chd, ton: dmj, frm: [vo2, in3, cr5], bss: stb,
-      lvl: elb, ens: vc1 }
+      org: ukr, sty: flk, gnr: chd, ton: dmj, frm: [vo2, in3, cr5], bss: stb, lvl: elb, ens: vc1 }
   - { id: pd1j, tit: Калачі,
       com: А. Філіпенко, aut: Г. Демченко, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: cus, gnr: chd, ton: dmj, frm: [in3, cr5], bss: stb,
-      lvl: elb, ens: vc1 }
+      org: ukr, sty: cus, gnr: chd, ton: dmj, frm: [in3, cr5], bss: stb, lvl: elb, ens: vc1 }
   - { id: 6swu, tit: Скакалочка,
       com: А. Філіпенко, aut: Т. Волгіна, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: cus, gnr: chd, ton: [besmj, gmi], frm: cr5, bss: stb,
-      lvl: elb, ens: vc1 }
+      org: ukr, sty: cus, gnr: chd, ton: [besmj, gmi], frm: cr5, bss: stb, lvl: elb, ens: vc1 }
   - { id: onsj, tit: "Хлопці, хлопці!",
       com: Ф. Колеса, arr: О. Бубнов, aut: Б. Лепкий, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: cus, gnr: chd, ton: cmj, frm: [var, in3, cr5], bss: stb,
-      lvl: elb, ens: vc1 }
+      org: ukr, sty: cus, gnr: chd, ton: cmj, frm: [var, in3, cr5], bss: stb, lvl: elb, ens: vc1 }
   - { id: tjzc, tit: Пісня про школу,
       com: М. Дремлюга, aut: Т. Масенко, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: cus, gnr: chd, ton: eesmj, frm: mel, bss: stb,
-      lvl: ela, ens: vc1 }
+      org: ukr, sty: cus, gnr: chd, ton: eesmj, frm: mel, bss: stb, lvl: ela, ens: vc1 }
   - { id: kddy, tit: Два півники,
       arr: Г. Компанієць, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: flk, gnr: chd, ton: eesmj, frm: [in3, cr5, acc], bss: stb,
-      lvl: elb, ens: vc1 }
+      org: ukr, sty: flk, gnr: chd, ton: eesmj, frm: [in3, cr5, acc], bss: stb, lvl: elb, ens: vc1 }
   - { id: gzmy, tit: "Вишеньки-черешеньки",
       com: Я. Степовий, aut: Л. Українка, src: IIDBF2021, lcs: cpr,
-      org: ukr, sty: cus, gnr: chd, ton: dmj, frm: in3, bss: stb,
-      lvl: ela, ens: vc1 }
+      org: ukr, sty: cus, gnr: chd, ton: dmj, frm: in3, bss: stb, lvl: ela, ens: vc1 }
+  - { id: dlpj, tit: "Ой хто, хто Миколая любить",
+      src: IIDBF2021, lcs: cpr,
+      org: ukr, sty: flk, gnr: sng, ton: fmj, frm: [in3, cr5], bss: pub, lvl: elb }
   # OZGGP1993
   - { id: igzh, tit: "Не щебечи, соловейко",
       com: М. Глінка, arr: Ю. Щуровський, aut: В. Забіла, src: OZGGP1993,
