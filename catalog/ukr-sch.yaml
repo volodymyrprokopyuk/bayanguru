@@ -9,10 +9,9 @@ pieces:
       arr: А. Онегин, src: BSO1981,
       org: ukr, sty: flk, gnr: dnc, ton: ami, frm: [var, tu5, tu6, rep, acc, tri, cad], bss: stb, lvl: elb }
   # BSO1986
-  # p. 39
-  # - { id: 5n4c, tit: Дитячий валсь, sub: 'із збірника \"Гусельки\"',
-  #     src: BSO1986,
-  #     org: ukr, sty: cus, gnr: vls, ton: dmi, frm: mel, bss: stb, lvl: elb }
+  - { id: 5n4c, tit: Дитячий вальс, sub: 'із збірника \"Гусельки\"',
+      src: BSO1986,
+      org: ukr, sty: cus, gnr: vls, ton: dmi, frm: mel, bss: stb, lvl: elb }
   # PBS1AG1970
   # p. 18
   # - { id: 85s4, tit: На жовтневе свято,
