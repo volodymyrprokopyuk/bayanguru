@@ -20,5 +20,12 @@
   \key d \minor
   \partial 2 { r4 r | }
   d=4(-\stBass dm!) dm-. | a( d@m!) dm4-. | d_\aSim dm! dm |
+  a=,4( d@m!) dm4-. | d dm! dm | f, d@m! dm4 |
+  \rep 3 { e'=4 a@7! a74 | a,=,4 a7! a7 | }
+  cis=4 a@7! a74 | a a7! a7 | d dm! dm | dm! r r |
+  \rep 2 { g,=,4 gm! gm | } | f d@m! dm4 | d' dm! dm |
+  e=4 a@7! a74 | cis a@7! a74 | d dm! dm | dm! r r |
+  \rep 2 { g,=,4 gm! gm | } \rep 2 { a=,4 d@m! dm4 | }
+  \rep 2 { a=,4 a7! a7 | } | d a f=, | d+dm! r %
 }
 {{ end }}
