@@ -16,10 +16,9 @@ pieces:
   - { id: 85s4, tit: На жовтневе свято,
       com: А. Штогаренко, src: PBS1AG1970,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  # p. 26
-  # - { id: v30f, tit: Пісня про великого Леніна,
-  #     com: А. Філіпенко, src: PBS1AG1970,
-  #     org: ukr, sty: cus, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
+  - { id: v30f, tit: Пісня про великого Леніна,
+      com: А. Філіпенко, src: PBS1AG1970,
+      org: ukr, sty: cus, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
   # p. 50
   # - { id: xsrx, tit: Ой єсть в лісі калина, sub: ukrfs,
   #     src: PBS1AG1970,
