@@ -13,10 +13,9 @@ pieces:
       src: BSO1986,
       org: ukr, sty: cus, gnr: vls, ton: dmi, frm: mel, bss: stb, lvl: elb }
   # PBS1AG1970
-  # p. 18
-  # - { id: 85s4, tit: На жовтневе свято,
-  #     com: А. Штогаренко, src: PBS1AG1970,
-  #     org: ukr, sty: cus, gnr: pie, ton: cmj, frm: mel, bss: stb, lvl: ela }
+  - { id: 85s4, tit: На жовтневе свято,
+      com: А. Штогаренко, src: PBS1AG1970,
+      org: ukr, sty: cus, gnr: pie, ton: cmj, frm: mel, bss: stb, lvl: ela }
   # p. 26
   # - { id: v30f, tit: Пісня про великого Леніна,
   #     com: А. Філіпенко, src: PBS1AG1970,
