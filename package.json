@@ -3,6 +3,6 @@
     "@tailwindcss/cli": "^4.3.5",
     "html-validate": "^9.7.2",
     "tailwindcss": "^4.3.5",
-    "wrangler": "^4.171.0"
+    "wrangler": "^4.174.0"
   }
 }
