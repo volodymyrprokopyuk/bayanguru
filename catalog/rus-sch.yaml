@@ -67,10 +67,9 @@ pieces:
   - { id: 5xwm, tit: Грустная песенка,
       com: Д. Львов-Компанеец, src: PBS1AG1970,
       org: rus, sty: cus, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: elb }
-  # p. 32
-  # - { id: c31x, tit: Песня о Ленине,
-  #     com: А. Новиков, src: PBS1AG1970,
-  #     org: rus, sty: cus, gnr: sng, ton: fmj, frm: in3, bss: stb, lvl: elb }
+  - { id: c31x, tit: Песня о Ленине,
+      com: А. Новиков, src: PBS1AG1970,
+      org: rus, sty: cus, gnr: sng, ton: fmj, frm: in3, bss: stb, lvl: elb }
   # p. 47
   # - { id: 3vsi, tit: "Заплетися, плетень", sub: rusfs,
   #     src: PBS1AG1970,
