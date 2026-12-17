@@ -64,10 +64,9 @@ pieces:
   - { id: pvbh, tit: Отдавали молоду, sub: rusfs,
       src: PBS1AG1970,
       org: rus, sty: flk, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: ela }
-  # p. 30
-  # - { id: pvbh, tit: Грустная песенка,
-  #     com: Д. Львов-Компанеец, src: PBS1AG1970,
-  #     org: rus, sty: cus, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: elb }
+  - { id: 5xwm, tit: Грустная песенка,
+      com: Д. Львов-Компанеец, src: PBS1AG1970,
+      org: rus, sty: cus, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: elb }
   # p. 32
   # - { id: c31x, tit: Песня о Ленине,
   #     com: А. Новиков, src: PBS1AG1970,
