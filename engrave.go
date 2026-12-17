@@ -3,7 +3,6 @@ package bayanguru
 import (
 	"context"
 	"fmt"
-	"text/template"
 	"io"
 	"os"
 	"os/exec"
@@ -11,6 +10,7 @@ import (
 	"runtime"
 	"strings"
 	"sync"
+	"text/template"
 
 	pdf "github.com/pdfcpu/pdfcpu/pkg/api"
 	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model"
@@ -405,19 +405,32 @@ func engravePieces(pieces []*Piece, ec *engraveCommand) error {
 }
 
 func engrave (ec *engraveCommand) error {
+  // Pieces read
   pieces, err := readPieces(ec.catalog)
   if err != nil {
     return err
   }
+  // Piece initialize
   if ec.initPiece {
-    return initPiece(pieces[ec.ids[0]])
+    piece, exist := pieces[ec.ids[0]]
+    if !exist {
+      return fmt.Errorf("%s: piece not found", ec.ids[0])
+    }
+    return initPiece(piece)
   }
+  // Piece lyrics initialize
   if ec.initLyrics {
-    return initLyrics(pieces[ec.ids[0]])
+    piece, exist := pieces[ec.ids[0]]
+    if !exist {
+      return fmt.Errorf("%s: piece not found", ec.ids[0])
+    }
+    return initLyrics(piece)
   }
+  // Books engrave
   // if ec.engraveBook {
   //   return engraveBooks(books, ec)
   // }
+  // Pieces filter
   ps := []*Piece{}
   for _, id := range ec.ids {
     piece, exists := pieces[id]
@@ -426,5 +439,6 @@ func engrave (ec *engraveCommand) error {
     }
     ps = append(ps, piece)
   }
+  // Pieces engrave
   return engravePieces(ps, ec)
 }
