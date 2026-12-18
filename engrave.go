@@ -17,7 +17,7 @@ import (
 	"github.com/volodymyrprokopyuk/bayanguru/cli/catalog"
 )
 
-type engraveCommand struct {
+type engraveOpt struct {
   catalog string
   engraveBook bool
   initPiece bool
@@ -168,7 +168,7 @@ func optimizeScore(w io.Writer, scoreFile string) error {
 }
 
 func templateLyrics(
-  tpl *template.Template, piece *Piece, ec *engraveCommand,
+  tpl *template.Template, piece *Piece,
 ) error {
   if piece.LyricsFile != "" && tpl.Lookup(piece.LyricsFile) == nil {
     lyricsFile := filepath.Join(SourceDir, "lyrics", piece.LyricsFile)
@@ -181,16 +181,16 @@ func templateLyrics(
 }
 
 func templatePiece(
-  tpl *template.Template, piece *Piece, ec *engraveCommand,
+  tpl *template.Template, piece *Piece, opt *engraveOpt,
 ) error {
-  piece.Meta = ec.includeMeta
+  piece.Meta = opt.includeMeta
   pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
   _, err := tpl.ParseFiles(pieceFile)
   if err != nil {
     return err
   }
-  if !ec.excludeLyrics {
-    err = templateLyrics(tpl, piece, ec)
+  if !opt.excludeLyrics {
+    err = templateLyrics(tpl, piece)
     if err != nil {
       return err
     }
@@ -210,7 +210,7 @@ func templatePiece(
       return err
     }
     piece.LeftHand = stradella(w.String())
-    if !ec.excludeLyrics && piece.LyricsFile != "" {
+    if !opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
       err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
       if err != nil {
@@ -262,7 +262,7 @@ func templatePiece(
       return err
     }
     piece.LeftHand = stradella(w.String())
-    if !ec.excludeLyrics && piece.LyricsFile != "" {
+    if !opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
       err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
       if err != nil {
@@ -295,7 +295,7 @@ func templatePiece(
       return err
     }
     piece.LeftHand = stradella(w.String())
-    if ec.excludeLyrics && piece.LyricsFile != "" {
+    if opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
       err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
       if err != nil {
@@ -308,10 +308,10 @@ func templatePiece(
 }
 
 func engravePiece(
-  w io.Writer, tplPool *sync.Pool, piece *Piece, ec *engraveCommand,
+  w io.Writer, tplPool *sync.Pool, piece *Piece, opt *engraveOpt,
 ) error {
   piece.print(w)
-  if ec.lint {
+  if opt.lint {
     err := lintPiece(w, piece)
     if err != nil {
       return err
@@ -319,7 +319,7 @@ func engravePiece(
   }
   tpl := tplPool.Get().(*template.Template) //nolint:errcheck,gocritic
   defer tplPool.Put(tpl)
-  err := templatePiece(tpl, piece, ec)
+  err := templatePiece(tpl, piece, opt)
   if err != nil {
     return err
   }
@@ -332,7 +332,7 @@ func engravePiece(
   if err != nil {
     return err
   }
-  if ec.optimize {
+  if opt.optimize {
     err := optimizeScore(w, piece.File)
     if err != nil {
       return err
@@ -344,7 +344,7 @@ func engravePiece(
 func fanOutEngravePieces(
   ctx context.Context, wg *sync.WaitGroup,
   chPieces <-chan *Piece, chErrors chan<- error,
-  tplPool *sync.Pool, ec *engraveCommand,
+  tplPool *sync.Pool, opt *engraveOpt,
 ) {
   defer wg.Done()
   var w strings.Builder
@@ -357,7 +357,7 @@ func fanOutEngravePieces(
         return
       }
       w.Reset()
-      err := engravePiece(&w, tplPool, piece, ec)
+      err := engravePiece(&w, tplPool, piece, opt)
       fmt.Print(w.String())
       if err != nil {
         chErrors <- err
@@ -367,7 +367,7 @@ func fanOutEngravePieces(
   }
 }
 
-func engravePieces(pieces []*Piece, ec *engraveCommand) error {
+func engravePieces(pieces []*Piece, opt *engraveOpt) error {
   tplPool, err := templatePool("piece.ly")
   if err != nil {
     return err
@@ -388,7 +388,7 @@ func engravePieces(pieces []*Piece, ec *engraveCommand) error {
   var wg sync.WaitGroup
   for range n {
     wg.Add(1)
-    go fanOutEngravePieces(ctx, &wg, chPieces, chErrors, tplPool, ec)
+    go fanOutEngravePieces(ctx, &wg, chPieces, chErrors, tplPool, opt)
   }
   pieces: for _, piece := range pieces {
     select {
@@ -404,35 +404,35 @@ func engravePieces(pieces []*Piece, ec *engraveCommand) error {
   return err
 }
 
-func engrave (ec *engraveCommand) error {
+func engrave (opt *engraveOpt) error {
   // Pieces read
-  pieces, err := readPieces(ec.catalog)
+  pieces, err := readPieces(opt.catalog)
   if err != nil {
     return err
   }
   // Piece initialize
-  if ec.initPiece {
-    piece, exist := pieces[ec.ids[0]]
+  if opt.initPiece {
+    piece, exist := pieces[opt.ids[0]]
     if !exist {
-      return fmt.Errorf("%s: piece not found", ec.ids[0])
+      return fmt.Errorf("%s: piece not found", opt.ids[0])
     }
     return initPiece(piece)
   }
   // Piece lyrics initialize
-  if ec.initLyrics {
-    piece, exist := pieces[ec.ids[0]]
+  if opt.initLyrics {
+    piece, exist := pieces[opt.ids[0]]
     if !exist {
-      return fmt.Errorf("%s: piece not found", ec.ids[0])
+      return fmt.Errorf("%s: piece not found", opt.ids[0])
     }
     return initLyrics(piece)
   }
   // Books engrave
-  // if ec.engraveBook {
-  //   return engraveBooks(books, ec)
+  // if opt.engraveBook {
+  //   return engraveBooks(books, opt)
   // }
   // Pieces filter
   ps := []*Piece{}
-  for _, id := range ec.ids {
+  for _, id := range opt.ids {
     piece, exists := pieces[id]
     if !exists {
       return fmt.Errorf("%s: not in catalog", id)
@@ -440,5 +440,5 @@ func engrave (ec *engraveCommand) error {
     ps = append(ps, piece)
   }
   // Pieces engrave
-  return engravePieces(ps, ec)
+  return engravePieces(ps, opt)
 }

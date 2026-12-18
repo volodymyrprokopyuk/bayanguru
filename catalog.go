@@ -10,15 +10,6 @@ import (
 	"go.yaml.in/yaml/v3"
 )
 
-const (
-  CatalogDir = "catalog"
-  SourceDir = "source"
-  PieceDir = "piece"
-  BookDir = "book"
-  BookFile = "book.yaml"
-  PlayedFile = ".played"
-)
-
 func listCatalogFiles(query string) ([]string, error) {
   entries, err := os.ReadDir(CatalogDir)
   if err != nil {

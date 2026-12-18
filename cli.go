@@ -7,6 +7,15 @@ import (
 	"github.com/urfave/cli/v3"
 )
 
+const (
+  CatalogDir = "catalog"
+  SourceDir = "source"
+  PieceDir = "piece"
+  BookDir = "book"
+  BookFile = "book.yaml"
+  PlayedFile = ".played"
+)
+
 var queries = map[string]string{
   "tit": "piece title",
   "com": "piece composer",
@@ -24,7 +33,7 @@ var queries = map[string]string{
   "ens": "piece ensemble",
 }
 
-func cmdQueries(cmd *cli.Command) (map[string]string, error) {
+func buildQueries(cmd *cli.Command) (map[string]string, error) {
   qs := map[string]string{}
   for name := range queries {
     query := cmd.String(name)
@@ -46,15 +55,15 @@ func engraveAction(ctx context.Context, cmd *cli.Command) error {
   lint := cmd.Bool("lint")
   optimize := cmd.Bool("optimize")
   ids := cmd.Args().Slice()
-  // Command check
+  // Options check
   if initPiece && len(ids) != 1 {
     return errors.New("single id is required")
   }
   if initLyrics && len(ids) != 1 {
     return errors.New("single id is required")
   }
-  // Command create
-  ec := &engraveCommand{
+  // Options create
+  opt := &engraveOpt{
     catalog: catalog,
     engraveBook: engraveBook,
     initPiece: initPiece,
@@ -65,8 +74,8 @@ func engraveAction(ctx context.Context, cmd *cli.Command) error {
     optimize: optimize,
     ids: ids,
   }
-  // Engrave pieces or books
-  return engrave(ec)
+  // Pieces engrave
+  return engrave(opt)
 }
 
 func engraveCmd() *cli.Command {
@@ -124,6 +133,55 @@ func engraveCmd() *cli.Command {
   return cmd
 }
 
+func playAction(ctx context.Context, cmd *cli.Command) error {
+  // Options read
+  sort := cmd.String("sort")
+  list := cmd.Bool("list")
+  // Options create
+  opt := &playOpt{
+    ids: cmd.Args().Slice(),
+    sort: sort,
+    list: list,
+  }
+  // Queries build
+  qs, err := buildQueries(cmd)
+  if err != nil {
+    return err
+  }
+  opt.queries = qs
+  // Pieces play
+  return play(opt)
+}
+
+func playCmd() *cli.Command {
+  cmd := &cli.Command{
+    Name: "play",
+    Usage: "Play pieces from catalog",
+    Description: "Play command searches, lists, and plays pieces",
+    ArgsUsage:
+`
+   bayanguru play pieces... [--query...] [--sort tit|com|lvl|rnd] [--list]`,
+    Action: playAction,
+  }
+  cmd.Flags = []cli.Flag{
+    &cli.StringFlag{
+      Name: "sort",
+      Usage: "sort or randomize pieces",
+      Aliases: []string{"s"},
+    },
+    &cli.BoolFlag{
+      Name: "list",
+      Usage: "list pieces without playing",
+      Aliases: []string{"l"},
+    },
+  }
+  for name, usage := range queries {
+    flag := &cli.StringFlag{Name: name, Usage: usage}
+    cmd.Flags = append(cmd.Flags, flag)
+  }
+  return cmd
+}
+
 func BayanguruCmd() *cli.Command{
   cmd := &cli.Command{
     Name: "bayanguru",
@@ -138,7 +196,7 @@ lyrics, and books on the web`,
     Version: "rolling release",
     UseShortOptionHandling: true,
     Commands: []*cli.Command{
-      engraveCmd(), // playCmd(), publishCmd(),
+      engraveCmd(), playCmd(), // publishCmd(),
     },
   }
   return cmd
