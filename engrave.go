@@ -14,7 +14,6 @@ import (
 
 	pdf "github.com/pdfcpu/pdfcpu/pkg/api"
 	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model"
-	"github.com/volodymyrprokopyuk/bayanguru/cli/catalog"
 )
 
 type engraveOpt struct {
@@ -75,9 +74,7 @@ func initPiece(piece *Piece) error {
   if err != nil {
     return err
   }
-  fmt.Printf(
-    "%s %s\n", catalog.BlueTit("init"), catalog.BlueSub("%s", pieceFile),
-  )
+  fmt.Printf("%s %s\n", Blue("init"), BlueLight("%s", pieceFile))
   return nil
 }
 
@@ -92,9 +89,7 @@ func initLyrics(piece *Piece) error {
   if err != nil {
     return err
   }
-  fmt.Printf(
-    "%s %s\n", catalog.BlueTit("init"), catalog.BlueSub("%s", lyrFile),
-  )
+  fmt.Printf("%s %s\n", Blue("init"), BlueLight("%s", lyrFile))
   return nil
 }
 
@@ -145,9 +140,7 @@ func templatePool(targetFile string) (*sync.Pool, error) {
 func engraveScore(w io.Writer, score, scoreFile string) error {
   scorePDF := filepath.Join(PieceDir, scoreFile)
   _, _ = fmt.Fprintf(
-    w, "%s %s\n",
-    catalog.BlueTit("engrave"), catalog.BlueSub("%s.pdf", scorePDF),
-  )
+    w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", scorePDF))
   lyCmd := exec.Command( //nolint:gosec,gocritic
     "lilypond", "-d", "backend=cairo", "-l", "WARN", "-f", "pdf", "-o", scorePDF, "-",
   )
@@ -162,7 +155,7 @@ var pdfCfg = model.NewDefaultConfiguration()
 func optimizeScore(w io.Writer, scoreFile string) error {
   scorePDF := filepath.Join(PieceDir, scoreFile + ".pdf")
   _, _ = fmt.Fprintf(
-    w, "%s %s\n", catalog.BlueTit("optimize"), catalog.BlueSub("%s", scorePDF),
+    w, "%s %s\n", Blue("optimize"), BlueLight("%s", scorePDF),
   )
   return pdf.OptimizeFile(context.Background(), scorePDF, scorePDF, pdfCfg, nil)
 }

@@ -7,7 +7,6 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/volodymyrprokopyuk/bayanguru/cli/catalog"
 	"go.yaml.in/yaml/v3"
 )
 
@@ -258,15 +257,15 @@ func (p *Piece) print(w io.Writer) {
   spaceLen := 53 - titLen - comLen
   _, _ = fmt.Fprintf(
     w, "%s %s %s %s %s %s %s %s %s\n",
-    catalog.GreenTit("%s", p.ID),
-    catalog.YellowTit("%s", tit),
+    Green("%s", p.ID),
+    Yellow("%s", tit),
     strings.Repeat(" ", spaceLen),
-    catalog.BlueTit("%s", com),
-    catalog.YellowSub("%s", p.Org),
-    catalog.GreenSub("%s", p.Sty),
-    catalog.GreenSub("%s", p.Gnr),
-    catalog.RedSub("%s", bass(p.Bss)),
-    catalog.BlueSub("%s", p.Lvl),
+    Blue("%s", com),
+    YellowLight("%s", p.Org),
+    GreenLight("%s", p.Sty),
+    GreenLight("%s", p.Gnr),
+    RedLight("%s", bass(p.Bss)),
+    BlueLight("%s", p.Lvl),
   )
 }
 

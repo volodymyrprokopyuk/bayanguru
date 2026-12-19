@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/gookit/color v1.6.3
 	github.com/pdfcpu/pdfcpu v0.16.4
-	github.com/urfave/cli/v3 v3.15.2
+	github.com/urfave/cli/v3 v3.16.0
 	github.com/yuin/goldmark v1.8.8
 	go.yaml.in/yaml/v3 v3.0.6
 	golang.org/x/text v0.45.0

@@ -8,8 +8,6 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
-
-	"github.com/volodymyrprokopyuk/bayanguru/cli/catalog"
 )
 
 type lyLine struct {
@@ -263,12 +261,11 @@ func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
 }
 
 func printErrors(w io.Writer, title string, errors []lyLine) {
-  _, _ = fmt.Fprintf(w, "%s\n", catalog.YellowSub("%s", title))
+  _, _ = fmt.Fprintf(w, "%s\n", YellowLight("%s", title))
   for _, error := range errors {
     err := strings.ReplaceAll(error.text, "%", "%%")
     _, _ = fmt.Fprintf(
-      w, "%s %s\n",
-      catalog.BlueSub("%3d:", error.num), catalog.RedSub("%s", err),
+      w, "%s %s\n", BlueLight("%3d:", error.num), RedLight("%s", err),
     )
   }
 }
@@ -276,8 +273,7 @@ func printErrors(w io.Writer, title string, errors []lyLine) {
 func lintPiece(w io.Writer, piece *Piece) error {
   pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
   _, _ = fmt.Fprintf(
-    w, "%s %s\n",
-    catalog.BlueTit("lint"), catalog.BlueSub("%s", pieceFile),
+    w, "%s %s\n", Blue("lint"), BlueLight("%s", pieceFile),
   )
   hasErrors := false
   lines, err := rawLines(pieceFile)
