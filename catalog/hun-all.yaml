@@ -15,4 +15,4 @@ pieces:
   # BTB1978
   - { id: lz9e, tit: "Цыганская венгерка",
       arr: А. Кисиленко, src: BTB1978,
-      org: hun, sty: flk, gnr: gyp, ton: dmi, frm: [var, in3, in6, in8, cr5, tu3, acc], bss: stb, lvl: elc }
+      org: hun, sty: flk, gnr: gyp, ton: dmi, frm: var in3 in6 in8 cr5 tu3 acc, bss: stb, lvl: elc }

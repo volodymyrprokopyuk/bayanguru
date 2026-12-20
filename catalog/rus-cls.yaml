@@ -17,13 +17,13 @@ pieces:
       org: rus, sty: flk, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
   - { id: 8fs0, tit: "На улице дождь идет", sub: rusfs,
       src: B0D1973,
-      org: rus, sty: flk, gnr: sng, ton: [cmj, ami], frm: mel, bss: stb, lvl: ela }
+      org: rus, sty: flk, gnr: sng, ton: cmj ami, frm: mel, bss: stb, lvl: ela }
   - { id: 0mdf, tit: "Колыбельная", sub: rusfs,
       src: B0D1973,
       org: rus, sty: flk, gnr: lul, ton: ami, frm: mel, bss: stb, lvl: ela }
   - { id: bspm, tit: "Белолица, круглолица", sub: rusfs,
       src: B0D1973,
-      org: rus, sty: flk, gnr: sng, ton: [cmj, ami], frm: mel, bss: stb, lvl: ela }
+      org: rus, sty: flk, gnr: sng, ton: cmj ami, frm: mel, bss: stb, lvl: ela }
   - { id: kkks, tit: "Елочка",
       com: Л. Бекман, aut: І. Нехода, src: B0D1973,
       org: rus, sty: cus, gnr: chd, ton: fmj, frm: mel, bss: stb, lvl: ela }
@@ -90,19 +90,19 @@ pieces:
   # B2AK1979
   - { id: jlp4, tit: "Марш юных пионеров",
       com: С. Дешкин, src: B2AK1979,
-      org: rus, sty: cus, gnr: mrc, ton: gmj, frm: [cr5, tu3], bss: stb, lvl: elb }
+      org: rus, sty: cus, gnr: mrc, ton: gmj, frm: cr5 tu3, bss: stb, lvl: elb }
   - { id: jquj, tit: "Ходила младешенька по борочку", sub: rusfs,
       src: B2AK1979,
-      org: rus, sty: flk, gnr: sng, ton: [cmj, ami], frm: [var, in3], bss: stb, lvl: elb }
+      org: rus, sty: flk, gnr: sng, ton: cmj ami, frm: var in3, bss: stb, lvl: elb }
   - { id: soth, tit: "Катенька", sub: rusfs,
       arr: А. Иванов, src: B2AK1979,
       org: rus, sty: flk, gnr: sng, ton: besmj, frm: cr5, bss: stb, lvl: elb }
   - { id: 2n32, tit: "Среди долины ровныя", sub: rusfs,
       src: B2AK1979,
-      org: rus, sty: flk, gnr: sng, ton: ami, frm: [in3, in6], bss: stb, lvl: elb }
+      org: rus, sty: flk, gnr: sng, ton: ami, frm: in3 in6, bss: stb, lvl: elb }
   - { id: 923n, tit: "Лирическая протяжная",
       com: Н. Речменский, src: B2AK1979,
-      org: rus, sty: cus, gnr: pie, ton: fismi, frm: [vo2, in3], bss: stb, lvl: elc }
+      org: rus, sty: cus, gnr: pie, ton: fismi, frm: vo2 in3, bss: stb, lvl: elc }
   - { id: zk1t, tit: "Щебетала пташечка",
       com: Н. Руднев, src: B2AK1979,
       org: rus, sty: flk, gnr: sng, ton: gmi, frm: vo2, bss: pub, lvl: elb }
@@ -120,21 +120,21 @@ pieces:
       org: rus, sty: cus, gnr: vls, ton: gmi, frm: dot, bss: stb, lvl: elb }
   - { id: 1hva, tit: "Как пойду я на быструю речку", sub: rusfs,
       src: B2AK1979,
-      org: rus, sty: flk, gnr: sng, ton: emi, frm: [var, in3], bss: stb, lvl: elc }
+      org: rus, sty: flk, gnr: sng, ton: emi, frm: var in3, bss: stb, lvl: elc }
   - { id: arni, tit: "Вальс",
       com: А. Грибоедов, src: B2AK1979,
-      org: rus, sty: cus, gnr: vls, ton: [emi, gmj, cmj], frm: mel, bss: stb, lvl: elb }
+      org: rus, sty: cus, gnr: vls, ton: emi gmj cmj, frm: mel, bss: stb, lvl: elb }
   # B2AK1987
   - { id: tsio, tit: "Колыбельная",
       com: Т. Хренников, arr: А. Кирюхин, art: ipr, src: B2AK1987,
       org: rus, sty: cus, gnr: lul, ton: ami, frm: mel, bss: stb, lvl: ela }
   - { id: tg2x, tit: "Ходила младешенька по борочку", sub: rusfs,
       src: B2AK1987,
-      org: rus, sty: flk, gnr: sng, ton: [cmj, ami], frm: [var, cr5], bss: stb, lvl: elc }
+      org: rus, sty: flk, gnr: sng, ton: cmj ami, frm: var cr5, bss: stb, lvl: elc }
   # SB3NU1979
   - { id: zeeh, tit: "Песня веретена", sub: stu,
       com: А. Гедике, src: SB3NU1979,
-      org: rus, sty: cus, gnr: pie, ton: [dmi, gmi], frm: [scl, in3, rep, tri], bss: [stb, pub, scl, rep, tri], lvl: elb }
+      org: rus, sty: cus, gnr: pie, ton: dmi gmi, frm: scl in3 rep tri, bss: stb pub scl rep tri, lvl: elb }
   # * Free bass
   # FBB1BZ1980
   - { id: wo9y, tit: "Кукла",
@@ -164,45 +164,45 @@ pieces:
   # FBB2BZ1981
   - { id: g7mu, tit: "Колыбельная",
       com: Т. Назарова, src: FBB2BZ1981,
-      org: rus, sty: cus, gnr: lul, ton: emi, frm: mel, bss: [frb, in3, in5], lvl: ela }
+      org: rus, sty: cus, gnr: lul, ton: emi, frm: mel, bss: frb in3 in5, lvl: ela }
   - { id: 9bl6, tit: "Веселая песенка",
       com: А. Сапалов, src: FBB2BZ1981,
       org: rus, sty: cus, gnr: sng, ton: fmj, frm: dot, bss: frb, lvl: elb }
   - { id: t67o, tit: "Песня",
       com: М. Глинка, src: FBB2BZ1981,
-      org: rus, sty: cus, gnr: sng, ton: gmi, frm: mel, bss: [frb, in3], lvl: elb }
+      org: rus, sty: cus, gnr: sng, ton: gmi, frm: mel, bss: frb in3, lvl: elb }
   - { id: twj9, tit: "Маленький канон",
       com: В. Пятигорский, src: FBB2BZ1981,
       org: rus, sty: cus, gnr: can, ton: gmi, frm: mel, bss: frb, lvl: elb }
   - { id: 2lhn, tit: "Русская хороводная",
       com: В. Подгорний, src: FBB2BZ1981,
-      org: rus, sty: cus, gnr: dnc, ton: gmi, frm: [vo2, in3], bss: [frb, vo2, in3], lvl: elb }
+      org: rus, sty: cus, gnr: dnc, ton: gmi, frm: vo2 in3, bss: frb vo2 in3, lvl: elb }
   - { id: p8u5, tit: "Танец",
       com: Ю. Филлер, src: FBB2BZ1981,
-      org: rus, sty: cus, gnr: dnc, ton: ami, frm: [in3, in6, syn], bss: [frb, syn, jmp], lvl: elb }
+      org: rus, sty: cus, gnr: dnc, ton: ami, frm: in3 in6 syn, bss: frb syn jmp, lvl: elb }
   # FBB3BZ1982
   - { id: 3hw7, tit: "Полифоническая пьеса",
       com: М. Глинка, src: FBB3BZ1982,
       org: rus, sty: cus, gnr: pie, ton: dmi, frm: mel, bss: frb, lvl: ela }
   - { id: w7lt, tit: "Ничто в полюшке не колышется", sub: rusfs,
       arr: А. Зубарев, src: FBB3BZ1982,
-      org: rus, sty: flk, gnr: sng, ton: emi, frm: [vo2, in3, syn], bss: [frb, syn], lvl: elb }
+      org: rus, sty: flk, gnr: sng, ton: emi, frm: vo2 in3 syn, bss: frb syn, lvl: elb }
   - { id: 43ui, tit: "Грезы",
       com: В. Пятигорский, src: FBB3BZ1982,
-      org: rus, sty: cus, gnr: pie, ton: gmi, frm: jmp, bss: [frb, vo2], lvl: elb }
+      org: rus, sty: cus, gnr: pie, ton: gmi, frm: jmp, bss: frb vo2, lvl: elb }
   # FBB4BZ1983
   - { id: tyyk, tit: "Бурре",
       com: И. Шестириков, src: FBB4BZ1983,
       org: rus, sty: cus, gnr: pie, ton: emi, frm: mel, bss: frb, lvl: elb }
   - { id: w2hd, tit: "На ярмарке",
       com: В. Пятигорский, src: FBB4BZ1983,
-      org: rus, sty: cus, gnr: pie, ton: cmj, frm: [var, in6], bss: [frb, in3, cr5], lvl: elb }
+      org: rus, sty: cus, gnr: pie, ton: cmj, frm: var in6, bss: frb in3 cr5, lvl: elb }
   - { id: 346l, tit: "Не кукуй, кукушечка", sub: rusfs,
       arr: Е. Дербенко, src: FBB4BZ1983,
-      org: rus, sty: flk, gnr: sng, ton: dmi, frm: [vo2, syn], bss: frb, lvl: elb }
+      org: rus, sty: flk, gnr: sng, ton: dmi, frm: vo2 syn, bss: frb, lvl: elb }
   - { id: tv69, tit: "За горою у колодца", sub: rusfs,
       arr: С. Булатов, src: FBB4BZ1983,
       org: rus, sty: flk, gnr: sng, ton: dmi, frm: vo2, bss: frb, lvl: elb }
   - { id: 43pq, tit: "Рассказ",
       com: Н. Раков, arr: Г. Стативкин, art: ipr, src: FBB4BZ1983,
-      org: rus, sty: cus, gnr: pie, ton: ami, frm: vo2, bss: [frb, vo2], lvl: elc }
+      org: rus, sty: cus, gnr: pie, ton: ami, frm: vo2, bss: frb vo2, lvl: elc }

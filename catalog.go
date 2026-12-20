@@ -17,10 +17,12 @@ func listCatalogFiles(query string) ([]string, error) {
   }
   files := []string{}
   for _, entry := range entries {
+    name := entry.Name()
     if entry.Type().IsRegular() &&
-      strings.HasSuffix(entry.Name(), ".yaml") &&
-      strings.Contains(entry.Name(), query) {
-      file := filepath.Join(CatalogDir, entry.Name())
+      strings.HasSuffix(name, ".yaml") &&
+      strings.Contains(name, query) &&
+      name != "sources.yaml" && name != BookFile {
+      file := filepath.Join(CatalogDir, name)
       files = append(files, file)
     }
   }

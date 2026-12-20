@@ -2,62 +2,62 @@ pieces:
   # UFSFBR1978
   - { id: j4o7, tit: "Гей не дивуйте, добрії люди", sub: ukrfs, # badlyr
       arr: М. Різоль, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: [in3, cr5, dot, acc], bss: stb, lvl: elb }
+      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: in3 cr5 dot acc, bss: stb, lvl: elb }
   - { id: lfc5, tit: "Ой на горі та женці жнуть", sub: ukrfs,
       arr: М. Різоль, src: UFSFBR1978,
       org: ukr, sty: flk, gnr: sng, ton: dmi, frm: in3, bss: stb, lvl: elb }
   - { id: 3g03, tit: "Засвіт встали козаченьки", sub: ukrfs,
       arr: М. Різоль, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [in3, in8, cr5], bss: [stb, pub, var], lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: in3 in8 cr5, bss: stb pub var, lvl: elc }
   - { id: nc73, tit: "Ой п'є Байда", sub: ukrfs, # badlyr
       arr: М. Лисенко, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: [in3, cr5, dot], bss: [stb, pub], lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: in3 cr5 dot, bss: stb pub, lvl: elc }
   - { id: 0hjq, tit: "Ой гук, мати, гук", sub: ukrfs,
       arr: М. Лисенко, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: cmi, frm: [vo2, in3], bss: pub, lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: cmi, frm: vo2 in3, bss: pub, lvl: elc }
   - { id: 7egi, tit: "За Сибіром сонце сходить", sub: ukrfs, # badlyr
       arr: М. Лисенко, art: hrm, src: UFSFBR1978,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: cr5, bss: pub, lvl: elc }
   - { id: 9nxg, tit: "Ой наступала та чорна хмара", sub: ukrfs,
       arr: М. Лисенко, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: ami, frm: [in3, in8, cr5], bss: pub, lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: ami, frm: in3 in8 cr5, bss: pub, lvl: elc }
   - { id: hf2g, tit: "Ой гай, мати, гай зелененький", sub: ukrfs,
       arr: М. Лисенко, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: [vo2, in3, in8, cr5], bss: pub, lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: dmi, frm: vo2 in3 in8 cr5, bss: pub, lvl: elc }
   - { id: 238r, tit: "Їхав козак на війноньку",
       com: М. Гайворонський, arr: М. Різоль, aut: М. Гайворонський, src: UFSFBR1978,
-      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: [vo2, var, in3, in8, cr5], bss: stb, lvl: elb }
+      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: vo2 var in3 in8 cr5, bss: stb, lvl: elb }
   - { id: 91gm, tit: "Там, де ятрань круто в'ється", sub: ukrfs,
       arr: М. Різоль, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in3, cr5, cr7], bss: pub, lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: vo2 in3 cr5 cr7, bss: pub, lvl: elc }
   - { id: z4ho, tit: "Ой у лузі та ще й при березі", sub: ukrfs,
       arr: М. Різоль, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [in3, cr5], bss: pub, lvl: elb }
+      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: in3 cr5, bss: pub, lvl: elb }
   - { id: yzj0, tit: "Їхав козак за Дунай",
       com: С. Климовський, arr: М. Різоль, aut: С. Климовський, src: UFSFBR1978,
-      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: [var, in3, in4, cr5], bss: stb, lvl: elb }
+      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: var in3 in4 cr5, bss: stb, lvl: elb }
   - { id: bpe3, tit: "Ой при лужку, при лужку", sub: ukrfs,
       arr: М. Різоль, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [var, in3, cr5], bss: [stb, pub, var], lvl: elb }
+      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: var in3 cr5, bss: stb pub var, lvl: elb }
   - { id: fygw, tit: "Розпрягайте, хлопці, коней",
       com: І. Негребецький, arr: М. Різоль, aut: І. Негребецький, src: UFSFBR1978,
-      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: [in3, cr5, cr7], bss: stb, lvl: elb }
+      org: ukr, sty: cus, gnr: sng, ton: gmi, frm: in3 cr5 cr7, bss: stb, lvl: elb }
   - { id: pllj, tit: "Верховино", sub: ukrfs,
       arr: М. Різоль, aut: М. Устиянович, src: UFSFBR1978,
-      org: ukr, sty: flk, gnr: sng, ton: ami, frm: [vo2, in5], bss: [stb, pub], lvl: elc }
+      org: ukr, sty: flk, gnr: sng, ton: ami, frm: vo2 in5, bss: stb pub, lvl: elc }
   # p. 21
   # - { id: xn9t, tit: "Копав, копав криниченьку", sub: ukrfs,
   #     arr: М. Різоль, src: UFSFBR1978,
-  #     org: ukr, sty: flk, gnr: sng, ton: besmj, frm: [vo2, in3, acc], bss: [stb, pub], lvl: elb }
+  #     org: ukr, sty: flk, gnr: sng, ton: besmj, frm: vo2 in3 acc, bss: stb pub, lvl: elb }
   # p. 22
   # - { id: ap3m, tit: "Ой хмелю, мій хмелю", sub: ukrfs,
   #     arr: М. Різоль, src: UFSFBR1978,
-  #     org: ukr, sty: flk, gnr: sng, ton: fmi, frm: [in3, cr5], bss: [stb, pub], lvl: elb }
+  #     org: ukr, sty: flk, gnr: sng, ton: fmi, frm: in3 cr5, bss: stb pub, lvl: elb }
   # p. 23
   # - { id: ii5k, tit: "Лугом іду, коня веду", sub: ukrfs,
   #     arr: М. Різоль, src: UFSFBR1978,
-  #     org: ukr, sty: flk, gnr: sng, ton: fmj, frm: [vo2, in3], bss: [stb, pub], lvl: elb }
+  #     org: ukr, sty: flk, gnr: sng, ton: fmj, frm: vo2 in3, bss: stb pub, lvl: elb }
   # p. 24
   # - { id: ii5k, tit: "Ой гиля-гиля, гусоньки, на став", sub: ukrfs,
   #     arr: М. Різоль, src: UFSFBR1978,
-  #     org: ukr, sty: flk, gnr: sng, ton: emi, frm: [var, vo2, in3, cr5, cr7], bss: [stb, pub], lvl: elc }
+  #     org: ukr, sty: flk, gnr: sng, ton: emi, frm: var vo2 in3 cr5 cr7, bss: stb pub, lvl: elc }
