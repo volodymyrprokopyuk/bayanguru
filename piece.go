@@ -6,8 +6,6 @@ import (
 	"regexp"
 	"slices"
 	"strings"
-
-	"go.yaml.in/yaml/v3"
 )
 
 var metaSub = map[string]string{
@@ -167,22 +165,15 @@ func lyricsFile(tit string) string {
   return tit + ".ly"
 }
 
-type StrSlice []string
+type Attrs []string
 
-func (ss *StrSlice) UnmarshalYAML(node *yaml.Node) error {
-  var slc []string
-  err := node.Decode(&slc) // Try decoding a string slice
-  if err != nil {
-    var str string
-    err := node.Decode(&str) // Try decoding a single string
-    if err != nil {
-      return err
-    }
-    *ss = []string{str} // Convert the single string into a string slice
-    return nil
-  }
-  *ss = slc // Return the string slice
+func (a *Attrs) UnmarshalText(b []byte) error {
+  *a = strings.Fields(string(b))
   return nil
+}
+
+func (a Attrs) MarshalText() ([]byte, error) {
+  return []byte(strings.Join(a, " ")), nil
 }
 
 type Piece struct {
@@ -203,9 +194,9 @@ type Piece struct {
   Sty string `yaml:"sty"`
   Gnr string `yaml:"gnr"`
 
-  Ton StrSlice `yaml:"ton"`
-  Frm StrSlice `yaml:"frm"`
-  Bss StrSlice `yaml:"bss"`
+  Ton Attrs `yaml:"ton"`
+  Frm Attrs `yaml:"frm"`
+  Bss Attrs `yaml:"bss"`
 
   Lvl string `yaml:"lvl"`
   Ens string `yaml:"ens"`
@@ -231,7 +222,7 @@ type Piece struct {
   Lyrics string
   // ens: vc2
   VocalOne, VocalTwo string
-  // publish
+  // Publish
   AlphaLink string
 }
 

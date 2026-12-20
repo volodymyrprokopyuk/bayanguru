@@ -1,11 +1,9 @@
-%YAML 1.1
----
 pieces:
   # * Free bass
   # CLFBBS1979
-  - { id: hk7t, tit: Курочка,
+  - { id: hk7t, tit: "Курочка",
       com: М. Любарський, src: CLFBBS1979,
       org: ukr, sty: cus, gnr: chd, ton: gmi, frm: rep, bss: frb, lvl: ela }
-  - { id: 1jj6, tit: Мандрівник, sub: Закарпатська пісня,
+  - { id: 1jj6, tit: "Мандрівник", sub: Закарпатська пісня,
       arr: С. Стемпневський, src: CLFBBS1979,
-      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in3], bss: frb, lvl: elb }
+      org: ukr, sty: flk, gnr: sng, ton: gmi, frm: vo2 in3, bss: frb, lvl: elb }

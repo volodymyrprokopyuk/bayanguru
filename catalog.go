@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"go.yaml.in/yaml/v3"
+	"go.yaml.in/yaml/v4"
 )
 
 func listCatalogFiles(query string) ([]string, error) {
@@ -31,21 +31,18 @@ func listCatalogFiles(query string) ([]string, error) {
 }
 
 func readCatalogFile(name string) ([]*Piece, error) {
-  file, err := os.Open(name) //nolint:gosec,gocritic
+  data, err := os.ReadFile(name)
   if err != nil {
     return nil, err
   }
-  defer func() {
-    _ = file.Close()
-  }()
-  var pieces struct {
+  var catalog struct {
     Pieces []*Piece `yaml:"pieces"`
   }
-  err = yaml.NewDecoder(file).Decode(&pieces)
+  err = yaml.Load(data, &catalog, yaml.WithKnownFields())
   if err != nil {
     return nil, err
   }
-  return pieces.Pieces, nil
+  return catalog.Pieces, nil
 }
 
 func listLyricsFiles() (map[string]bool, error) {

@@ -425,12 +425,18 @@ func engrave (opt *engraveOpt) error {
   // }
   // Pieces filter
   ps := []*Piece{}
-  for _, id := range opt.ids {
-    piece, exists := pieces[id]
-    if !exists {
-      return fmt.Errorf("%s: not in catalog", id)
+  if len(opt.ids) > 0 {
+    for _, id := range opt.ids {
+      piece, exists := pieces[id]
+      if !exists {
+        return fmt.Errorf("%s: not in catalog", id)
+      }
+      ps = append(ps, piece)
     }
-    ps = append(ps, piece)
+  } else {
+    for _, piece := range pieces {
+      ps = append(ps, piece)
+    }
   }
   // Pieces engrave
   return engravePieces(ps, opt)
