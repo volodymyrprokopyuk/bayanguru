@@ -1,8 +1,6 @@
-%YAML 1.1
----
 books:
   # Class
-  - { id: ukr1, tit: Українські народні пісні і танці, sub: для готового баяна,
+  - { id: ukr1, tit: "Українські народні пісні і танці", sub: для готового баяна,
       pieces: [
         # B0D1973
         1kae, 4ha8, 7n13, jnuj, j6sq, fywu, 1sxc, hv2p, siv0, kakw, 6msd, iso2,
@@ -23,7 +21,7 @@ books:
         mf7s, zykv, 26qx, di18, btcu, nev4, foaz, f45r
       ] }
   # Tutorial, school, course
-  - { id: ukr2, tit: Українські народні пісні і танці, sub: для готового баяна,
+  - { id: ukr2, tit: "Українські народні пісні і танці", sub: для готового баяна,
       pieces: [
         # BTBC1936
         yq8y, cckj, a3ew, isd6, vf9h,
@@ -37,12 +35,12 @@ books:
         v991, 35xf, p93u
       ] }
   # Collection
-  - { id: ukr3, tit: Українські народні пісні і танці, sub: для готового баяна,
+  - { id: ukr3, tit: "Українські народні пісні і танці", sub: для готового баяна,
       pieces: [
         # UFSFBR1978
         j4o7, lfc5, 3g03
       ] }
-  - { id: rus1, tit: Російські народні пісні і танці, sub: для готового баяна,
+  - { id: rus1, tit: "Російські народні пісні і танці", sub: для готового баяна,
       pieces: [
         # B0D1973
         drrh, xwt6, bj88, b383, vt18, 8fs0, 0mdf, bspm, kkks,
@@ -59,7 +57,7 @@ books:
         # SB3NU1979
         zeeh
       ] }
-  - { id: rus2, tit: Російські народні пісні і танці, sub: для готового баяна,
+  - { id: rus2, tit: "Російські народні пісні і танці", sub: для готового баяна,
       pieces: [
         # BTBC1936
         q6xh, 87ko, p7el, 6u3l, qt7k, oz1w, p26a, frcu, hjff, 7nax, 74jq, 7s64,
@@ -78,36 +76,36 @@ books:
         df0g, ip9o, 5cmj, clju, cz6l, ghoy, m55u, 9xrq, i8cz, 6yoh, cd1c, nclg,
         u58z, ktnp
       ] }
-  - { id: blr1, tit: Білоруські народні пісні і танці,
+  - { id: blr1, tit: "Білоруські народні пісні і танці",
       sub: для готового і готово-виборного баяна,
       sections: [
-      { tit: Готовий баян, pieces: [
+      { tit: "Готовий баян", pieces: [
         {{ query "org" "blr" "bss" "stb,pub" "sort" "tit" }}
       ] },
-      { tit: Готово-виборний баян, pieces: [
+      { tit: "Готово-виборний баян", pieces: [
         {{ query "org" "blr" "bss" "frb" "sort" "tit" }}
       ] } ] }
-  - { id: hun1, tit: Угорські народні пісні і танці,
+  - { id: hun1, tit: "Угорські народні пісні і танці",
       sub: для готового і готово-виборного баяна,
       pieces: [{{ query "org" "hun" "sort" "tit" }}] }
-  - { id: mda1, tit: Молдавські народні пісні і танці,
+  - { id: mda1, tit: "Молдавські народні пісні і танці",
       sub: для готового і готово-виборного баяна,
       pieces: [{{ query "org" "mda" "sort" "tit" }}] }
-  - { id: pol1, tit: Польські народні пісні і танці,
+  - { id: pol1, tit: "Польські народні пісні і танці",
       sub: для готового і готово-виборного баяна,
       sections: [
-      { tit: Готовий баян, pieces: [
+      { tit: "Готовий баян", pieces: [
         {{ query "org" "pol,cze,svk,svn,lva,est" "bss" "stb,pub" "sort" "tit"}}
         ] },
-      { tit: Готово-виборний баян, pieces: [
+      { tit: "Готово-виборний баян", pieces: [
         {{ query "org" "pol,cze,svk,svn,lva,est" "bss" "frb" "sort" "tit"}}
         ] },
       ]
     }
   # Study class
-  - { id: stu1, tit: Вибрані етюди, sub: для готового баяна,
+  - { id: stu1, tit: "Вибрані етюди", sub: для готового баяна,
       sections: [
-      { tit: Гами, pieces: [ # Scale
+      { tit: "Гами", pieces: [ # Scale
         # SB1NU1979
         gnt0, jxnz, e4vv, d3fi, wtuk, b3nl, vz59, ryca, 0adx, sdnn, 5ul1,
         # SB2NU1977
@@ -125,7 +123,7 @@ books:
         # B2AK1987
         mh2x, 5t75
       ] },
-      { tit: Арпеджіо, pieces: [ # Arpeggio
+      { tit: "Арпеджіо", pieces: [ # Arpeggio
         # SB1NU1979
         9h35, 5402, h8lm, 09ok, ktnb, ri7i, 67ka, xkj4, m02e, 7yb4, 6yq2,
         # SB2NU1977
@@ -143,9 +141,9 @@ books:
         # B2AK1979
         42o7, skbs, 99n2
       ] } ] }
-  - { id: stu2, tit: Вибрані етюди, sub: для готового баяна,
+  - { id: stu2, tit: "Вибрані етюди", sub: для готового баяна,
       sections: [
-      { tit: Інтервали, pieces: [ # Intervals
+      { tit: "Інтервали", pieces: [ # Intervals
         # SB2NU1977
         tfnd,
         # SB3NU1979
@@ -155,7 +153,7 @@ books:
         # SB5NU1980
         31pw, 1004, slsw, j4zh, l3i2, f87r
       ] },
-      { tit: Акорди, pieces: [ # Chords
+      { tit: "Акорди", pieces: [ # Chords
         # SB2NU1977
         yai7,
         # SB4NU1978
@@ -163,7 +161,7 @@ books:
         # SB5NU1980
         pnrg, 978q, 6zcy
       ] },
-      { tit: Поліфонія, pieces: [ # Polyphone
+      { tit: "Поліфонія", pieces: [ # Polyphone
         # SB3NU1979
         zbvy, 2zg8, d6ra,
         # SB4NU1978
@@ -171,16 +169,16 @@ books:
         # SB5NU1980
         2m7b, mlem, n7j0
       ] },
-      { tit: Ліва рука, pieces: [ # Left hand
+      { tit: "Ліва рука", pieces: [ # Left hand
         # SB1NU1979
         7smk, zvmc,
         # SB2NU1977
         4upq
       ] } ] }
   # Study all
-  - { id: stu3, tit: Вибрані етюди, sub: для готового баяна,
+  - { id: stu3, tit: "Вибрані етюди", sub: для готового баяна,
       sections: [
-      { tit: Гами, pieces: [ # Scale
+      { tit: "Гами", pieces: [ # Scale
         # BSN1985
         w1pp,
         # BSO1981
@@ -188,27 +186,27 @@ books:
         # BSA1983
         0jom
       ] },
-      { tit: Арпеджіо, pieces: [ # Arpeggio
+      { tit: "Арпеджіо", pieces: [ # Arpeggio
         # PBS1AG1970
         zizx, vq40,
         # BSA1983
         4a1m
       ] } ] }
-  - { id: stu4, tit: Вибрані етюди, sub: для готового баяна,
+  - { id: stu4, tit: "Вибрані етюди", sub: для готового баяна,
       sections: [
-      { tit: Інтервали, pieces: [ # Intervals
+      { tit: "Інтервали", pieces: [ # Intervals
         0wbg
       ] },
-      { tit: Акорди, pieces: [ # Chords
+      { tit: "Акорди", pieces: [ # Chords
       ] },
-      { tit: Поліфонія, pieces: [ # Polyphone
+      { tit: "Поліфонія", pieces: [ # Polyphone
         # BSN1985
         i9ti
       ] },
-      { tit: Ліва рука, pieces: [ # Left hand
+      { tit: "Ліва рука", pieces: [ # Left hand
       ] } ] }
   # * Free bass
-  - { id: ufr1, tit: Українські народні пісні і танці,
+  - { id: ufr1, tit: "Українські народні пісні і танці",
       sub: для готово-виборного баяна,
       pieces: [
         # FBB1BZ1980
@@ -243,7 +241,7 @@ books:
         # FBBMS16N1980
         x4nz
       ] }
-  - { id: rfr1, tit: Російські народні пісні і танці,
+  - { id: rfr1, tit: "Російські народні пісні і танці",
       sub: для готово-виборного баяна,
       pieces: [
         # FBB1BZ1980
@@ -287,9 +285,9 @@ books:
         # FBBMS16N1980
         toek, bq7b
       ] }
-  - { id: sfr1, tit: Вибрані етюди, sub: для готово-виборного баяна,
+  - { id: sfr1, tit: "Вибрані етюди", sub: для готово-виборного баяна,
       sections: [
-      { tit: Гами, pieces: [ # Scale
+      { tit: "Гами", pieces: [ # Scale
         # FBB1BZ1980
         ksld,
         # FBB2BZ1981
@@ -307,7 +305,7 @@ books:
         # FBBMS11P1977
         ej0o
       ] },
-      { tit: Арпеджіо, pieces: [ # Arpeggio
+      { tit: "Арпеджіо", pieces: [ # Arpeggio
         # FBB1BZ1980
         8kpq,
         # FBB2BZ1981
@@ -317,13 +315,13 @@ books:
         # FBBSC1978
         kbmk, a4cg, g2e5, jytx, 0lly
       ] },
-      { tit: Інтервали, pieces: [ # Intervals
+      { tit: "Інтервали", pieces: [ # Intervals
         # BSN1985
         pmhy,
         # FBBMS11P1977
         x9n6
       ] },
-      { tit: Акорди, pieces: [ # Chords
+      { tit: "Акорди", pieces: [ # Chords
         # FBB2BZ1981
         y4zx,
         # FBB3BZ1982
@@ -333,15 +331,15 @@ books:
         # BSN1985
         13ny
       ] },
-      { tit: Поліфонія, pieces: [ # Polyphone
+      { tit: "Поліфонія", pieces: [ # Polyphone
       ] }
       ] }
   # Lyrics
-  - { id: lyr1, tit: Українські пісні, sub: в супроводі баяна,
+  - { id: lyr1, tit: "Українські пісні", sub: в супроводі баяна,
       sections: [
-      { tit: Пісні для дітей, pieces: [
+      { tit: "Пісні для дітей", pieces: [
         {{ query "org" "ukr" "gnr" "chd" "lyr" "true" "sort" "tit" }}
       ] },
-      { tit: Українські пісні, pieces: [
+      { tit: "Українські пісні", pieces: [
         {{ query "org" "ukr" "gnr" "sng" "lyr" "true" "sort" "tit" }}
       ] } ] }

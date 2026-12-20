@@ -1,47 +1,45 @@
-%YAML 1.1
----
 pieces:
   # B0D1973
-  - { id: 1kae, tit: Ой піду я до млина, sub: ukrfs,
+  - { id: 1kae, tit: "Ой піду я до млина", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: ela }
-  - { id: 4ha8, tit: На вулиці скрипка грає, sub: ukrfs,
+  - { id: 4ha8, tit: "На вулиці скрипка грає", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: rep, bss: stb, lvl: ela }
-  - { id: 7n13, tit: Веселі гуси, sub: ukrfs,
+  - { id: 7n13, tit: "Веселі гуси", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: jnuj, tit: За городом качки пливуть, sub: ukrfs,
+  - { id: jnuj, tit: "За городом качки пливуть", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: rep, bss: stb, lvl: ela }
-  - { id: j6sq, tit: Грибок, sub: 'із збірника \"Гусельки\"',
+  - { id: j6sq, tit: "Грибок", sub: 'із збірника \"Гусельки\"',
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: mel, bss: stb, lvl: ela }
   - { id: fywu, tit: "Здрастуй, новий рік",
       com: М. Дремлюга, src: B0D1973,
       org: ukr, sty: cus, gnr: chd, ton: cmj, frm: jmp, bss: stb, lvl: ela }
-  - { id: 1sxc, tit: Казав мені батько, sub: ukrfs,
+  - { id: 1sxc, tit: "Казав мені батько", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: hv2p, tit: Ой минула вже зима, sub: ukrfs,
+  - { id: hv2p, tit: "Ой минула вже зима", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: siv0, tit: А вже красне сонечко,
+  - { id: siv0, tit: "А вже красне сонечко",
       com: П. Козицький, aut: О. Олесь, src: B0D1973,
       org: ukr, sty: cus, gnr: ves, ton: ami, frm: mel, bss: stb, lvl: ela }
-  - { id: kakw, tit: Дощик, sub: ukrfs,
+  - { id: kakw, tit: "Дощик", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: rep, bss: stb, lvl: ela }
-  - { id: 6msd, tit: У сусіда хата біла, sub: ukrfs,
+  - { id: 6msd, tit: "У сусіда хата біла", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: mel, bss: stb, lvl: ela }
-  - { id: iso2, tit: Дударик, sub: ukrfs,
+  - { id: iso2, tit: "Дударик", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: [gmj, emi], frm: mel, bss: stb, lvl: ela }
-  - { id: xi84, tit: Їхав козак за Дунай,
+  - { id: xi84, tit: "Їхав козак за Дунай",
       com: С. Климовський, aut: С. Климовський, src: B0D1973,
       org: ukr, sty: cus, gnr: sng, ton: ami, frm: rep, bss: stb, lvl: ela }
-  - { id: iyb2, tit: Настала зима,
+  - { id: iyb2, tit: "Настала зима",
       com: М. Дремлюга, src: B0D1973,
       org: ukr, sty: cus, gnr: chd, ton: cmj, frm: mel, bss: stb, lvl: ela }
   - { id: dysh, tit: "Ой не ходи, Грицю", sub: ukrfs,
@@ -50,63 +48,63 @@ pieces:
   - { id: f9yf, tit: "По дорозі жук, жук", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: fmj, frm: rep, bss: stb, lvl: ela }
-  - { id: 41tf, tit: Ой під горою, sub: ukrfs,
+  - { id: 41tf, tit: "Ой під горою", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: fmj, frm: mel, bss: stb, lvl: ela }
-  - { id: g0q2, tit: Женчичок-бренчичок, sub: ukrfs,
+  - { id: g0q2, tit: "Женчичок-бренчичок", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: fmj, frm: mel, bss: stb, lvl: ela }
   - { id: l76t, tit: "Ой дівчино, шумить гай", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: fmj, frm: mel, bss: stb, lvl: ela }
-  - { id: v610, tit: Осінь, sub: Дитяча пісенька,
+  - { id: v610, tit: "Осінь", sub: Дитяча пісенька,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: dmi, frm: mel, bss: stb, lvl: ela }
-  - { id: 62k0, tit: Зайчик скаче в полі, sub: Дитяча пісенька,
+  - { id: 62k0, tit: "Зайчик скаче в полі", sub: Дитяча пісенька,
       src: B0D1973,
       org: ukr, sty: flk, gnr: chd, ton: fmj, frm: mel, bss: stb, lvl: ela }
-  - { id: qr71, tit: Ти до мене не ходи, sub: ukrfs,
+  - { id: qr71, tit: "Ти до мене не ходи", sub: ukrfs,
       src: B0D1973,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: ela }
-  - { id: hdux, tit: Метелиця, sub: ukrfd,
+  - { id: hdux, tit: "Метелиця", sub: ukrfd,
       src: B0D1973,
       org: ukr, sty: flk, gnr: dnc, ton: ami, frm: mel, bss: [stb, pub], lvl: ela }
-  - { id: jmy7, tit: Полька,
+  - { id: jmy7, tit: "Полька",
       com: А. Тихончук, src: B0D1973,
       org: ukr, sty: cus, gnr: plk, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: n482, tit: Танець урожаю,
+  - { id: n482, tit: "Танець урожаю",
       com: Т. Шутенко, src: B0D1973,
       org: ukr, sty: cus, gnr: dnc, ton: [cmj, ami], frm: mel, bss: stb, lvl: ela }
-  - { id: rrag, tit: Курочка,
+  - { id: rrag, tit: "Курочка",
       com: М. Любарський, src: B0D1973,
       org: ukr, sty: cus, gnr: chd, ton: ami, frm: jmp, bss: [stb, pub], lvl: ela }
   # B0DU1982
-  - { id: zo21, tit: Ой лопнув обруч, sub: ukrfs,
+  - { id: zo21, tit: "Ой лопнув обруч", sub: ukrfs,
       src: B0DU1982,
       org: ukr, sty: flk, gnr: sng, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: oyhg, tit: Веснянка,
+  - { id: oyhg, tit: "Веснянка",
       com: В. Рибальченко, src: B0DU1982,
       org: ukr, sty: flk, gnr: ves, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: v3cd, tit: Весела пісенька,
+  - { id: v3cd, tit: "Весела пісенька",
       com: К. Мясков, src: B0DU1982,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: akqt, tit: Козачок, sub: ukrfd,
+  - { id: akqt, tit: "Козачок", sub: ukrfd,
       src: B0DU1982,
       org: ukr, sty: flk, gnr: koz, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: ry3w, tit: Гуцульський танець,
+  - { id: ry3w, tit: "Гуцульський танець",
       com: К. Домінчен, src: B0DU1982,
       org: ukr, sty: flk, gnr: dnc, ton: ami, frm: rep, bss: stb, lvl: ela }
-  - { id: m6m8, tit: Козачок,
+  - { id: m6m8, tit: "Козачок",
       com: Л. Ревуцький, src: B0DU1982,
       org: ukr, sty: flk, gnr: koz, ton: ami, frm: mel, bss: stb, lvl: ela }
-  - { id: 993t, tit: Перша пісня,
+  - { id: 993t, tit: "Перша пісня",
       com: В. Кирейко, src: B0DU1982,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: v7hf, tit: Вальс,
+  - { id: v7hf, tit: "Вальс",
       com: К. Мясков, src: B0DU1982,
       org: ukr, sty: cus, gnr: vls, ton: cmj, frm: mel, bss: stb, lvl: ela }
   # B1AK1979
-  - { id: 8mwk, tit: Лисичка,
+  - { id: 8mwk, tit: "Лисичка",
       com: М. Лисенко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: rep, bss: stb, lvl: ela }
   - { id: tonl, tit: "Ви музики, хлопці добрі", sub: ukrfs,
@@ -115,19 +113,19 @@ pieces:
   - { id: a0xs, tit: "Ой Василю, Василечку",
       com: В. Верховинець, src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: fmj, frm: rep, bss: stb, lvl: ela }
-  - { id: 11a0, tit: Соловейко,
+  - { id: 11a0, tit: "Соловейко",
       com: А. Філіпенко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: 79hk, tit: Галя по садочку ходила, sub: ukrfs,
+  - { id: 79hk, tit: "Галя по садочку ходила", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: gmj, frm: rep, bss: stb, lvl: ela }
   - { id: angm, tit: "По дорозі жук, жук", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: fmj, frm: rep, bss: stb, lvl: ela }
-  - { id: qmvs, tit: Пісенька,
+  - { id: qmvs, tit: "Пісенька",
       com: К. Мясков, src: B1AK1979,
       org: ukr, sty: cus, gnr: chd, ton: besmj, frm: rep, bss: stb, lvl: ela }
-  - { id: 59gv, tit: Пісня рака, sub: 'з дитячої опери \"Коза-дереза\"',
+  - { id: 59gv, tit: "Пісня рака", sub: 'з дитячої опери \"Коза-дереза\"',
       com: М. Лисенко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: besmj, frm: rep, bss: stb, lvl: ela }
   - { id: yn16, tit: "Ой джигуне, джигуне", sub: ukrfs,
@@ -136,327 +134,327 @@ pieces:
   - { id: c1z5, tit: "Ой за гаєм, гаєм", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: dmj, frm: rep, bss: stb, lvl: ela }
-  - { id: tx5o, tit: Полька,
+  - { id: tx5o, tit: "Полька",
       com: А. Иванов, src: B1AK1979,
       org: rus, sty: cus, gnr: plk, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: afgp, tit: Пісня котика, sub: 'з дитячої опери \"Лисичка, котик і півник\"',
+  - { id: afgp, tit: "Пісня котика", sub: 'з дитячої опери \"Лисичка, котик і півник\"',
       com: К. Стеценко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: 6kce, tit: Пісня вовчика, sub: 'з дитячої опери \"Коза-дереза\"',
+  - { id: 6kce, tit: "Пісня вовчика", sub: 'з дитячої опери \"Коза-дереза\"',
       com: М. Лисенко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: fmj, frm: jmp, bss: stb, lvl: ela }
-  - { id: x880, tit: Будемо космонавтами,
+  - { id: x880, tit: "Будемо космонавтами",
       com: К. Мясков, src: B1AK1979,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: d7eu, tit: Бандура, sub: ukrfs,
+  - { id: d7eu, tit: "Бандура", sub: ukrfs,
       arr: И. Гладков, art: ipr, src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: mel, bss: stb, lvl: ela }
-  - { id: d0hr, tit: А вже красне сонечко,
+  - { id: d0hr, tit: "А вже красне сонечко",
       com: П. Козицький, aut: О. Олесь, src: B1AK1979,
       org: ukr, sty: cus, gnr: ves, ton: emi, frm: mel, bss: stb, lvl: ela }
-  - { id: itrq, tit: Женчичок-бренчичок, sub: ukrfs,
+  - { id: itrq, tit: "Женчичок-бренчичок", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: blsa, tit: По малину в сад підем,
+  - { id: blsa, tit: "По малину в сад підем",
       com: А. Філіпенко, src: B1AK1979,
       org: ukr, sty: flk, gnr: chd, ton: dmi, frm: mel, bss: stb, lvl: ela }
-  - { id: 75xh, tit: Сьогодні у мами свято,
+  - { id: 75xh, tit: "Сьогодні у мами свято",
       com: А. Філіпенко, src: B1AK1979,
       org: ukr, sty: cus, gnr: chd, ton: fmj, frm: mel, bss: stb, lvl: ela }
-  - { id: qxq9, tit: Їхав козак на війноньку,
+  - { id: qxq9, tit: "Їхав козак на війноньку",
       com: М. Гайворонський, aut: М. Гайворонський, src: B1AK1979,
       org: ukr, sty: cus, gnr: sng, ton: emi, frm: in3, bss: stb, lvl: elb }
-  - { id: e78y, tit: Кучерява Катерина, sub: ukrfs,
+  - { id: e78y, tit: "Кучерява Катерина", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: z48n, tit: На вулиці скрипка грає, sub: ukrfs,
+  - { id: z48n, tit: "На вулиці скрипка грає", sub: ukrfs,
       src: B1AK1979,
       org: ukr, sty: flk, gnr: sng, ton: dmi, frm: rep, bss: stb, lvl: ela }
-  - { id: 5e6l, tit: Полька,
+  - { id: 5e6l, tit: "Полька",
       src: B1AK1979,
       org: ukr, sty: flk, gnr: plk, ton: besmj, frm: in3, bss: stb, lvl: ela }
   # B1AK1985
-  - { id: fh29, tit: Веснянка, sub: ukrfs,
+  - { id: fh29, tit: "Веснянка", sub: ukrfs,
       src: B1AK1985,
       org: ukr, sty: flk, gnr: ves, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: eu0e, tit: Танець дзвіночків, sub: ukrfd,
+  - { id: eu0e, tit: "Танець дзвіночків", sub: ukrfd,
       src: B1AK1985,
       org: ukr, sty: flk, gnr: dnc, ton: [eesmj, cmi], frm: mel, bss: stb, lvl: ela }
-  - { id: cagd, tit: Дощик, sub: ukrfs,
+  - { id: cagd, tit: "Дощик", sub: ukrfs,
       src: B1AK1985,
       org: ukr, sty: flk, gnr: sng, ton: [besmj, gmi], frm: in3, bss: stb, lvl: ela }
-  - { id: iebw, tit: Святковий вальс,
+  - { id: iebw, tit: "Святковий вальс",
       com: А. Філіпенко, src: B1AK1985,
       org: ukr, sty: cus, gnr: vls, ton: eesmj, frm: in3, bss: stb, lvl: ela }
-  - { id: 4g7a, tit: Марш,
+  - { id: 4g7a, tit: "Марш",
       com: Є. Юцевич, src: B1AK1985,
       org: ukr, sty: cus, gnr: mrc, ton: cmj, frm: mel, bss: stb, lvl: ela }
-  - { id: 3vej, tit: Ой піду я до гаю,
+  - { id: 3vej, tit: "Ой піду я до гаю",
       com: Д. Січинський, src: B1AK1985,
       org: ukr, sty: flk, gnr: sng, ton: dmi, frm: mel, bss: stb, lvl: ela }
-  - { id: lhc0, tit: Полька,
+  - { id: lhc0, tit: "Полька",
       com: М. Глинка, src: B1AK1985,
       org: rus, sty: cus, gnr: plk, ton: dmi, frm: mel, bss: stb, lvl: ela }
-  - { id: lyc5, tit: Прогулянка на автомобілі,
+  - { id: lyc5, tit: "Прогулянка на автомобілі",
       com: К. Мясков, src: B1AK1985,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: mel, bss: stb, lvl: ela }
   # B2AK1979
-  - { id: 05cc, tit: Курчатка,
+  - { id: 05cc, tit: "Курчатка",
       com: А. Філіпенко, src: B2AK1979,
       org: ukr, sty: cus, gnr: chd, ton: dmj, frm: [in3, acc], bss: stb, lvl: ela }
-  - { id: ihff, tit: Ой лопнув обруч, sub: ukrfs,
+  - { id: ihff, tit: "Ой лопнув обруч", sub: ukrfs,
       src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: [dmj, bmi], frm: in3, bss: stb, lvl: elb }
-  - { id: an90, tit: Корольок, sub: ukrfs,
+  - { id: an90, tit: "Корольок", sub: ukrfs,
       src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: [gmj, emi], frm: in3, bss: stb, lvl: elb }
-  - { id: oz96, tit: Сумна пісенька,
+  - { id: oz96, tit: "Сумна пісенька",
       com: К. Мясков, src: B2AK1979,
       org: ukr, sty: cus, gnr: chd, ton: gmi, frm: jmp, bss: stb, lvl: elb }
-  - { id: zieh, tit: Жартівлива пісенька,
+  - { id: zieh, tit: "Жартівлива пісенька",
       com: К. Мясков, src: B2AK1979,
       org: ukr, sty: cus, gnr: chd, ton: fmj, frm: in3, bss: stb, lvl: elb }
-  - { id: n7lg, tit: На жовтневе свято,
+  - { id: n7lg, tit: "На жовтневе свято",
       com: А. Штогаренко, src: B2AK1979,
       org: ukr, sty: cus, gnr: pie, ton: dmj, frm: [var cr5], bss: [stb, pub, rep], lvl: elb }
-  - { id: ohmw, tit: Вальс,
+  - { id: ohmw, tit: "Вальс",
       com: М. Чайкін, src: B2AK1979,
       org: ukr, sty: cus, gnr: vls, ton: [dmi, fmj, dmj], frm: [in3, in6], bss: stb, lvl: elb }
-  - { id: stil, tit: Заспіваймо пісню веселеньку, sub: ukrfs,
+  - { id: stil, tit: "Заспіваймо пісню веселеньку", sub: ukrfs,
       arr: М. Чайкін, src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: [ami, cmj], frm: cr5, bss: stb, lvl: elb }
   - { id: nizv, tit: "Чом, чом не прийшов", sub: ukrfs,
       src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: var, bss: stb, lvl: elb }
-  - { id: dvki, tit: Гопак, sub: 'з опери \"Сорочинский ярмарок\"',
+  - { id: dvki, tit: "Гопак", sub: 'з опери \"Сорочинский ярмарок\"',
       com: М. Мусоргский, src: B2AK1979,
       org: ukr, sty: flk, gnr: gop, ton: gmj, frm: [cr5, dot, syn], bss: [stb, pub], lvl: elb }
-  - { id: izth, tit: Прогулянка,
+  - { id: izth, tit: "Прогулянка",
       com: К. Мясков, src: B2AK1979,
       org: ukr, sty: cus, gnr: pie, ton: dmj, frm: [in3, dot, rep], bss: stb, lvl: elb }
-  - { id: jkqt, tit: Романс,
+  - { id: jkqt, tit: "Романс",
       com: М. Чайкін, src: B2AK1979,
       org: ukr, sty: cus, gnr: rmc, ton: [cmj, ami], frm: mel, bss: stb, lvl: elb }
-  - { id: q5ip, tit: Сонце низенько, sub: ukrfs,
+  - { id: q5ip, tit: "Сонце низенько", sub: ukrfs,
       arr: А. Иванов, src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: mel, bss: stb, lvl: elb }
-  - { id: 4u91, tit: Ой під горою, sub: ukrfs,
+  - { id: 4u91, tit: "Ой під горою", sub: ukrfs,
       src: B2AK1979,
       org: ukr, sty: flk, gnr: sng, ton: gmj, frm: vo2, bss: pub, lvl: elb }
-  - { id: ggyp, tit: Танець сніжинок,
+  - { id: ggyp, tit: "Танець сніжинок",
       com: К. Мясков, src: B2AK1979,
       org: ukr, sty: cus, gnr: vls, ton: [fmj, ami, desmj], frm: cr5, bss: stb, lvl: elc }
   # B2AK1987
-  - { id: e3u3, tit: Вийшли в поле косарі, sub: ukrfs,
+  - { id: e3u3, tit: "Вийшли в поле косарі", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: besmj, frm: mel, bss: stb, lvl: elb }
-  - { id: ucue, tit: Пісня Карася, sub: 'з опери \"Запорожець за Дунаєм\"',
+  - { id: ucue, tit: "Пісня Карася", sub: 'з опери \"Запорожець за Дунаєм\"',
       com: С. Гулак-Артемовський, src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: besmj, frm: mel, bss: stb, lvl: ela }
-  - { id: fngd, tit: Колискова,
+  - { id: fngd, tit: "Колискова",
       com: Я. Степовий, src: B2AK1987,
       org: ukr, sty: cus, gnr: lul, ton: gmi, frm: mel, bss: stb, lvl: ela }
-  - { id: cpdc, tit: Місяць на небі, sub: ukrfs,
+  - { id: cpdc, tit: "Місяць на небі", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: mel, bss: stb, lvl: ela }
-  - { id: 9k9u, tit: Горлиця, sub: ukrfs,
+  - { id: 9k9u, tit: "Горлиця", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
-  - { id: 0r9e, tit: Їхав козак за Дунай,
+  - { id: 0r9e, tit: "Їхав козак за Дунай",
       com: С. Климовський, aut: С. Климовський, src: B2AK1987,
       org: ukr, sty: cus, gnr: sng, ton: ami, frm: var, bss: stb, lvl: elb }
-  - { id: v8ec, tit: Ведмідь,
+  - { id: v8ec, tit: "Ведмідь",
       com: К. Мясков, src: B2AK1987,
       org: ukr, sty: cus, gnr: chd, ton: cmi, frm: acc, bss: pub, lvl: elb }
-  - { id: w5ba, tit: Дивлюсь я на небо, sub: ukrfs,
+  - { id: w5ba, tit: "Дивлюсь я на небо", sub: ukrfs,
       arr: А. Иванов, src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: mel, bss: stb, lvl: elb }
-  - { id: plh0, tit: Танець ляльки,
+  - { id: plh0, tit: "Танець ляльки",
       com: І. Беркович, src: B2AK1987,
       org: ukr, sty: cus, gnr: chd, ton: ami, frm: [in3, cr5, jmp], bss: stb, lvl: elb }
-  - { id: i11j, tit: Бджілка,
+  - { id: i11j, tit: "Бджілка",
       com: К. Мясков, src: B2AK1987,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: [acc, jmp], bss: stb, lvl: elb }
-  - { id: 9hwt, tit: Танець,
+  - { id: 9hwt, tit: "Танець",
       com: І. Беркович, src: B2AK1987,
       org: ukr, sty: cus, gnr: dnc, ton: [bmi, dmj], frm: mel, bss: stb, lvl: elb }
-  - { id: zvpg, tit: Козачок, sub: ukrfd,
+  - { id: zvpg, tit: "Козачок", sub: ukrfd,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: koz, ton: [gmj, gmi], frm: [var, in3, acc], bss: stb, lvl: elb }
-  - { id: mf7s, tit: Дитяча полька,
+  - { id: mf7s, tit: "Дитяча полька",
       com: М. Глинка, src: B2AK1987,
       org: rus, sty: cus, gnr: plk, ton: [besmj, fmj], frm: [rep, jmp], bss: stb, lvl: elb }
-  - { id: zykv, tit: Ой на горі жито, sub: ukrfs,
+  - { id: zykv, tit: "Ой на горі жито", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: chd, ton: amj, frm: [vo2, var, in3], bss: stb, lvl: elc }
-  - { id: 26qx, tit: Казка,
+  - { id: 26qx, tit: "Казка",
       com: І. Беркович, src: B2AK1987,
       org: ukr, sty: cus, gnr: chd, ton: bmi, frm: mel, bss: stb, lvl: elb }
-  - { id: di18, tit: Од Києва до Лубен, sub: ukrfs,
+  - { id: di18, tit: "Од Києва до Лубен", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: gmj, frm: [var, in3, cr5], bss: [stb, pub], lvl: elc }
-  - { id: btcu, tit: Полька,
+  - { id: btcu, tit: "Полька",
       com: М. Глинка, src: B2AK1987,
       org: rus, sty: cus, gnr: plk, ton: cmj, frm: [acc, jmp], bss: stb, lvl: elb }
-  - { id: nev4, tit: Вербовая дощечка, sub: ukrfs,
+  - { id: nev4, tit: "Вербовая дощечка", sub: ukrfs,
       src: B2AK1987,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: [vo2, var, cr5, syn], bss: [stb, pub], lvl: elc }
-  - { id: foaz, tit: Зимонька,
+  - { id: foaz, tit: "Зимонька",
       com: К. Мясков, src: B2AK1987,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: acc, bss: stb, lvl: elb }
-  - { id: f45r, tit: Прелюд,
+  - { id: f45r, tit: "Прелюд",
       com: К. Мясков, src: B2AK1987,
       org: ukr, sty: cus, gnr: pre, ton: emi, frm: [in3, dot], bss: stb, lvl: elb }
   # * Free bass
   # FBB1BZ1980
-  - { id: e11y, tit: Маленька п'єса,
+  - { id: e11y, tit: "Маленька п'єса",
       com: Л. Вільчик, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: mel, bss: frb, lvl: ela }
-  - { id: xu4i, tit: Котик,
+  - { id: xu4i, tit: "Котик",
       com: Ю. Щуровський, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: chd, ton: gmj, frm: mel, bss: frb, lvl: ela }
-  - { id: lzsv, tit: Роздум,
+  - { id: lzsv, tit: "Роздум",
       com: В. Стеценко, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: pie, ton: ami, frm: mel, bss: frb, lvl: ela }
-  - { id: jm50, tit: Українська жартівлива пісня,
+  - { id: jm50, tit: "Українська жартівлива пісня",
       arr: В. Подгорний, src: FBB1BZ1980,
       org: ukr, sty: flk, gnr: chd, ton: cmj, frm: mel, bss: frb, lvl: ela }
-  - { id: fs3v, tit: Українська танцювальна,
+  - { id: fs3v, tit: "Українська танцювальна",
       com: В. Власов, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: dnc, ton: gmi, frm: mel, bss: frb, lvl: ela }
-  - { id: clcs, tit: Колискова,
+  - { id: clcs, tit: "Колискова",
       com: Є. Юцевич, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: lul, ton: emi, frm: mel, bss: [frb, in3, jmp], lvl: ela }
-  - { id: zwy7, tit: Гойдалка,
+  - { id: zwy7, tit: "Гойдалка",
       com: М. Чайкін, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: chd, ton: emi, frm: mel, bss: frb, lvl: ela }
-  - { id: pye7, tit: У народному дусі,
+  - { id: pye7, tit: "У народному дусі",
       com: Ю. Щуровський, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: pie, ton: dmj, frm: dot, bss: frb, lvl: ela }
-  - { id: o9do, tit: На сонячній галявинці,
+  - { id: o9do, tit: "На сонячній галявинці",
       com: Ю. Щуровський, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: pie, ton: dmi, frm: mel, bss: frb, lvl: ela }
-  - { id: wape, tit: Пісня за селом,
+  - { id: wape, tit: "Пісня за селом",
       com: Ю. Щуровський, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: sng, ton: emi, frm: dot, bss: frb, lvl: ela }
-  - { id: dsj8, tit: Полечка,
+  - { id: dsj8, tit: "Полечка",
       com: В. Власов, src: FBB1BZ1980,
       org: ukr, sty: cus, gnr: plk, ton: dmi, frm: syn, bss: frb, lvl: ela }
   - { id: c1dx, tit: "Ой не ходи, Грицю",
       arr: М. Різоль, src: FBB1BZ1980,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: dot, bss: [frb, dot], lvl: ela }
   # FBB2BZ1981
-  - { id: qxub, tit: Танець урожаю,
+  - { id: qxub, tit: "Танець урожаю",
       com: Т. Шутенко, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: dnc, ton: [cmj, ami], frm: mel, bss: frb, lvl: ela }
-  - { id: moge, tit: На гойдалці,
+  - { id: moge, tit: "На гойдалці",
       com: Я. Степовий, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: pie, ton: dmj, frm: dot, bss: frb, lvl: elb }
-  - { id: 1se4, tit: Пливе човен, sub: ukrfs,
+  - { id: 1se4, tit: "Пливе човен", sub: ukrfs,
       arr: М. Леонтович, src: FBB2BZ1981,
       org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in3], bss: frb, lvl: ela }
-  - { id: 2j90, tit: Тиха вода, sub: ukrfs,
+  - { id: 2j90, tit: "Тиха вода", sub: ukrfs,
       arr: М. Леонтович, src: FBB2BZ1981,
       org: ukr, sty: flk, gnr: sng, ton: fmj, frm: in3, bss: frb, lvl: ela }
-  - { id: a5cv, tit: Полька,
+  - { id: a5cv, tit: "Полька",
       com: Г. Шевчук, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: plk, ton: cmj, frm: jmp, bss: [frb, in3, jmp], lvl: elb }
-  - { id: y632, tit: Місяць на небі, sub: ukrfs,
+  - { id: y632, tit: "Місяць на небі", sub: ukrfs,
       arr: М. Різоль, src: FBB2BZ1981,
       org: ukr, sty: flk, gnr: sng, ton: emi, frm: in3, bss: frb, lvl: elb }
   - { id: 8o6w, tit: "Ой у полі, ой у полі", # nolyr
       arr: М. Різоль, src: FBB2BZ1981,
       org: ukr, sty: flk, gnr: sng, ton: ami, frm: [in3, cr5, dot], bss: frb, lvl: ela }
-  - { id: zbgg, tit: Місяць на небі, sub: ukrfs,
+  - { id: zbgg, tit: "Місяць на небі", sub: ukrfs,
       arr: Т. Мурзина, src: FBB2BZ1981,
       org: ukr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in6], bss: [frb, vo2], lvl: elb }
-  - { id: 27p8, tit: Веснянка,
+  - { id: 27p8, tit: "Веснянка",
       com: В. Власов, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: ves, ton: gmj, frm: mel, bss: [frb, vo2, var], lvl: elb }
-  - { id: m01v, tit: Гра в м'ячик,
+  - { id: m01v, tit: "Гра в м'ячик",
       com: К. Мясков, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: pie, ton: gmj, frm: [in2, acc], bss: [frb, in2, in3], lvl: elb }
-  - { id: f1jx, tit: Танець ляльок,
+  - { id: f1jx, tit: "Танець ляльок",
       com: В. Дикусаров, src: FBB2BZ1981,
       org: ukr, sty: cus, gnr: pie, ton: [amj, fismi], frm: [in3, in4, in6], bss: [frb, in3], lvl: elb }
   # FBB3BZ1982
-  - { id: ltfu, tit: Поліфонічна п'єса,
+  - { id: ltfu, tit: "Поліфонічна п'єса",
       com: Ю. Щуровський, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: pie, ton: dmi, frm: mel, bss: frb, lvl: ela }
-  - { id: z16r, tit: Ой на горі та женці жнуть, sub: ukrfs,
+  - { id: z16r, tit: "Ой на горі та женці жнуть", sub: ukrfs,
       arr: И. Шестириков, src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: sng, ton: dmi, frm: mel, bss: frb, lvl: ela }
   - { id: jclp, tit: "Віє вітер, віє буйний", sub: ukrfs,
       arr: И. Шестириков, src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: sng, ton: dmi, frm: vo2, bss: frb, lvl: ela }
-  - { id: ekrs, tit: Аркан,
+  - { id: ekrs, tit: "Аркан",
       arr: Л. Колодуб, src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: dnc, ton: emi, frm: mel, bss: [frb, jmp], lvl: ela }
-  - { id: nr36, tit: Колискова,
+  - { id: nr36, tit: "Колискова",
       com: В. Власов, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: lul, ton: ami, frm: [vo2, cr5], bss: frb, lvl: ela }
-  - { id: yeld, tit: Сумна пісенька,
+  - { id: yeld, tit: "Сумна пісенька",
       com: К. Мясков, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: chd, ton: gmi, frm: jmp, bss: [frb, jmp], lvl: elb }
-  - { id: onbv, tit: Пісня,
+  - { id: onbv, tit: "Пісня",
       com: І. Яшкевич, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: sng, ton: ami, frm: [vo2, cr5], bss: frb, lvl: ela }
-  - { id: iddk, tit: Піонери йдуть,
+  - { id: iddk, tit: "Піонери йдуть",
       com: В. Троценко, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: mrc, ton: dmj, frm: [in3, in6, dot, rep, tu3], bss: [frb, in3], lvl: elb }
-  - { id: s2hf, tit: Ой зав'ю вінки, sub: ukrfs,
+  - { id: s2hf, tit: "Ой зав'ю вінки", sub: ukrfs,
       arr: А. Должиков, src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: sng, ton: fismi, frm: [vo2, in3, cr5], bss: [frb, in3], lvl: elb }
-  - { id: davn, tit: Танець,
+  - { id: davn, tit: "Танець",
       com: Л. Вільчик, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: dnc, ton: gmi, frm: [in3, in6, cr5], bss: frb, lvl: elb }
-  - { id: x6ez, tit: Козачок,
+  - { id: x6ez, tit: "Козачок",
       arr: М. Різоль, src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: koz, ton: [dmj, gmj], frm: [var, acc], bss: [frb, vo2, var, cr7], lvl: elc }
-  - { id: u5b8, tit: Горобчик, sub: stu,
+  - { id: u5b8, tit: "Горобчик", sub: stu,
       com: А. Тихончук, src: FBB3BZ1982,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: [arp, brk, tri], bss: [frb, arp, brk], lvl: elb }
-  - { id: eklx, tit: Журавель, sub: ukrfs,
+  - { id: eklx, tit: "Журавель", sub: ukrfs,
       src: FBB3BZ1982,
       org: ukr, sty: flk, gnr: chd, ton: dmj, frm: mel, bss: frb, lvl: elb }
   # FBB4BZ1983
-  - { id: vfrm, tit: Дівочий танок,
+  - { id: vfrm, tit: "Дівочий танок",
       com: Ю. Щуровський, src: FBB4BZ1983,
       org: ukr, sty: cus, gnr: dnc, ton: ami, frm: mel, bss: frb, lvl: elb }
   - { id: 3h8n, tit: "Ой за гаєм, гаєм", sub: ukrfs,
       arr: В. Подгорний, src: FBB4BZ1983,
       org: ukr, sty: flk, gnr: sng, ton: [gmj, gmi], frm: [vo2, in3, in6, cr5], bss: [frb, vo2, cr5], lvl: elb }
-  - { id: 2t0k, tit: Мені сумно,
+  - { id: 2t0k, tit: "Мені сумно",
       com: Л. Вільчик, src: FBB4BZ1983,
       org: ukr, sty: cus, gnr: pie, ton: dmi, frm: [vo2, dot], bss: [frb, vo2, jmp], lvl: elb }
-  - { id: ccjc, tit: Табакерка,
+  - { id: ccjc, tit: "Табакерка",
       com: С. Чапкій, src: FBB4BZ1983,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: [var, in3, cr5, syn], bss: [frb, in3, in5], lvl: elb }
-  - { id: dl32, tit: Козачок, sub: ukrfd,
+  - { id: dl32, tit: "Козачок", sub: ukrfd,
       arr: В. Троценко, src: FBB4BZ1983,
       org: ukr, sty: flk, gnr: dnc, ton: gmj, frm: in3, bss: [frb, in5], lvl: elb }
-  - { id: y01l, tit: Українська колискова,
+  - { id: y01l, tit: "Українська колискова",
       arr: К. Сорокин, src: FBB4BZ1983,
       org: ukr, sty: flk, gnr: lul, ton: ami, frm: vo2, bss: [frb, vo2], lvl: elb }
-  - { id: 8c0m, tit: Українська полька,
+  - { id: 8c0m, tit: "Українська полька",
       arr: В. Троценко, src: FBB4BZ1983,
       org: ukr, sty: flk, gnr: plk, ton: ami, frm: in3, bss: [frb, in3], lvl: elc }
   # FBB5BZ1984
-  - { id: is9b, tit: Ноктюрн,
+  - { id: is9b, tit: "Ноктюрн",
       com: В. Дикусаров, src: FBB5BZ1984,
       org: ukr, sty: cus, gnr: pie, ton: cismi, frm: [in3, vo2], bss: [frb, vo2, in3], lvl: elc }
-  - { id: vdym, tit: Ми з товаришем удвох,
+  - { id: vdym, tit: "Ми з товаришем удвох",
       com: М. Чайкін, src: FBB5BZ1984,
       org: ukr, sty: cus, gnr: pie, ton: gmj, frm: vo2, bss: stb, lvl: elb }
-  - { id: p45u, tit: Веснянка,
+  - { id: p45u, tit: "Веснянка",
       com: Г. Шевчук, src: FBB5BZ1984,
       org: ukr, sty: cus, gnr: ves, ton: bmi, frm: var, bss: [frb, var vo2], lvl: elb }
-  - { id: i3vx, tit: Піонерська святкова,
+  - { id: i3vx, tit: "Піонерська святкова",
       com: І. Яшкевич, src: FBB5BZ1984,
       org: ukr, sty: cus, gnr: pie, ton: cmj, frm: [in3, in6], bss: [frb, in8], lvl: elb }
-  - { id: hbcj, tit: Колискова,
+  - { id: hbcj, tit: "Колискова",
       com: Л. Вільчик, src: FBB5BZ1984,
       org: ukr, sty: cus, gnr: lul, ton: gmi, frm: vo2, bss: [frb, vo2], lvl: elb }
-  - { id: fdus, tit: Перепілка, sub: Український танок,
+  - { id: fdus, tit: "Перепілка", sub: Український танок,
       arr: М. Різоль, src: FBB5BZ1984,
       org: ukr, sty: flk, gnr: dnc, ton: gmi, frm: vo2, bss: frb, lvl: elb }

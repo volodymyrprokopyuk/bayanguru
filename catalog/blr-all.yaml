@@ -1,58 +1,56 @@
-%YAML 1.1
----
 pieces:
   # Class
   # B0D1973
-  - { id: bv2w, tit: Лявоніха, sub: blrfs,
+  - { id: bv2w, tit: "Лявоніха", sub: blrfs,
       src: B0D1973,
       org: blr, sty: flk, gnr: sng, ton: gmj, frm: mel, bss: stb, lvl: ela }
   # B1AK1985
-  - { id: v99z, tit: Янка, sub: blrfd,
+  - { id: v99z, tit: "Янка", sub: blrfd,
       arr: М. Чайкін, src: B1AK1985,
       org: blr, sty: flk, gnr: dnc, ton: dmj, frm: mel, bss: stb, lvl: ela }
   # Tutorial
   # BTBC1936
-  - { id: 8ec9, tit: Перепілонька, sub: blrfs,
+  - { id: 8ec9, tit: "Перепілонька", sub: blrfs,
       arr: М. Чайкін, src: BTBC1936,
       org: blr, sty: flk, gnr: sng, ton: ami, frm: vo2, bss: stb, lvl: elb }
   # BTB1989
-  - { id: 2q9x, tit: Крижaчок, sub: blrfd,
+  - { id: 2q9x, tit: "Крижaчок", sub: blrfd,
       arr: А. Стоянов, src: BTB1989,
       org: blr, sty: flk, gnr: dnc, ton: cmj, frm: var, bss: stb, lvl: elb }
   # School
   # BSN1985
-  - { id: i349, tit: А у саді річенька, sub: blrfs,
+  - { id: i349, tit: "А у саді річенька", sub: blrfs,
       arr: В. Бухвостов, src: BSN1985,
       org: blr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, var, in6], bss: stb, lvl: elc }
   # Course
   # TYBC2B1971
-  - { id: vhri, tit: Микита, sub: blrfd,
+  - { id: vhri, tit: "Микита", sub: blrfd,
       src: TYBC2B1971,
       org: blr, sty: flk, gnr: dnc, ton: gmj, frm: in3, bss: stb, lvl: ela }
   # * Free bass
   # Class
   # FBB3BZ1982
-  - { id: wnc5, tit: Прилетіли гуси, sub: blrfs,
+  - { id: wnc5, tit: "Прилетіли гуси", sub: blrfs,
       arr: А. Зубарев, src: FBB3BZ1982,
       org: blr, sty: flk, gnr: sng, ton: ami, frm: in6, bss: [frb, in3, in5], lvl: elb }
   # School
   # FBBSC1978
-  - { id: bx7x, tit: Чому ж мені не співати, sub: blrfs,
+  - { id: bx7x, tit: "Чому ж мені не співати", sub: blrfs,
       src: FBBSC1978,
       org: blr, sty: flk, gnr: sng, ton: dmi, frm: rep, bss: frb, lvl: ela }
-  - { id: cyj2, tit: Перепілочка, sub: blrfs,
+  - { id: cyj2, tit: "Перепілочка", sub: blrfs,
       arr: С. Чапкій, src: FBBSC1978,
       org: blr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, cr5], bss: [frb, vo2, var, syn, jmp], lvl: elc }
   # BSA1983
-  - { id: em1w, tit: Ой біля саду річенька, sub: blrfs,
+  - { id: em1w, tit: "Ой біля саду річенька", sub: blrfs,
       arr: А. Талакин, src: BSA1983,
       org: blr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in3], bss: [frb, stb], lvl: elb }
   # BSN1985
-  - { id: f3gw, tit: Крижачок, sub: blrfd,
+  - { id: f3gw, tit: "Крижачок", sub: blrfd,
       arr: В. Накапкин, src: BSN1985,
       org: blr, sty: flk, gnr: dnc, ton: gmj, frm: mel, bss: [frb, in3], lvl: elb }
   # FBBMS9P1976
-  - { id: ghle, tit: Ой у полі верба, sub: blrfs,
+  - { id: ghle, tit: "Ой у полі верба", sub: blrfs,
       arr: В. Платонов, src: FBBMS9P1976,
       org: blr, sty: flk, gnr: sng, ton: emi, frm: [vo2, var, in3, cr5], bss: [frb, stb], lvl: elb }
   # FBBMS11P1977
@@ -60,7 +58,7 @@ pieces:
       arr: В. Платонов, src: FBBMS11P1977,
       org: blr, sty: flk, gnr: sng, ton: dmi, frm: [vo2, in3, cr5], bss: [frb, stb], lvl: elc }
   # FBBMS13P1978
-  - { id: hrdv, tit: Ой чи я, sub: blrfs,
+  - { id: hrdv, tit: "Ой чи я", sub: blrfs,
       arr: В. Платонов, src: FBBMS13P1978,
       org: blr, sty: flk, gnr: sng, ton: ami, frm: [vo2, in6], bss: frb, lvl: elb }
   # FBBMS17P1980
@@ -68,25 +66,25 @@ pieces:
       arr: В. Платонов, src: FBBMS17P1980,
       org: blr, sty: flk, gnr: sng, ton: gmj, frm: vo2, bss: [frb, vo2, in5], lvl: elb }
   # FBBMS28P1984
-  - { id: halr, tit: Маленький соловейку, sub: blrfs,
+  - { id: halr, tit: "Маленький соловейку", sub: blrfs,
       arr: Н. Чуркин, src: FBBMS28P1984,
       org: blr, sty: flk, gnr: sng, ton: gmi, frm: [vo2, in6], bss: frb, lvl: elc }
-  - { id: lsv3, tit: Лявоніха, sub: blrfs,
+  - { id: lsv3, tit: "Лявоніха", sub: blrfs,
       arr: В. Платонов, src: FBBMS28P1984,
       org: blr, sty: flk, gnr: sng, ton: gmj, frm: [vo2, var, dot], bss: [frb, in5, in6], lvl: elb }
   # FBBMS29P1985
-  - { id: h6dw, tit: Уляна, sub: blrfs,
+  - { id: h6dw, tit: "Уляна", sub: blrfs,
       arr: Н. Чуркин, src: FBBMS29P1985,
       org: blr, sty: flk, gnr: sng, ton: gmi, frm: [in3, in4, in5], bss: frb, lvl: elb }
   # FBBMS32P1986
-  - { id: l282, tit: Під калиною, sub: blrfs,
+  - { id: l282, tit: "Під калиною", sub: blrfs,
       arr: В. Платонов, src: FBBMS32P1986,
       org: blr, sty: flk, gnr: sng, ton: dmj, frm: [vo2, in3], bss: [frb, in5], lvl: elb }
   # FBBMS33P1987
-  - { id: wa7o, tit: Ой летіли гуси, sub: blrfs,
+  - { id: wa7o, tit: "Ой летіли гуси", sub: blrfs,
       arr: В. Платонов, src: FBBMS33P1987,
       org: blr, sty: flk, gnr: sng, ton: fmj, frm: [in5, cr5, syn], bss: frb, lvl: elb }
   # FBBMS36P1988
-  - { id: a7tl, tit: А у полі жито, sub: blrfs,
+  - { id: a7tl, tit: "А у полі жито", sub: blrfs,
       arr: В. Ефимов, src: FBBMS36P1988,
       org: blr, sty: flk, gnr: sng, ton: emi, frm: [vo2, cr5, cr7], bss: frb, lvl: elb }
