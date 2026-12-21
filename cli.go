@@ -13,6 +13,7 @@ const (
   PieceDir = "piece"
   BookDir = "book"
   BookFile = "book.yaml"
+  SourceFile = "source.yaml"
   PlayedFile = ".played"
 )
 
