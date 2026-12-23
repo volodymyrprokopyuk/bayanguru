@@ -52,5 +52,18 @@
   r4 bes@M!4-\stBass bes@M4 |
   {{ template "lh1" (w `2`) }}
   {{ template "lh1" (w `3`) }}
+  r4 bes+besM! bes+besM | r bes+c@m! bes+c@m4 |
+  r4 a+f@M! a+f@M4 | r4 aes+f@m! aes+f@m4 |
+  r4 g+c@7! g+c@74 | r4 ges+ees@m! ges+ees@m4 |
+  \rep 2 { r4 f+f7! f+f7 | }
+  {{ template "lh1" (w `3`) }}
+  {{ template "lh1" (w `2`) }}
+  r4 bes@M! bes@M4 |
+
+  \rep 2 {
+    \rep 2 { g,=,4 gm! gm | } | g ees@7! ees74 | g=, gm! gm |
+  }
+  \rep 3 { ees'=4 f@M! fM4 | d= bes@M! besM4 | }
+  \duo { r4 d@M! dM4 | r dM! dM | } { ees=2. | d= | }
 }
 {{ end }}
