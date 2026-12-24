@@ -8,163 +8,7 @@ import (
 	"strings"
 )
 
-var metaSub = map[string]string{
-  // Piece subtitle (sub)
-  "ukrfs": "Українська народна пісня",
-  "ukrfsvar": "Варіації на тему української народної пісні",
-  "ukrfd": "Український народний танець",
-  "rusfs": "Російська народна пісня",
-  "rusfsvar": "Варіації на тему російської народної пісні",
-  "rusfd": "Російський народний танець",
-  "blrfs": "Білоруська народна пісня",
-  "blrfd": "Білоруський народний танець",
-  "hunfs": "Угорська народна пісня",
-  "hunfd": "Угорський народний танець",
-  "mdafs": "Молдавська народна пісня",
-  "mdafd": "Молдавський народний танець",
-  "roufs": "Румуньска народна пісня",
-  "roufd": "Румунський народний танець",
-  "polfs": "Польська народна пісня",
-  "polfd": "Польський народний танець",
-  "czefs": "Чеська народна пісня",
-  "czefd": "Чеський народний танець",
-  "svkfs": "Словацька народна пісня",
-  "svkfd": "Словацький народний танець",
-  "stu": "Етюд",
-  // Piece arrangement type (art)
-  "arr": "Обр. ", // обробка = arrangement (default)
-  "ipr": "Пер. ", // переклад = interpretation
-  "hrm": "Гарм. ", // гармонізація = harmonization
-}
-
-var metaDesc = map[string]string{
-  // Origin
-  "ukr": "Укр.",
-  "rus": "Рос.",
-  "blr": "Біл.",
-  "hun": "Угор.",
-  "mda": "Мол.",
-  "pol": "Пол.",
-  "cze": "Чес.",
-  "svk": "Слов.",
-  "svn": "Слов.",
-  "lva": "Лат.",
-  "ltu": "Лит.",
-  "est": "Ест.",
-  "aut": "Авст.",
-  "deu": "Нім.",
-  "dnk": "Дац.",
-  "fra": "Фран.",
-  "swe": "Швед.",
-  // Style
-  "flk": "нар.",
-  "cus": "авт.",
-  "cls": "клас.",
-  // Genre
-  "sng": "пісня.",
-  "chd": "дитяча пісня.",
-  "lul": "колискова.",
-  "ves": "веснянка.",
-  "kol": "колядка.",
-  "pry": "коломийка.",
-  "rmc": "романс.",
-  "mil": "віськ. пісня.",
-  "dnc": "танець.",
-  "plk": "полька.",
-  "mzr": "мазурка.",
-  "qdr": "кадриль.",
-  "men": "менует.",
-  "koz": "козачок.",
-  "gop": "гопак.",
-  "vls": "вальс.",
-  "tng": "танго.",
-  "mrc": "марш.",
-  "pie": "п'єса.",
-  "inv": "інвенція.",
-  "can": "санон.",
-  "pre": "прелюдія.",
-  "gyp": "циг. п'єса.",
-  "stu": "етюд.",
-  // Bass
-  "frb": "Виборна система.",
-  "stb": "Готовий акорд.",
-  "pub": "Чистий бас.",
-  // Level
-  "ela": "Рівень простий A",
-  "elb": "Рівень простий B",
-  "elc": "Рівень простий C",
-  "ina": "Рівень середній A",
-  "inb": "Рівень середній B",
-  "inc": "Рівень середній C",
-  "pra": "Рівень складний A",
-  "prb": "Рівень складний B",
-  "prc": "Рівень складний C",
-  "via": "Рівень віртуозний A",
-  "vib": "Рівень віртуозний B",
-  "vic": "Рівень віртуозний C",
-}
-
-func FormQuery(form, query []string) bool {
-  return slices.ContainsFunc(form, func(frm string) bool {
-    return slices.Contains(query, frm)
-  })
-}
-
-func FrmScale(frm []string) bool {
-  scl := []string{"scl", "seq", "cro"}
-  return FormQuery(frm, scl)
-}
-
-func FrmArpeggio(frm []string) bool {
-  arp := []string{"arp", "lng", "srt", "brk"}
-  return FormQuery(frm, arp)
-}
-
-func FrmInterval(frm []string) bool {
-  inv := []string{"in3", "in4", "in5", "in6", "in7", "in8"}
-  return FormQuery(frm, inv)
-}
-
-func FrmChord(frm []string) bool {
-  crd := []string{"cr5", "cr7"}
-  return FormQuery(frm, crd)
-}
-
-func FrmPolyphony(frm []string) bool {
-  pph := []string{"vo2", "vo3"}
-  return FormQuery(frm, pph)
-}
-
-func FrmPolyrhythm(frm []string) bool {
-  prh := []string{"syn", "tu3", "tu5", "tu6"}
-  return FormQuery(frm, prh)
-}
-
-func FrmOrnament(frm []string) bool {
-  orn := []string{"tre", "acc", "mor", "gru", "tri", "gli", "cad"}
-  return FormQuery(frm, orn)
-}
-
-func FrmLeftHand(frm []string) bool {
-  return slices.Contains(frm, "pub")
-}
-
-var reCleanTit = regexp.MustCompile(`[^- \pL\d]+`)
-
-func scoreFile(tit, id string) string {
-  tit = strings.ReplaceAll(
-    reCleanTit.ReplaceAllLiteralString(tit, ""), " ", "-",
-  )
-  return fmt.Sprintf("%s-%s", tit, id)
-}
-
-func lyricsFile(tit string) string {
-  tit = strings.ReplaceAll(
-    reCleanTit.ReplaceAllLiteralString(tit, ""), " ", "-",
-  )
-  return tit + ".ly"
-}
-
+// Space-separated string attributes (ton, frm, bss)
 type Attrs []string
 
 func (a *Attrs) UnmarshalText(b []byte) error {
@@ -204,7 +48,7 @@ type Piece struct {
   // Lyrics2 overrides automatic Lyrics with Lyrics2
   Lyr string `yaml:"lyr"`
 
-  Desc string // Website catalog and piece view
+  Desc string // Site catalog and piece view
 
   File string
   LyricsFile string
@@ -224,15 +68,6 @@ type Piece struct {
   VocalOne, VocalTwo string
   // Publish
   AlphaLink string
-}
-
-func bass(bss []string) string {
-  for _, b := range []string{"frb", "pub", "stb"} { // Bass priority
-    if slices.Contains(bss, b) {
-      return b
-    }
-  }
-  return "___"
 }
 
 func (p *Piece) print(w io.Writer) {
@@ -264,16 +99,16 @@ var reCleanStudyComposer = regexp.MustCompile(`.?\pL\.`)
 
 func (p *Piece) addMeta() {
   // sub
-  sub, exists := metaSub[p.Sub]
+  sub, exists := pieceSub[p.Sub]
   if exists {
     p.Sub = sub
   }
   // art
   if p.Arr != "" {
     if p.Art == "" {
-      p.Art = "arr" // Default: arrangement
+      p.Art = Arrangement // Default: arrangement
     }
-    p.UkrArt = metaSub[p.Art]
+    p.UkrArt = pieceSub[p.Art]
   }
   // lcs
   if p.Lcs == "" {
@@ -299,12 +134,12 @@ func (p *Piece) description() string {
   desc := make([]string, 10)
   // Origin, style, genre
   desc = append(
-    desc, metaDesc[p.Org], metaDesc[p.Sty], metaDesc[p.Gnr],
+    desc, pieceDesc[p.Org], pieceDesc[p.Sty], pieceDesc[p.Gnr],
   )
   // Bass
   for _, bss := range []string{"frb", "stb", "pub"}{
     if slices.Contains(p.Bss, bss) {
-      desc = append(desc, metaDesc[bss])
+      desc = append(desc, pieceDesc[bss])
     }
   }
   // Study form
@@ -337,7 +172,7 @@ func (p *Piece) description() string {
     }
   }
   // Level
-  desc = append(desc, metaDesc[p.Lvl])
+  desc = append(desc, pieceDesc[p.Lvl])
   return strings.Join(desc, " ")
 }
 
@@ -358,7 +193,7 @@ var (
   reFrm = regexp.MustCompile(
     `^mel|var|vo[23]|scl|seq|cro|arp|lng|srt|brk|in[2-8]|cr[57]` +
     `|syn|tu[356]|dot|rep|tre|acc|mor|gru|tri|gli|cad|fi1|fi5|jmp` +
-    `|stb|pub|frb$`,
+    `|frb|pub|stb$`,
   )
   reLvl = regexp.MustCompile(`^(?:el|in|pr|vi)[abc]$`)
   reEns = regexp.MustCompile(`^sol|duo|vc1|vc2$`)
@@ -405,4 +240,29 @@ func (p *Piece) check() error {
     return fmt.Errorf("%s: invalid ens", p.ID)
   }
   return nil
+}
+
+var reCleanTit = regexp.MustCompile(`[^- \pL\d]+`)
+
+func scoreFile(tit, id string) string {
+  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
+  kebab := strings.ReplaceAll(clean, " ", "-")
+  return fmt.Sprintf("%s-%s", kebab, id)
+}
+
+func lyricsFile(tit string) string {
+  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
+  kebab := strings.ReplaceAll(clean, " ", "-")
+  return kebab + ".ly"
+}
+
+func bass(bss []string) string {
+  // Bass priority: frb, pub, stb
+  if slices.Contains(bss, FreeBass) {
+    return FreeBass
+  }
+  if slices.Contains(bss, PureBass) {
+    return PureBass
+  }
+  return StradellaBass
 }

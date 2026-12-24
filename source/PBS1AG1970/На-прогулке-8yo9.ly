@@ -37,7 +37,7 @@
   c=4 b | e8 em! em b | e em! d[ d7!] | g, gM! gM d' | g,=, gM! gM r |
 
   f=,8[ d@m! dm8 dm] | e' e7! e7 e7 | a, am! am e' | c b a g |
-  f=,8[ d@m! dm8 dm] | f d@m! fis8 d@7! | g8 gm! gm d' |
+  f=,8[ d@m! dm8 dm] | f d@m! fis8 d@7! | g8 gM! gM d' |
   g,=,8 f' e d | {{ template "lh1" (w `7`) }} | c=4 r |
 }
 {{ end }}

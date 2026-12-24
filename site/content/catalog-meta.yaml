@@ -47,7 +47,7 @@ meta:
         sub:
           - { name: sng, eng: Song, ukr: Пісня } # song
           - { name: chd, eng: Child piece, ukr: Дитяча п'єса }
-          - { name: lul, eng: Lulaby, ukr: Колискова }
+          - { name: lul, eng: Lullaby, ukr: Колискова }
           - { name: ves, eng: Vesnianka, ukr: Веснянка }
           - { name: kol, eng: Koliadka, ukr: Колядка, щедрівка }
           - { name: pry, eng: "Pryspivky, kolomyjky", ukr: "Приспівки, коломийки" }
