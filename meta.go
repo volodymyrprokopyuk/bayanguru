@@ -36,7 +36,7 @@ const (
   Lullaby = "lul"
   Vesnianka = "ves"
   Koliadka = "kol"
-  Pryspivky = "pry"
+  Pryspivka = "pry"
   Romance = "rmc"
   Military = "mil"
   Dance = "dnc"
@@ -56,15 +56,65 @@ const (
   Gypsy = "gyp"
   Study = "stu"
   // Form (frm)
+  Melody = "mel"
+  Variations = "var"
+  Scale = "scl"
+  Sequence = "seq"
+  Chromatic = "cro"
+  Arpeggio = "arp"
+  LongArpeggio = "lng"
+  ShortArpeggio = "srt"
+  BrokenArpeggio = "brk"
+  Interval2 = "in2"
+  Interval3 = "in3"
+  Interval4 = "in4"
+  Interval5 = "in5"
+  Interval6 = "in6"
+  Interval7 = "in7"
+  Interval8 = "in8"
+  Chord5 = "cr5"
+  Chord7 = "cr7"
+  Voice2 = "vo2"
+  Voice3 = "vo3"
+  Tuplet3 = "tu3"
+  Tuplet5 = "tu5"
+  Tuplet6 = "tu6"
+  Syncopation = "syn"
+  Dot = "dot"
+  Repetition = "rep"
+  Tremolo = "tre"
+  Acciaccatura = "acc"
+  Mordent = "mor"
+  Grupetto = "gru"
+  Trill = "tri"
+  Glissando = "gli"
+  Cadenza = "cad"
+  Finget1 = "fi1"
+  Finget5 = "fi5"
+  Jump = "jmp"
   // Bass (bss)
   FreeBass = "frb"
   PureBass = "pub"
   StradellaBass = "stb"
+  // Level (lvl)
+  ElementaryA = "ela"
+  ElementaryB = "elb"
+  ElementaryC = "elc"
+  IntermediateA = "ina"
+  IntermediateB = "inb"
+  IntermediateC = "inc"
+  ProficientA = "pra"
+  ProficientB = "prb"
+  ProficientC = "prc"
+  VirtuosoA = "via"
+  VirtuosoB = "vib"
+  VirtuosoC = "vic"
   // Ensemble (ens)
   Solo = "sol"
   Duo = "duo"
-  Voice1 = "vc1"
-  Voice2 = "vc2"
+  Vocal1 = "vc1"
+  Vocal2 = "vc2"
+  Lyrics = "lyr"
 )
 
 var pieceSub = map[string]string{
@@ -87,9 +137,10 @@ var pieceSub = map[string]string{
   "polfd": "Польський народний танець",
   "czefs": "Чеська народна пісня",
   "czefd": "Чеський народний танець",
-  "svkfs": "Словацька народна пісня",
-  "svkfd": "Словацький народний танець",
-  "stu": "Етюд",
+  Study: "Етюд",
+}
+
+var pieceArt = map[string]string{
   // Piece arrangement type (art)
   Arrangement: "Обр. ", // Обробка = arrangement (default)
   Interpretation: "Пер. ", // Переклад = interpretation
@@ -97,68 +148,68 @@ var pieceSub = map[string]string{
 }
 
 var pieceDesc = map[string]string{
-  // Origin
-  "ukr": "Укр.",
-  "rus": "Рос.",
-  "blr": "Біл.",
-  "hun": "Угор.",
-  "mda": "Мол.",
-  "pol": "Пол.",
-  "cze": "Чес.",
-  "svk": "Слов.",
-  "svn": "Слов.",
-  "lva": "Лат.",
-  "ltu": "Лит.",
-  "est": "Ест.",
-  "aut": "Авст.",
-  "deu": "Нім.",
-  "dnk": "Дац.",
-  "fra": "Фран.",
-  "swe": "Швед.",
-  // Style
-  "flk": "нар.",
-  "cus": "авт.",
-  "cls": "клас.",
-  // Genre
-  "sng": "пісня.",
-  "chd": "дитяча пісня.",
-  "lul": "колискова.",
-  "ves": "веснянка.",
-  "kol": "колядка.",
-  "pry": "коломийка.",
-  "rmc": "романс.",
-  "mil": "віськ. пісня.",
-  "dnc": "танець.",
-  "plk": "полька.",
-  "mzr": "мазурка.",
-  "qdr": "кадриль.",
-  "men": "менует.",
-  "koz": "козачок.",
-  "gop": "гопак.",
-  "vls": "вальс.",
-  "tng": "танго.",
-  "mrc": "марш.",
-  "pie": "п'єса.",
-  "inv": "інвенція.",
-  "can": "санон.",
-  "pre": "прелюдія.",
-  "gyp": "циг. п'єса.",
-  "stu": "етюд.",
-  // Bass
+  // Origin (org)
+  Ukraine: "Укр.",
+  Russia: "Рос.",
+  Belarus: "Біл.",
+  Hungary: "Угор.",
+  Moldova: "Мол.",
+  Poland: "Пол.",
+  Czechia: "Чес.",
+  Slovakia: "Слов.",
+  Slovenia: "Слов.",
+  Latvia: "Лат.",
+  Lithuania: "Лит.",
+  Estonia: "Ест.",
+  Austria: "Авст.",
+  Germany: "Нім.",
+  Denmark: "Дац.",
+  France: "Фран.",
+  Sweden: "Швед.",
+  // Style (sty)
+  Folk: "нар.",
+  Custom: "авт.",
+  Classical: "клас.",
+  // Genre (gnr)
+  Song: "пісня.",
+  Child: "дитяча пісня.",
+  Lullaby: "колискова.",
+  Vesnianka: "веснянка.",
+  Koliadka: "колядка.",
+  Pryspivka: "приспівка.",
+  Romance: "романс.",
+  Military: "віськ. пісня.",
+  Dance: "танець.",
+  Polka: "полька.",
+  Mazurka: "мазурка.",
+  Quadrille: "кадриль.",
+  Menuet: "менует.",
+  Kozachok: "козачок.",
+  Gopak: "гопак.",
+  Valse: "вальс.",
+  Tango: "танго.",
+  March: "марш.",
+  PieceGenre: "п'єса.",
+  Prelude: "прелюдія.",
+  Invention: "інвенція.",
+  Canon: "санон.",
+  Gypsy: "циг. п'єса.",
+  Study: "етюд.",
+  // Bass (bss)
   FreeBass: "Виборна система.",
   PureBass: "Чистий бас.",
   StradellaBass: "Готовий акорд.",
-  // Level
-  "ela": "Рівень простий A",
-  "elb": "Рівень простий B",
-  "elc": "Рівень простий C",
-  "ina": "Рівень середній A",
-  "inb": "Рівень середній B",
-  "inc": "Рівень середній C",
-  "pra": "Рівень складний A",
-  "prb": "Рівень складний B",
-  "prc": "Рівень складний C",
-  "via": "Рівень віртуозний A",
-  "vib": "Рівень віртуозний B",
-  "vic": "Рівень віртуозний C",
+  // Level (lvl)
+  ElementaryA: "Рівень простий A",
+  ElementaryB: "Рівень простий B",
+  ElementaryC: "Рівень простий C",
+  IntermediateA: "Рівень середній A",
+  IntermediateB: "Рівень середній B",
+  IntermediateC: "Рівень середній C",
+  ProficientA: "Рівень складний A",
+  ProficientB: "Рівень складний B",
+  ProficientC: "Рівень складний C",
+  VirtuosoA: "Рівень віртуозний A",
+  VirtuosoB: "Рівень віртуозний B",
+  VirtuosoC: "Рівень віртуозний C",
 }

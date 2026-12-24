@@ -50,7 +50,7 @@ meta:
           - { name: lul, eng: Lullaby, ukr: Колискова }
           - { name: ves, eng: Vesnianka, ukr: Веснянка }
           - { name: kol, eng: Koliadka, ukr: Колядка, щедрівка }
-          - { name: pry, eng: "Pryspivky, kolomyjky", ukr: "Приспівки, коломийки" }
+          - { name: pry, eng: "Pryspivka, kolomyjka", ukr: "Приспівка, коломийка" }
           - { name: rmc, eng: Romance, ukr: Романс }
           - { name: mil, eng: Military song, ukr: Військова пісня }
           - { name: dnc, eng: Dance, ukr: Танець } # dance
@@ -80,14 +80,17 @@ meta:
         sub:
           - { name: mel, eng: Melody, ukr: Мелодія }
           - { name: var, eng: Variations, ukr: Варіації }
+          # scl: scales, гами
           - { name: scl, eng: Scales, ukr: Гами }
           - { name: seq, eng: Sequences, ukr: Секвенції }
           - { name: cro, eng: Chromatic, ukr: Хроматична }
+          # arp: arpeggio, арпеджіо
           - { name: arp, eng: Arpeggio, ukr: Арпеджіо }
           - { name: lng, eng: Long arpeggio, ukr: Довге арпеджіо }
           - { name: srt, eng: Short arpeggio, ukr: Коротке арпеджіо }
           - { name: brk, eng: Broken arpeggio, ukr: Ламане арпеджіо }
           # int: intervals, інтервали
+          - { name: in2, eng: Seconds, ukr: Секунди }
           - { name: in3, eng: Thirds, ukr: Терції }
           - { name: in4, eng: Forths, ukr: Кварти }
           - { name: in5, eng: Fifths, ukr: Квінти }
@@ -95,8 +98,8 @@ meta:
           - { name: in7, eng: Sevenths, ukr: Септіми }
           - { name: in8, eng: Eighths, ukr: Октави }
           # crd: chords, акорди
-          - { name: cr5, eng: triads, ukr: Тризвуки }
-          - { name: cr7, eng: seventh chords, ukr: Септакорди }
+          - { name: cr5, eng: Triads, ukr: Тризвуки }
+          - { name: cr7, eng: Seventh chords, ukr: Септакорди }
           # pph: polyphony, поліфонія
           - { name: vo2, eng: Two voices, ukr: Двоголосся }
           - { name: vo3, eng: Three voices, ukr: Триголосся }
@@ -104,8 +107,8 @@ meta:
           - { name: tu3, eng: Triplets, ukr: Тріолі }
           - { name: tu5, eng: Quintuplets, ukr: Квінтолі }
           - { name: tu6, eng: Sextuplets, ukr: Секстолі }
-          - { name: dot, eng: Dotted rhythm, ukr: Пунктирний ритм }
           - { name: syn, eng: Syncopation, ukr: Синкопа }
+          - { name: dot, eng: Dotted rhythm, ukr: Пунктирний ритм }
           # orn: ornamentation, мелізми
           - { name: rep, eng: Repetitions, ukr: Репениції }
           - { name: tre, eng: Tremolo, ukr: Тремоло }

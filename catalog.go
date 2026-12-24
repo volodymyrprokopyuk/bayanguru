@@ -79,7 +79,7 @@ func readPieces(catalog string) (map[string]*Piece, error) {
       return nil, err
     }
     for _, piece := range pieces {
-      piece.addMeta()
+      piece.augement()
       checkErr := piece.check()
       if checkErr != nil {
         return nil, err

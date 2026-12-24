@@ -1,46 +1,54 @@
 package bayanguru
 
-func FormQuery(form, query []string) bool {
+import "slices"
+
+func containsAny(form, query []string) bool {
   return slices.ContainsFunc(form, func(frm string) bool {
     return slices.Contains(query, frm)
   })
 }
 
-func FrmScale(frm []string) bool {
-  scl := []string{"scl", "seq", "cro"}
-  return FormQuery(frm, scl)
+func hasScale(frm []string) bool {
+  scl := []string{Scale, Sequence, Chromatic}
+  return containsAny(frm, scl)
 }
 
-func FrmArpeggio(frm []string) bool {
-  arp := []string{"arp", "lng", "srt", "brk"}
-  return FormQuery(frm, arp)
+func hasArpeggio(frm []string) bool {
+  arp := []string{
+    Arpeggio, LongArpeggio, ShortArpeggio, BrokenArpeggio,
+  }
+  return containsAny(frm, arp)
 }
 
-func FrmInterval(frm []string) bool {
-  inv := []string{"in3", "in4", "in5", "in6", "in7", "in8"}
-  return FormQuery(frm, inv)
+func hasInterval(frm []string) bool {
+  inv := []string{
+    Interval2, Interval3, Interval4, Interval5,
+    Interval6, Interval7, Interval8,
+  }
+  return containsAny(frm, inv)
 }
 
-func FrmChord(frm []string) bool {
-  crd := []string{"cr5", "cr7"}
-  return FormQuery(frm, crd)
+func hasChord(frm []string) bool {
+  crd := []string{Chord5, Chord7}
+  return containsAny(frm, crd)
 }
 
-func FrmPolyphony(frm []string) bool {
-  pph := []string{"vo2", "vo3"}
-  return FormQuery(frm, pph)
+func hasPolyphony(frm []string) bool {
+  pph := []string{Voice2, Voice3}
+  return containsAny(frm, pph)
 }
 
-func FrmPolyrhythm(frm []string) bool {
-  prh := []string{"syn", "tu3", "tu5", "tu6"}
-  return FormQuery(frm, prh)
+func hasPolyrhythm(frm []string) bool {
+  prh := []string{
+    Tuplet3, Tuplet5, Tuplet6, Syncopation,
+  }
+  return containsAny(frm, prh)
 }
 
-func FrmOrnament(frm []string) bool {
-  orn := []string{"tre", "acc", "mor", "gru", "tri", "gli", "cad"}
-  return FormQuery(frm, orn)
-}
-
-func FrmLeftHand(frm []string) bool {
-  return slices.Contains(frm, "pub")
+func hasOrnament(frm []string) bool {
+  orn := []string{
+    Repetition, Tremolo, Acciaccatura, Mordent, Grupetto,
+    Trill, Glissando, Cadenza,
+  }
+  return containsAny(frm, orn)
 }

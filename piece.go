@@ -56,18 +56,184 @@ type Piece struct {
   CanonURL string
   Similar []*Piece
   Meta bool
-  // ens: sol
+  // Ensemble: solo (ens: sol)
   RightHand, LeftHand string
-  // ens: duo
+  // Ensemble: duo (ens: duo)
   RightHandOne, LeftHandOne string
   RightHandTwo, LeftHandTwo string
-  // ens: vc1
+  // Ensemble: vocal one (ens: vc1)
   Vocal string
   Lyrics string
-  // ens: vc2
+  // Ensemble: vocal two (ens: vc2)
   VocalOne, VocalTwo string
-  // Publish
+  // Site letter index
   AlphaLink string
+}
+
+var reCleanTit = regexp.MustCompile(`[^- \pL\d]+`)
+
+func scoreFile(tit, id string) string {
+  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
+  kebab := strings.ReplaceAll(clean, " ", "-")
+  return fmt.Sprintf("%s-%s", kebab, id)
+}
+
+func lyricsFile(tit string) string {
+  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
+  kebab := strings.ReplaceAll(clean, " ", "-")
+  return kebab + ".ly"
+}
+
+var reCleanStudyComposer = regexp.MustCompile(`.?\pL\.`)
+
+func (p *Piece) augement() {
+  // Subtitle (sub)
+  sub, exists := pieceSub[p.Sub]
+  if exists {
+    p.Sub = sub
+  }
+  // Arrangement type (art)
+  if p.Arr != "" {
+    if p.Art == "" {
+      p.Art = Arrangement // Default: arrangement
+    }
+    p.UkrArt = pieceArt[p.Art]
+  }
+  // License (lcs)
+  if p.Lcs == "" {
+    p.Lcs = Copyleft // Default: copyleft
+  }
+  // Ensemble (ens)
+  if p.Ens == "" {
+    p.Ens = Solo // Default: solo
+  }
+  // Score file
+  if p.Gnr == "stu" {
+    com := reCleanStudyComposer.ReplaceAllLiteralString(p.Com, "")
+    p.File = scoreFile(p.Tit + com, p.ID)
+  } else {
+    p.File = scoreFile(p.Tit, p.ID)
+  }
+}
+
+func (p *Piece) describe() {
+  desc := []string{}
+  // Origin (org), style (sty), genre (gnr)
+  desc = append(
+    desc, pieceDesc[p.Org], pieceDesc[p.Sty], pieceDesc[p.Gnr],
+  )
+  // Study left hand, right hand form (frm, bss)
+  if p.Gnr == Study {
+    frmBss := append([]string{}, p.Frm...)
+    frmBss = append(frmBss, p.Bss...)
+    if hasScale(frmBss) {
+      desc = append(desc, "Гами.")
+    }
+    if hasArpeggio(frmBss) {
+      desc = append(desc, "Арпеджіо.")
+    }
+    if hasInterval(frmBss) {
+      desc = append(desc, "Інтревали.")
+    }
+    if hasChord(frmBss) {
+      desc = append(desc, "Акорди.")
+    }
+    if hasPolyphony(frmBss) {
+      desc = append(desc, "Поліфонія.")
+    }
+    if hasPolyrhythm(frmBss) {
+      desc = append(desc, "Поліритмія.")
+    }
+    if hasOrnament(frmBss) {
+      desc = append(desc, "Орнамент.")
+    }
+  }
+  // Bass (bss)
+  for _, bss := range []string{FreeBass, PureBass, StradellaBass}{
+    if slices.Contains(p.Bss, bss) {
+      desc = append(desc, pieceDesc[bss])
+    }
+  }
+  // Level (lvl)
+  desc = append(desc, pieceDesc[p.Lvl])
+  p.Desc = strings.Join(desc, " ")
+}
+
+var (
+  reID = regexp.MustCompile(`^[a-z0-9]{4}$`)
+  reArt = regexp.MustCompile(`^(?:arr|ipr|hrm)$`)
+  reLcs = regexp.MustCompile(`^(?:cpl|cpr)$`)
+  reOrg = regexp.MustCompile(
+    `^(?:ukr|rus|blr|hun|mda|pol|cze|svk|svn|lva|ltu|est|aut|deu|dnk|fra|swe)$`,
+  )
+  reSty = regexp.MustCompile(`^(?:flk|cus|cls)$`)
+  reGnr = regexp.MustCompile(
+    `^(?:sng|chd|lul|ves|kol|pry|rmc|mil` +
+    `|dnc|plk|mzr|qdr|men|koz|gop|vls|tng|mrc` +
+    `|pie|inv|can|pre|gyp|stu)$`,
+  )
+  reTon = regexp.MustCompile(`^[a-g](?:es|is)?m[ij]$`)
+  reFrm = regexp.MustCompile(
+    `^(?:mel|var|scl|seq|cro|arp|lng|srt|brk|in[2-8]|cr[57]|vo[23]` +
+    `|tu[356]|syn|dot|rep|tre|acc|mor|gru|tri|gli|cad|fi1|fi5|jmp` +
+    `|frb|pub|stb)$`,
+  )
+  reLvl = regexp.MustCompile(`^(?:el|in|pr|vi)[abc]$`)
+  reEns = regexp.MustCompile(`^(?:sol|duo|vc1|vc2)$`)
+)
+
+func (p *Piece) check() error {
+  if !reID.MatchString(p.ID) {
+    return fmt.Errorf("%s: invalid piece ID: %s", p.ID, p.ID)
+  }
+  if p.Art != "" && !reArt.MatchString(p.Art) {
+    return fmt.Errorf("%s: invalid arrangement type: %s", p.ID, p.Art)
+  }
+  if !reLcs.MatchString(p.Lcs) {
+    return fmt.Errorf("%s: invalid license: %s", p.ID, p.Lcs)
+  }
+  if !reOrg.MatchString(p.Org) {
+    return fmt.Errorf("%s: invalid origin: %s", p.ID, p.Org)
+  }
+  if !reSty.MatchString(p.Sty) {
+    return fmt.Errorf("%s: invalid style: %s", p.ID, p.Sty)
+  }
+  if !reGnr.MatchString(p.Gnr) {
+    return fmt.Errorf("%s: invalid genre: %s", p.ID, p.Gnr)
+  }
+  for _, ton := range p.Ton {
+    if !reTon.MatchString(ton) {
+      return fmt.Errorf("%s: invalid tonality: %s", p.ID, ton)
+    }
+  }
+  for _, frm := range p.Frm {
+    if !reFrm.MatchString(frm) {
+      return fmt.Errorf("%s: invalid form: %s", p.ID, frm)
+    }
+  }
+  for _, bss := range p.Bss {
+    if !reFrm.MatchString(bss) {
+      return fmt.Errorf("%s: invalid bass: %s", p.ID, bss)
+    }
+  }
+  if !reLvl.MatchString(p.Lvl) {
+    return fmt.Errorf("%s: invalid level: %s", p.ID, p.Lvl)
+  }
+  if !reEns.MatchString(p.Ens) {
+    return fmt.Errorf("%s: invalid ensemble: %s", p.ID, p.Ens)
+  }
+  return nil
+}
+
+func bass(bss []string) string {
+  // Bass priority: frb, pub, stb
+  if slices.Contains(bss, FreeBass) {
+    return FreeBass
+  }
+  if slices.Contains(bss, PureBass) {
+    return PureBass
+  }
+  return StradellaBass
 }
 
 func (p *Piece) print(w io.Writer) {
@@ -93,176 +259,4 @@ func (p *Piece) print(w io.Writer) {
     RedLight("%s", bass(p.Bss)),
     BlueLight("%s", p.Lvl),
   )
-}
-
-var reCleanStudyComposer = regexp.MustCompile(`.?\pL\.`)
-
-func (p *Piece) addMeta() {
-  // sub
-  sub, exists := pieceSub[p.Sub]
-  if exists {
-    p.Sub = sub
-  }
-  // art
-  if p.Arr != "" {
-    if p.Art == "" {
-      p.Art = Arrangement // Default: arrangement
-    }
-    p.UkrArt = pieceSub[p.Art]
-  }
-  // lcs
-  if p.Lcs == "" {
-    p.Lcs = "cpl" // Default: copyleft
-  }
-  // ens
-  if p.Ens == "" {
-    p.Ens = "sol" // Default: solo
-  }
-  // desc
-  p.Desc = p.description()
-  // file
-  if p.Gnr == "stu" {
-    com := reCleanStudyComposer.ReplaceAllLiteralString(p.Com, "")
-    p.File = scoreFile(p.Tit + com, p.ID)
-  } else {
-    p.File = scoreFile(p.Tit, p.ID)
-  }
-  p.LyricsFile = lyricsFile(p.Tit)
-}
-
-func (p *Piece) description() string {
-  desc := make([]string, 10)
-  // Origin, style, genre
-  desc = append(
-    desc, pieceDesc[p.Org], pieceDesc[p.Sty], pieceDesc[p.Gnr],
-  )
-  // Bass
-  for _, bss := range []string{"frb", "stb", "pub"}{
-    if slices.Contains(p.Bss, bss) {
-      desc = append(desc, pieceDesc[bss])
-    }
-  }
-  // Study form
-  if p.Gnr == "stu" { //nolint:goconst,gocritic
-    frm := append([]string{}, p.Frm...)
-    frm = append(frm, p.Bss...)
-    if FrmScale(frm) {
-      desc = append(desc, "Гами.")
-    }
-    if FrmArpeggio(frm) {
-      desc = append(desc, "Арпеджіо.")
-    }
-    if FrmInterval(frm) {
-      desc = append(desc, "Інтревали.")
-    }
-    if FrmChord(frm) {
-      desc = append(desc, "Акорди.")
-    }
-    if FrmPolyphony(frm) {
-      desc = append(desc, "Поліфонія.")
-    }
-    if FrmPolyrhythm(frm) {
-      desc = append(desc, "Поліритмія.")
-    }
-    if FrmOrnament(frm) {
-      desc = append(desc, "Орнамент.")
-    }
-    if FrmLeftHand(frm) {
-      desc = append(desc, "Ліва рука.")
-    }
-  }
-  // Level
-  desc = append(desc, pieceDesc[p.Lvl])
-  return strings.Join(desc, " ")
-}
-
-var (
-  reID = regexp.MustCompile(`^[a-z0-9]{4}$`)
-  reArt = regexp.MustCompile(`^arr|ipr|hrm$`)
-  reLcs = regexp.MustCompile(`^cpl|cpr$`)
-  reOrg = regexp.MustCompile(
-    `^ukr|rus|blr|hun|mda|pol|cze|svk|svn|lva|ltu|est|aut|deu|dnk|fra|swe$`,
-  )
-  reSty = regexp.MustCompile(`^flk|cus|cls$`)
-  reGnr = regexp.MustCompile(
-    `^sng|chd|lul|ves|kol|pry|rmc|mil` +
-    `|dnc|plk|mzr|qdr|men|koz|gop|vls|tng|mrc` +
-    `|pie|inv|can|pre|gyp|stu$`,
-  )
-  reTon = regexp.MustCompile(`^[a-g](?:es|is)?m[ij]$`)
-  reFrm = regexp.MustCompile(
-    `^mel|var|vo[23]|scl|seq|cro|arp|lng|srt|brk|in[2-8]|cr[57]` +
-    `|syn|tu[356]|dot|rep|tre|acc|mor|gru|tri|gli|cad|fi1|fi5|jmp` +
-    `|frb|pub|stb$`,
-  )
-  reLvl = regexp.MustCompile(`^(?:el|in|pr|vi)[abc]$`)
-  reEns = regexp.MustCompile(`^sol|duo|vc1|vc2$`)
-)
-
-func (p *Piece) check() error {
-  if !reID.MatchString(p.ID) {
-    return fmt.Errorf("%s: invalid id", p.ID)
-  }
-  if p.Art != "" && !reArt.MatchString(p.Art) {
-    return fmt.Errorf("%s: invalid art", p.ID)
-  }
-  if !reLcs.MatchString(p.Lcs) {
-    return fmt.Errorf("%s: invalid lcs", p.ID)
-  }
-  if !reOrg.MatchString(p.Org) {
-    return fmt.Errorf("%s: invalid org", p.ID)
-  }
-  if !reSty.MatchString(p.Sty) {
-    return fmt.Errorf("%s: invalid sty", p.ID)
-  }
-  if !reGnr.MatchString(p.Gnr) {
-    return fmt.Errorf("%s: invalid gnr", p.ID)
-  }
-  for _, ton := range p.Ton {
-    if !reTon.MatchString(ton) {
-      return fmt.Errorf("%s: invalid ton", p.ID)
-    }
-  }
-  for _, frm := range p.Frm {
-    if !reFrm.MatchString(frm) {
-      return fmt.Errorf("%s: invalid frm", p.ID)
-    }
-  }
-  for _, bss := range p.Bss {
-    if !reFrm.MatchString(bss) {
-      return fmt.Errorf("%s: invalid bss", p.ID)
-    }
-  }
-  if !reLvl.MatchString(p.Lvl) {
-    return fmt.Errorf("%s: invalid lvl", p.ID)
-  }
-  if !reEns.MatchString(p.Ens) {
-    return fmt.Errorf("%s: invalid ens", p.ID)
-  }
-  return nil
-}
-
-var reCleanTit = regexp.MustCompile(`[^- \pL\d]+`)
-
-func scoreFile(tit, id string) string {
-  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
-  kebab := strings.ReplaceAll(clean, " ", "-")
-  return fmt.Sprintf("%s-%s", kebab, id)
-}
-
-func lyricsFile(tit string) string {
-  clean := reCleanTit.ReplaceAllLiteralString(tit, "")
-  kebab := strings.ReplaceAll(clean, " ", "-")
-  return kebab + ".ly"
-}
-
-func bass(bss []string) string {
-  // Bass priority: frb, pub, stb
-  if slices.Contains(bss, FreeBass) {
-    return FreeBass
-  }
-  if slices.Contains(bss, PureBass) {
-    return PureBass
-  }
-  return StradellaBass
 }
