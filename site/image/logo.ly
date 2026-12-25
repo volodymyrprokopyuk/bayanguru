@@ -1,4 +1,4 @@
-\version "2.26.0"
+\version "2.27.6"
 
 \paper {
   #(set-paper-size '(cons (* 57 mm) (* 23 mm)))

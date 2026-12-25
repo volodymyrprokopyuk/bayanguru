@@ -94,9 +94,9 @@ func initLyrics(piece *Piece) error {
 
 func withArgs(args ...string) map[string]string {
   keys := []string{"a", "b", "c", "d", "e", "f", "g", "h"}
-  l := min(len(args), len(keys))
-  argMap := make(map[string]string, l)
-  for i := range l {
+  argMap := map[string]string{}
+  argLen := min(len(args), len(keys))
+  for i := range argLen {
     argMap[keys[i]] = args[i]
   }
   return argMap
@@ -117,13 +117,13 @@ func makeTemplate(targetFile string) (*template.Template, error) {
     "split": splitArgs,
     "join": strJoin,
   })
-  scoreFile := filepath.Join(SourceDir, "template", "score.ly")
-  targetFile = filepath.Join(SourceDir, "template", targetFile)
+  scoreFile := filepath.Join(TemplateDir, "score.ly")
+  targetFile = filepath.Join(TemplateDir, targetFile)
   return tpl.ParseFiles(scoreFile, targetFile)
 }
 
 func templatePool(targetFile string) (*sync.Pool, error) {
-  _, err := makeTemplate(targetFile) // Validate Lilypond templates
+  _, err := makeTemplate(targetFile) // Validate LilyPond templates
   if err != nil {
     return nil, err
   }
@@ -136,14 +136,15 @@ func templatePool(targetFile string) (*sync.Pool, error) {
   return &tplPool, nil
 }
 
-func engraveScore(w io.Writer, score, scoreFile string) error {
-  scorePDF := filepath.Join(PieceDir, scoreFile)
+func engraveScore(w io.Writer, pieceScore, pieceFile string) error {
+  piecePDF := filepath.Join(PieceDir, pieceFile)
   _, _ = fmt.Fprintf(
-    w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", scorePDF))
+    w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", piecePDF))
   lyCmd := exec.Command( //nolint:gosec,gocritic
-    "lilypond", "-d", "backend=cairo", "-l", "WARN", "-f", "pdf", "-o", scorePDF, "-",
+    "lilypond", "-d", "backend=cairo", "-l", "WARN",
+    "-f", "pdf", "-o", piecePDF, "-",
   )
-  lyCmd.Stdin = strings.NewReader(score)
+  lyCmd.Stdin = strings.NewReader(pieceScore)
   lyCmd.Stdout = w
   lyCmd.Stderr = w
   return lyCmd.Run()
@@ -151,20 +152,20 @@ func engraveScore(w io.Writer, score, scoreFile string) error {
 
 var pdfCfg = model.NewDefaultConfiguration()
 
-func optimizeScore(w io.Writer, scoreFile string) error {
-  scorePDF := filepath.Join(PieceDir, scoreFile + ".pdf")
+func optimizeScore(w io.Writer, pieceFile string) error {
+  piecePDF := filepath.Join(PieceDir, pieceFile + ".pdf")
   _, _ = fmt.Fprintf(
-    w, "%s %s\n", Blue("optimize"), BlueLight("%s", scorePDF),
+    w, "%s %s\n", Blue("optimize"), BlueLight("%s", piecePDF),
   )
-  return pdf.OptimizeFile(context.Background(), scorePDF, scorePDF, pdfCfg, nil)
+  return pdf.OptimizeFile(
+    context.Background(), piecePDF, piecePDF, pdfCfg, nil,
+  )
 }
 
-func templateLyrics(
-  tpl *template.Template, piece *Piece,
-) error {
+func templateLyrics(tpl *template.Template, piece *Piece) error {
   if piece.LyricsFile != "" && tpl.Lookup(piece.LyricsFile) == nil {
-    lyricsFile := filepath.Join(SourceDir, "lyrics", piece.LyricsFile)
-    _, err := tpl.ParseFiles(lyricsFile)
+    lyrFile := filepath.Join(LyricsDir, piece.LyricsFile)
+    _, err := tpl.ParseFiles(lyrFile)
     if err != nil {
       return err
     }
@@ -175,123 +176,122 @@ func templateLyrics(
 func templatePiece(
   tpl *template.Template, piece *Piece, opt *engraveOpt,
 ) error {
+  // Piece template create
   piece.Meta = opt.includeMeta
   pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
   _, err := tpl.ParseFiles(pieceFile)
   if err != nil {
     return err
   }
+  // Lyrics template create
   if !opt.excludeLyrics {
-    err = templateLyrics(tpl, piece)
-    if err != nil {
-      return err
+    lyricsErr := templateLyrics(tpl, piece)
+    if lyricsErr != nil {
+      return lyricsErr
     }
   }
+  // Templates execute
   var w strings.Builder
   switch piece.Ens {
   case "sol":
-    w.Reset()
-    err = tpl.ExecuteTemplate(&w, "rightHand", piece)
-    if err != nil {
-      return err
+    rhErr := tpl.ExecuteTemplate(&w, "rightHand", piece)
+    if rhErr != nil {
+      return rhErr
     }
     piece.RightHand = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "leftHand", piece)
-    if err != nil {
-      return err
+    lhErr := tpl.ExecuteTemplate(&w, "leftHand", piece)
+    if lhErr != nil {
+      return lhErr
     }
     piece.LeftHand = stradella(w.String())
     if !opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
-      err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
-      if err != nil {
-        return err
+      lyrErr := tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
+      if lyrErr != nil {
+        return lyrErr
       }
       piece.Lyrics = w.String()
     }
   case "duo":
-    w.Reset()
-    err = tpl.ExecuteTemplate(&w, "rightHandOne", piece)
-    if err != nil {
-      return err
+    rh1Err := tpl.ExecuteTemplate(&w, "rightHandOne", piece)
+    if rh1Err != nil {
+      return rh1Err
     }
     piece.RightHandOne = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "leftHandOne", piece)
-    if err != nil {
-      return err
+    lh1Err := tpl.ExecuteTemplate(&w, "leftHandOne", piece)
+    if lh1Err != nil {
+      return lh1Err
     }
     piece.LeftHandOne = stradella(w.String())
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "rightHandTwo", piece)
-    if err != nil {
-      return err
+    rh2Err := tpl.ExecuteTemplate(&w, "rightHandTwo", piece)
+    if rh2Err != nil {
+      return rh2Err
     }
     piece.RightHandTwo = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "leftHandTwo", piece)
-    if err != nil {
-      return err
+    lh2Err := tpl.ExecuteTemplate(&w, "leftHandTwo", piece)
+    if lh2Err != nil {
+      return lh2Err
     }
     piece.LeftHandTwo = stradella(w.String())
   case "vc1":
-    w.Reset()
-    err = tpl.ExecuteTemplate(&w, "vocal", piece)
-    if err != nil {
-      return err
+    vocErr := tpl.ExecuteTemplate(&w, "vocal", piece)
+    if vocErr != nil {
+      return vocErr
     }
     piece.Vocal = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "rightHand", piece)
-    if err != nil {
-      return err
+    rhErr := tpl.ExecuteTemplate(&w, "rightHand", piece)
+    if rhErr != nil {
+      return rhErr
     }
     piece.RightHand = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "leftHand", piece)
-    if err != nil {
-      return err
+    lhErr := tpl.ExecuteTemplate(&w, "leftHand", piece)
+    if lhErr != nil {
+      return lhErr
     }
     piece.LeftHand = stradella(w.String())
     if !opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
-      err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
-      if err != nil {
-        return err
+      lyrErr := tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
+      if lyrErr != nil {
+        return lyrErr
       }
       piece.Lyrics = w.String()
     }
   case "vc2":
-    w.Reset()
-    err = tpl.ExecuteTemplate(&w, "vocalOne", piece)
-    if err != nil {
-      return err
+    voc1Err := tpl.ExecuteTemplate(&w, "vocalOne", piece)
+    if voc1Err != nil {
+      return voc1Err
     }
     piece.VocalOne = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "vocalTwo", piece)
-    if err != nil {
-      return err
+    voc2Err := tpl.ExecuteTemplate(&w, "vocalTwo", piece)
+    if voc2Err != nil {
+      return voc2Err
     }
     piece.VocalTwo = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "rightHand", piece)
-    if err != nil {
-      return err
+    rhErr := tpl.ExecuteTemplate(&w, "rightHand", piece)
+    if rhErr != nil {
+      return rhErr
     }
     piece.RightHand = w.String()
     w.Reset()
-    err = tpl.ExecuteTemplate(&w, "leftHand", piece)
-    if err != nil {
-      return err
+    lhErr := tpl.ExecuteTemplate(&w, "leftHand", piece)
+    if lhErr != nil {
+      return lhErr
     }
     piece.LeftHand = stradella(w.String())
     if opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
-      err = tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
-      if err != nil {
-        return err
+      lyrErr := tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
+      if lyrErr != nil {
+        return lyrErr
       }
       piece.Lyrics = w.String()
     }
@@ -302,28 +302,34 @@ func templatePiece(
 func engravePiece(
   w io.Writer, tplPool *sync.Pool, piece *Piece, opt *engraveOpt,
 ) error {
+  // Piece print
   piece.print(w)
+  // Piece lint
   if opt.lint {
     err := lintPiece(w, piece)
     if err != nil {
       return err
     }
   }
+  // Templates create
   tpl := tplPool.Get().(*template.Template) //nolint:errcheck,gocritic
   defer tplPool.Put(tpl)
   err := templatePiece(tpl, piece, opt)
   if err != nil {
     return err
   }
+  // Templates execute
   var pieceScore strings.Builder
   err = tpl.ExecuteTemplate(&pieceScore, "score.ly", piece)
   if err != nil {
     return err
   }
+  // Piece engrave
   err = engraveScore(w, pieceScore.String(), piece.File)
   if err != nil {
     return err
   }
+  // Piece optimize
   if opt.optimize {
     err := optimizeScore(w, piece.File)
     if err != nil {
@@ -334,17 +340,15 @@ func engravePiece(
 }
 
 func pieceEngraver(
-  ctx context.Context, wg *sync.WaitGroup,
-  chPieces <-chan *Piece, chErrors chan<- error,
+  ctx context.Context, pieceCh <-chan *Piece, errorCh chan<- error,
   tplPool *sync.Pool, opt *engraveOpt,
 ) {
-  defer wg.Done()
   var w strings.Builder
   for {
     select {
     case <- ctx.Done():
       return
-    case piece, open := <- chPieces:
+    case piece, open := <- pieceCh:
       if !open {
         return
       }
@@ -352,7 +356,7 @@ func pieceEngraver(
       err := engravePiece(&w, tplPool, piece, opt)
       fmt.Print(w.String())
       if err != nil {
-        chErrors <- err
+        errorCh <- err
         return
       }
     }
@@ -382,8 +386,9 @@ func engravePieces(pieces []*Piece, opt *engraveOpt) error {
   // Piece engravers start
   var pieceWG sync.WaitGroup
   for range n {
-    pieceWG.Add(1)
-    go pieceEngraver(ctx, &pieceWG, pieceCh, errorCh, tplPool, opt)
+    pieceWG.Go(func() {
+      pieceEngraver(ctx, pieceCh, errorCh, tplPool, opt)
+    })
   }
   // Piece engrave fan out
   pieces: for _, piece := range pieces {

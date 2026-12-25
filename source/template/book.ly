@@ -54,7 +54,7 @@
   }
   \pageBreak \markup \null \pageBreak
 
-  {{ if len .Sections }} % book with sections
+  {{ if len .Sections }} % Book with sections
     {{ range $i, $sec := .Sections }}
       \pageBreak
       \markup \column {
@@ -67,7 +67,7 @@
         {{ template "pieceScore" . }}
       {{ end }}
     {{ end }}
-  {{ else }} % book without sections
+  {{ else }} % Book without sections
     {{ range .Pieces }}
       {{ template "pieceTocItem" . }}
       {{ template "pieceScore" . }}

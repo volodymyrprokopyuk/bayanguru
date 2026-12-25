@@ -90,9 +90,9 @@ func readPieces(catalog string) (map[string]*Piece, error) {
         return nil, checkErr
       }
       // Lyrics add
-      lyricsErr := piece.addLirycs(lyrics)
-      if lyricsErr != nil {
-        return nil, lyricsErr
+      lyrErr := piece.addLirycs(lyrics)
+      if lyrErr != nil {
+        return nil, lyrErr
       }
       // Piece ID check uniqueness
       _, exist := pieceMap[piece.ID]

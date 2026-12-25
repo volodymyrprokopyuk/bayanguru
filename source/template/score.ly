@@ -1,4 +1,4 @@
-\version "2.26.0"
+\version "2.27.6"
 
 % Logo
 bayanURL = "https://bayanguru.org"
@@ -12,7 +12,7 @@ logoURL = \markup {
 }
 
 % Bass
-stBass = \markup \larger \box Г % Готовий бас = standard (Stradella) bass
+stBass = \markup \larger \box Г % Готовий бас = stradella bass
 puBass = \markup \larger \box Б % Чистий бас = pure bass
 frBass = \markup \larger \box В % Виборна система = free bass
 
@@ -155,11 +155,11 @@ trio = #(define-music-function (vone vtwo vthree)
 hSpace = \once \override NoteHead.extra-spacing-width = #'(-2.5 . 0)
 
 sSlur = #(define-music-function (dir prs mus) (symbol? alist? ly:music?)
-  (let* ((bs (assoc-get 'wb prs 2.0)) ;; vertical base line
-         (sh (assoc-get 'ws prs 0.5)) ;; horiaontal shift
-         (wd (assoc-get 'ww prs 1.0)) ;; slur width
-         (ht (assoc-get 'wh prs 1.0)) ;; slur height
-         (dt (assoc-get 'wd prs 0.0)) ;; vertical delta
+  (let* ((bs (assoc-get 'wb prs 2.0)) ;; Vertical base line
+         (sh (assoc-get 'ws prs 0.5)) ;; Horizontal shift
+         (wd (assoc-get 'ww prs 1.0)) ;; Slur width
+         (ht (assoc-get 'wh prs 1.0)) ;; Slur height
+         (dt (assoc-get 'wd prs 0.0)) ;; Vertical delta
          (pts (cond
                ((equal? dir 'nf)
                 (let ((ax (+ sh (* 0.0 wd)))
