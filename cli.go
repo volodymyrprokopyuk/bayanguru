@@ -10,6 +10,7 @@ import (
 const (
   CatalogDir = "catalog"
   SourceDir = "source"
+  LyricsDir = "source/lyrics"
   PieceDir = "piece"
   BookDir = "book"
   BookFile = "book.yaml"

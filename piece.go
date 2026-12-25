@@ -86,7 +86,7 @@ func lyricsFile(tit string) string {
 
 var reCleanStudyComposer = regexp.MustCompile(`.?\pL\.`)
 
-func (p *Piece) augement() {
+func (p *Piece) augment() {
   // Subtitle (sub)
   sub, exists := pieceSub[p.Sub]
   if exists {
@@ -108,12 +108,36 @@ func (p *Piece) augement() {
     p.Ens = Solo // Default: solo
   }
   // Score file
-  if p.Gnr == "stu" {
+  if p.Gnr == Study {
     com := reCleanStudyComposer.ReplaceAllLiteralString(p.Com, "")
     p.File = scoreFile(p.Tit + com, p.ID)
   } else {
     p.File = scoreFile(p.Tit, p.ID)
   }
+}
+
+func (p *Piece) addLirycs(lyrics map[string]bool) error {
+  // Explicit none lyrics
+  if p.Lyr == None {
+    return nil
+  }
+  // Explicit Lyrics2
+  if p.Lyr != "" {
+    lyrFile := lyricsFile(p.Lyr)
+    _, exist := lyrics[lyrFile]
+    if !exist {
+      return fmt.Errorf("%s: lyrics %s not found", p.ID, lyrFile)
+    }
+    p.LyricsFile = lyrFile
+    return nil
+  }
+  // Automatic Lyrics
+  lyrFile := lyricsFile(p.Tit)
+  _, exist := lyrics[lyrFile]
+  if exist {
+    p.LyricsFile = lyrFile
+  }
+  return nil
 }
 
 func (p *Piece) describe() {

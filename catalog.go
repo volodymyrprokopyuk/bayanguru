@@ -10,7 +10,7 @@ import (
 	"go.yaml.in/yaml/v4"
 )
 
-func listCatalogFiles(query string) ([]string, error) {
+func listCatalogFiles(catalog string) ([]string, error) {
   entries, err := os.ReadDir(CatalogDir)
   if err != nil {
     return nil, err
@@ -20,7 +20,7 @@ func listCatalogFiles(query string) ([]string, error) {
     name := entry.Name()
     if entry.Type().IsRegular() &&
       strings.HasSuffix(name, ".yaml") &&
-      strings.Contains(name, query) &&
+      strings.Contains(name, catalog) &&
       name != SourceFile && name != BookFile {
       file := filepath.Join(CatalogDir, name)
       files = append(files, file)
@@ -48,52 +48,56 @@ func readCatalogFile(name string) ([]*Piece, error) {
 }
 
 func listLyricsFiles() (map[string]bool, error) {
-  lyricsDir := filepath.Join(SourceDir, "lyrics")
-  entries, err := os.ReadDir(lyricsDir)
+  entries, err := os.ReadDir(LyricsDir)
   if err != nil {
     return nil, err
   }
   files := map[string]bool{}
   for _, entry := range entries {
+    name := entry.Name()
     if entry.Type().IsRegular() &&
-      strings.HasSuffix(entry.Name(), ".ly") {
-      files[entry.Name()] = true
+      strings.HasSuffix(name, ".ly") {
+      files[name] = true
     }
   }
   return files, nil
 }
 
 func readPieces(catalog string) (map[string]*Piece, error) {
+  // Catalog list files
   files, err := listCatalogFiles(catalog)
   if err != nil {
     return nil, err
   }
+  // Lyrics list files
   lyrics, err := listLyricsFiles()
   if err != nil {
     return nil, err
   }
   ps := map[string]*Piece{}
   for _, file := range files {
+    // Catalog read
     pieces, err := readCatalogFile(file)
     if err != nil {
       return nil, err
     }
     for _, piece := range pieces {
-      piece.augement()
+      // Piece augment
+      piece.augment()
+      // Piece check
       checkErr := piece.check()
       if checkErr != nil {
-        return nil, err
+        return nil, checkErr
       }
-      if piece.Lyr != "" && piece.Lyr != "none" {
-        lyrFile := piece.Lyr + ".ly"
-        if !lyrics[lyrFile] {
-          return nil, fmt.Errorf("%s: missing lyrics file", piece.ID)
-        }
-        // Override automatic Lyrics with lyr: Lyrics2
-        piece.LyricsFile = lyrFile
+      // Lyrics add
+      lyricsErr := piece.addLirycs(lyrics)
+      if lyricsErr != nil {
+        return nil, lyricsErr
       }
-      if piece.Lyr == "none" || !lyrics[piece.LyricsFile] {
-        piece.LyricsFile = "" // Piece does not have lyrics
+      // Piece ID check uniqueness
+      _, exist := ps[piece.ID]
+      if exist {
+        return nil, fmt.Errorf("%s: piece ID already exists", piece.ID)
       }
       ps[piece.ID] = piece
     }

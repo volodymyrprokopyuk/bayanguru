@@ -115,6 +115,7 @@ const (
   Vocal1 = "vc1"
   Vocal2 = "vc2"
   Lyrics = "lyr"
+  None = "none" // No lyrics
 )
 
 var pieceSub = map[string]string{
