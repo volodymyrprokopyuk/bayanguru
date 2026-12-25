@@ -26,7 +26,6 @@ type engraveOpt struct {
   lint bool
   optimize bool
   ids []string
-  // lyrics map[string]bool
 }
 
 func copyFile(src, dst string) (int64, error) {
@@ -48,12 +47,12 @@ func copyFile(src, dst string) (int64, error) {
 }
 
 func initPiece(piece *Piece) error {
-  pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
+  pieceDir := filepath.Join(SourceDir, piece.Src)
+  pieceFile := filepath.Join(pieceDir, piece.File + ".ly")
   _, err := os.Stat(pieceFile)
   if err == nil {
-    return fmt.Errorf("%s already exists", pieceFile)
+    return fmt.Errorf("%s: %s already exists", piece.ID, pieceFile)
   }
-  pieceDir := filepath.Join(SourceDir, piece.Src)
   err = os.MkdirAll(pieceDir, 0o755) //nolint:gosec,gocritic
   if err != nil {
     return err
@@ -69,7 +68,7 @@ func initPiece(piece *Piece) error {
   case "vc2":
     initFile = "initVc2.ly"
   }
-  initFile = filepath.Join(SourceDir, "template", initFile)
+  initFile = filepath.Join(TemplateDir, initFile)
   _, err = copyFile(initFile, pieceFile)
   if err != nil {
     return err
@@ -79,12 +78,12 @@ func initPiece(piece *Piece) error {
 }
 
 func initLyrics(piece *Piece) error {
-  lyrFile := filepath.Join(SourceDir, "lyrics", lyricsFile(piece.Tit))
+  lyrFile := filepath.Join(LyricsDir, lyricsFile(piece.Tit))
   _, err := os.Stat(lyrFile)
   if err == nil {
-    return fmt.Errorf("%s already exists", lyrFile)
+    return fmt.Errorf("%s: %s already exists", piece.ID, lyrFile)
   }
-  initFile := filepath.Join(SourceDir, "template", "initLyr.ly")
+  initFile := filepath.Join(TemplateDir, "initLyr.ly")
   _, err = copyFile(initFile, lyrFile)
   if err != nil {
     return err
@@ -334,7 +333,7 @@ func engravePiece(
   return nil
 }
 
-func fanOutEngravePieces(
+func pieceEngraver(
   ctx context.Context, wg *sync.WaitGroup,
   chPieces <-chan *Piece, chErrors chan<- error,
   tplPool *sync.Pool, opt *engraveOpt,
@@ -361,61 +360,69 @@ func fanOutEngravePieces(
 }
 
 func engravePieces(pieces []*Piece, opt *engraveOpt) error {
+  ctx, cancel := context.WithCancel(context.Background())
+  defer cancel()
+  n := min(len(pieces), runtime.GOMAXPROCS(0))
+  pieceCh, errorCh := make(chan *Piece), make(chan error, n)
+  // Error goroutine create
+  var err error
+  var errorWG sync.WaitGroup
+  errorWG.Go(func() {
+    err = <- errorCh
+    // Cancel context on the first error
+    if err != nil {
+      cancel()
+    }
+  })
+  // Piece template pool create
   tplPool, err := templatePool("piece.ly")
   if err != nil {
     return err
   }
-  n := min(len(pieces), runtime.GOMAXPROCS(0))
-  ctx, cancel := context.WithCancel(context.Background())
-  defer cancel()
-  chPieces, chErrors := make(chan *Piece), make(chan error, n)
-  var ewg sync.WaitGroup
-  ewg.Add(1)
-  go func() {
-    defer ewg.Done()
-    err = <- chErrors
-    if err != nil {
-      cancel()
-    }
-  }()
-  var wg sync.WaitGroup
+  // Piece engravers start
+  var pieceWG sync.WaitGroup
   for range n {
-    wg.Add(1)
-    go fanOutEngravePieces(ctx, &wg, chPieces, chErrors, tplPool, opt)
+    pieceWG.Add(1)
+    go pieceEngraver(ctx, &pieceWG, pieceCh, errorCh, tplPool, opt)
   }
+  // Piece engrave fan out
   pieces: for _, piece := range pieces {
     select {
     case <- ctx.Done():
       break pieces
-    case chPieces <- piece:
+    case pieceCh <- piece:
     }
   }
-  close(chPieces)
-  wg.Wait()
-  close(chErrors)
-  ewg.Wait()
+  // Piece channel wait
+  close(pieceCh)
+  pieceWG.Wait()
+  // Error channel wait
+  close(errorCh)
+  errorWG.Wait()
   return err
 }
 
 func engrave (opt *engraveOpt) error {
   // Pieces read
-  pieces, err := readPieces(opt.catalog)
+  pieceMap, err := readPieces(opt.catalog)
   if err != nil {
     return err
   }
   // Piece initialize
   if opt.initPiece {
-    piece, exist := pieces[opt.ids[0]]
+    pieceID := opt.ids[0]
+    piece, exist := pieceMap[pieceID]
     if !exist {
-      return fmt.Errorf("%s: piece not found", opt.ids[0])
+      return fmt.Errorf("%s: piece not found", pieceID)
     }
     return initPiece(piece)
   }
   // Piece lyrics initialize
   if opt.initLyrics {
-    piece, exist := pieces[opt.ids[0]]
+    pieceID := opt.ids[0]
+    piece, exist := pieceMap[pieceID]
     if !exist {
-      return fmt.Errorf("%s: piece not found", opt.ids[0])
+      return fmt.Errorf("%s: piece not found", pieceID)
     }
     return initLyrics(piece)
   }
@@ -423,21 +430,21 @@ func engrave (opt *engraveOpt) error {
   // if opt.engraveBook {
   //   return engraveBooks(books, opt)
   // }
-  // Pieces filter
-  ps := []*Piece{}
-  if len(opt.ids) > 0 {
-    for _, id := range opt.ids {
-      piece, exists := pieces[id]
-      if !exists {
-        return fmt.Errorf("%s: not in catalog", id)
-      }
-      ps = append(ps, piece)
+  // Pieces filter by ID
+  var pieces []*Piece
+  if len(opt.ids) == 0 {
+    for _, piece := range pieceMap {
+      pieces = append(pieces, piece)
     }
   } else {
-    for _, piece := range pieces {
-      ps = append(ps, piece)
+    for _, pieceID := range opt.ids {
+      piece, exist := pieceMap[pieceID]
+      if !exist {
+        return fmt.Errorf("%s: piece not found", pieceID)
+      }
+      pieces = append(pieces, piece)
     }
   }
   // Pieces engrave
-  return engravePieces(ps, opt)
+  return engravePieces(pieces, opt)
 }

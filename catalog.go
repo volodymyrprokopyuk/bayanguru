@@ -15,7 +15,7 @@ func listCatalogFiles(catalog string) ([]string, error) {
   if err != nil {
     return nil, err
   }
-  files := []string{}
+  var files []string
   for _, entry := range entries {
     name := entry.Name()
     if entry.Type().IsRegular() &&
@@ -74,7 +74,7 @@ func readPieces(catalog string) (map[string]*Piece, error) {
   if err != nil {
     return nil, err
   }
-  ps := map[string]*Piece{}
+  pieceMap := map[string]*Piece{}
   for _, file := range files {
     // Catalog read
     pieces, err := readCatalogFile(file)
@@ -95,15 +95,15 @@ func readPieces(catalog string) (map[string]*Piece, error) {
         return nil, lyricsErr
       }
       // Piece ID check uniqueness
-      _, exist := ps[piece.ID]
+      _, exist := pieceMap[piece.ID]
       if exist {
         return nil, fmt.Errorf("%s: piece ID already exists", piece.ID)
       }
-      ps[piece.ID] = piece
+      pieceMap[piece.ID] = piece
     }
   }
-  if len(ps) == 0 {
+  if len(pieceMap) == 0 {
     return nil, errors.New("no pieces to process")
   }
-  return ps, nil
+  return pieceMap, nil
 }

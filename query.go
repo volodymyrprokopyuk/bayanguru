@@ -52,3 +52,15 @@ func hasOrnament(frm []string) bool {
   }
   return containsAny(frm, orn)
 }
+
+func mapFilter[T any](
+  itemMap map[string]*T, pred func (item *T) bool,
+) []*T {
+  var items []*T
+  for _, item := range itemMap {
+    if pred(item) {
+      items = append(items, item)
+    }
+  }
+  return items
+}

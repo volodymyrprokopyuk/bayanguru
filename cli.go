@@ -10,41 +10,14 @@ import (
 const (
   CatalogDir = "catalog"
   SourceDir = "source"
+  SourceFile = "source.yaml"
   LyricsDir = "source/lyrics"
+  TemplateDir = "source/template"
   PieceDir = "piece"
   BookDir = "book"
   BookFile = "book.yaml"
-  SourceFile = "source.yaml"
   PlayedFile = ".played"
 )
-
-var queries = map[string]string{
-  "tit": "piece title",
-  "com": "piece composer",
-  "arr": "piece arranger",
-  "art": "arrangement type",
-  "aut": "lyrics author",
-  "lcs": "piece license",
-  "org": "piece origin",
-  "sty": "piece style",
-  "gnr": "piece genre",
-  "ton": "piece tonality",
-  "frm": "piece form",
-  "bss": "piece bass",
-  "lvl": "piece level",
-  "ens": "piece ensemble",
-}
-
-func buildQueries(cmd *cli.Command) (map[string]string, error) {
-  qs := map[string]string{}
-  for name := range queries {
-    query := cmd.String(name)
-    if query != "" {
-      qs[name] = query
-    }
-  }
-  return qs, nil
-}
 
 func engraveAction(ctx context.Context, cmd *cli.Command) error {
   // Options read
@@ -59,10 +32,10 @@ func engraveAction(ctx context.Context, cmd *cli.Command) error {
   ids := cmd.Args().Slice()
   // Options check
   if initPiece && len(ids) != 1 {
-    return errors.New("single id is required")
+    return errors.New("one piece ID must be specified")
   }
   if initLyrics && len(ids) != 1 {
-    return errors.New("single id is required")
+    return errors.New("one piece ID must be specified")
   }
   // Options create
   opt := &engraveOpt{
@@ -135,6 +108,34 @@ func engraveCmd() *cli.Command {
   return cmd
 }
 
+var queries = map[string]string{
+  "tit": "piece title",
+  "com": "piece composer",
+  "arr": "piece arranger",
+  "art": "arrangement type",
+  "aut": "lyrics author",
+  "lcs": "piece license",
+  "org": "piece origin",
+  "sty": "piece style",
+  "gnr": "piece genre",
+  "ton": "piece tonality",
+  "frm": "piece form",
+  "bss": "piece bass",
+  "lvl": "piece level",
+  "ens": "piece ensemble",
+}
+
+func buildQueries(cmd *cli.Command) (map[string]string, error) {
+  qs := map[string]string{}
+  for name := range queries {
+    query := cmd.String(name)
+    if query != "" {
+      qs[name] = query
+    }
+  }
+  return qs, nil
+}
+
 func playAction(ctx context.Context, cmd *cli.Command) error {
   // Options read
   sort := cmd.String("sort")
@@ -190,11 +191,11 @@ func BayanguruCmd() *cli.Command{
     Usage: "Engrave, play, and publish sheet music for bayan",
     Description:
 `Bayanguru engraves pieces and books of sheet music for bayan. Bayanguru
-selectively plays pieces from the catalog using a classification and search
+selectively plays pieces from the catalog using the classification and search
 system based on catalog metadata. Bayanguru publishes high quality PDF pieces,
 lyrics, and books on the web`,
     ArgsUsage: `
-   bayanguru engrave | play | publish pieces... | books... [options]`,
+   bayanguru engrave | play | publish [options] [pieces...] [books...]`,
     Version: "rolling release",
     UseShortOptionHandling: true,
     Commands: []*cli.Command{

@@ -141,14 +141,15 @@ func (p *Piece) addLirycs(lyrics map[string]bool) error {
 }
 
 func (p *Piece) describe() {
-  desc := []string{}
+  var desc []string
   // Origin (org), style (sty), genre (gnr)
   desc = append(
     desc, pieceDesc[p.Org], pieceDesc[p.Sty], pieceDesc[p.Gnr],
   )
   // Study left hand, right hand form (frm, bss)
   if p.Gnr == Study {
-    frmBss := append([]string{}, p.Frm...)
+    var frmBss []string
+    frmBss = append(frmBss, p.Frm...)
     frmBss = append(frmBss, p.Bss...)
     if hasScale(frmBss) {
       desc = append(desc, "Гами.")
