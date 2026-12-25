@@ -1,7 +1,6 @@
 package bayanguru
 
 import (
-	"bufio"
 	"fmt"
 	"io"
 	"os"
@@ -16,24 +15,16 @@ type lyLine struct {
 }
 
 func rawLines(pieceFile string) ([]lyLine, error) {
-  file, err := os.Open(pieceFile) //nolint:gosec,gocritic
+  data, err := os.ReadFile(pieceFile)
   if err != nil {
     return nil, err
   }
-  defer func() {
-    _ = file.Close()
-  }()
   num := 1
-  lines := make([]lyLine, 0, 300)
-  sca := bufio.NewScanner(file)
-  for sca.Scan() {
-    line := lyLine{num: num, text: sca.Text()}
+  var lines []lyLine
+  for text := range strings.SplitSeq(string(data), "\n") {
+    line := lyLine{num: num, text: text}
     lines = append(lines, line)
     num++
-  }
-  err = sca.Err()
-  if err != nil {
-    return nil, err
   }
   return lines, nil
 }
@@ -47,20 +38,22 @@ var (
 )
 
 func lintClefOttavaOctaveCheck(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
-    cleanLine := strings.ReplaceAll(line.text, " | ", " ")
-    matches := reClefOttava.FindAllStringSubmatch(cleanLine, -1)
-    for _, groups := range matches {
-      left, all, right := groups[1], groups[0], groups[4]
-      if (reNoteOrChord.MatchString(left) && !strings.Contains(left, "=") &&
+    clean := strings.ReplaceAll(line.text, " | ", " ")
+    match := reClefOttava.FindAllStringSubmatch(clean, -1)
+    for _, group := range match {
+      left, all, right := group[1], group[0], group[4]
+      if (reNoteOrChord.MatchString(left) &&
+        !strings.Contains(left, "=") &&
         !reChordEnd.MatchString(left)) ||
-        (reNoteOrChord.MatchString(right) && !strings.Contains(right, "=")) {
-        errors = append(errors, lyLine{num: line.num, text: all})
+        (reNoteOrChord.MatchString(right) &&
+          !strings.Contains(right, "=")) {
+        errs = append(errs, lyLine{num: line.num, text: all})
       }
     }
   }
-  return errors
+  return errs
 }
 
 var reBassIndicator = regexp.MustCompile(`(:?st|pu|fr)Bass`)
@@ -111,76 +104,68 @@ var (
 )
 
 func cleanLines(pieceFile string) ([]lyLine, error) {
-  file, err := os.Open(pieceFile) //nolint:gosec,gocritic
+  data, err := os.ReadFile(pieceFile)
   if err != nil {
     return nil, err
   }
-  defer func() {
-    _ = file.Close()
-  }()
-  lines := make([]lyLine, 0, 300)
   num := 1
-  sca := bufio.NewScanner(file)
-  for sca.Scan() {
-    line := sca.Text()
-    if !reExcludeLine.MatchString(line) {
-      cleanLine := reRemoveKnownCmd.ReplaceAllLiteralString(line, "")
-      cleanLine = reRemoveOtherCmd.ReplaceAllLiteralString(cleanLine, "")
-      cleanLine = strings.Trim(cleanLine, " ")
-      if cleanLine != "" && reHasMusic.MatchString(cleanLine) {
-        line := lyLine{num: num, text: strings.Trim(cleanLine, " ")}
+  var lines []lyLine
+  for text := range strings.SplitSeq(string(data), "\n") {
+    if !reExcludeLine.MatchString(text) {
+      clean := reRemoveKnownCmd.ReplaceAllLiteralString(text, "")
+      clean = reRemoveOtherCmd.ReplaceAllLiteralString(clean, "")
+      clean = strings.Trim(clean, " ")
+      if clean != "" && reHasMusic.MatchString(clean) {
+        line := lyLine{num: num, text: strings.Trim(clean, " ")}
         lines = append(lines, line)
       }
     }
     num++
-  }
-  if err := sca.Err(); err != nil {
-    return nil, err
   }
   return lines, nil
 }
 
 var (
   reFirstNote = regexp.MustCompile(
-    `^[a-g]\S*|` + // first note
-    `^<[a-g][^>]+>\S*`, // first chord
+    `^[a-g]\S*|` + // First note
+    `^<[a-g][^>]+>\S*`, // First chord
   )
   reOctaveCheck = regexp.MustCompile(
-    `^[a-g](?:es|is){0,2}[,']*=[,']*\d+|` + // valid first note
-    `^<[a-g](?:es|is){0,2}[,']*=[^>]+>\d+|` + // valid first chord
-    `^[a-g](?:es|is){0,2}[+@Mm7d]`, // valid Stradella chord (no octave check)
+    `^[a-g](?:es|is){0,2}[,']*=[,']*\d+|` + // Valid first note
+    `^<[a-g](?:es|is){0,2}[,']*=[^>]+>\d+|` + // Valid first chord
+    `^[a-g](?:es|is){0,2}[+@Mm7d]`, // Valid Stradella chord (no octave check)
   )
 )
 
 func lintFirstNoteOctaveCheck(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  errs := make([]lyLine, 0, 10)
   for _, line := range lines {
     fstNote := reFirstNote.FindString(line.text)
     if fstNote != "" {
       if !reOctaveCheck.MatchString(fstNote) {
-        errors = append(errors, lyLine{num: line.num, text: fstNote})
+        errs = append(errs, lyLine{num: line.num, text: fstNote})
       }
     }
   }
-  return errors
+  return errs
 }
 
 var reNewContext = regexp.MustCompile(
-  "(?:{ |w `)[a-g]\\S*|" + // first note in new context
-  "(?:{ |w `)<[a-g][^>]+>\\S*", // first chord in new context
+  "(?:{ |w `)[a-g]\\S*|" + // First note in new context
+  "(?:{ |w `)<[a-g][^>]+>\\S*", // First chord in new context
 )
 
 func lintNewContextOctaveCheck(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  errs := make([]lyLine, 0, 10)
   for _, line := range lines {
     fstNote := reNewContext.FindString(line.text)
     if fstNote != "" {
       if !reOctaveCheck.MatchString(strings.TrimLeft(fstNote, "{ w`")) {
-        errors = append(errors, lyLine{num: line.num, text: fstNote})
+        errs = append(errs, lyLine{num: line.num, text: fstNote})
       }
     }
   }
-  return errors
+  return errs
 }
 
 var reBarCheck = regexp.MustCompile(
@@ -189,63 +174,63 @@ var reBarCheck = regexp.MustCompile(
 )
 
 func lintLineEndBarCheck(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  errs := make([]lyLine, 0, 10)
   for _, line := range lines {
     if !reBarCheck.MatchString(line.text) {
       suffix := 0
       if len(line.text) > 4 {
         suffix = len(line.text) - 4
       }
-      errors = append(errors, lyLine{num: line.num, text: line.text[suffix:]})
+      errs = append(errs, lyLine{num: line.num, text: line.text[suffix:]})
     }
   }
-  return errors
+  return errs
 }
 
 var (
   reNoteChord = regexp.MustCompile(
-    `\b[a-g]\S*|` + // first note
-    `<[a-g][^>]+>\S*`, // first chord
+    `\b[a-g]\S*|` + // First note
+    `<[a-g][^>]+>\S*`, // First chord
   )
-  reNoteComponents = regexp.MustCompile(strings.Join([]string{
-    `(?:^[a-g](?:es|is){0,2}[,']{0,4}=?[,']{0,4}`, // either note
-    `|^<[a-g][^>]+>`, // or chord
-     // or Stradella chord
-    `|^(?:[a-g](?:es|is){0,2}\+)?[a-g](?:es|is){0,2}@?[Mm7d]!?)`,
-    `\d{0,2}\.{0,2}[\[\]]?`, // duration + beaming
-    `(?:[_^]?\\?[()]|[_^]?~){0,2}`, // slurs + ties
-    `(?:-[-.>!]){0,2}`, // articulations
-    `(?:\\[ms]?[pf]{1,3})?`, // dynamic
-    `(?:\\[<>])?`, // hairpin
-    `(?:[-^_]\\\w+){0,2}`, // markup
-  }, "") + `$`)
+  reNoteComponents = regexp.MustCompile(
+    `(?:^[a-g](?:es|is){0,2}[,']{0,4}=?[,']{0,4}` + // Either note
+    `|^<[a-g][^>]+>` + // Or chord
+     // Or Stradella chord
+    `|^(?:[a-g](?:es|is){0,2}\+)?[a-g](?:es|is){0,2}@?[Mm7d]!?)` +
+    `\d{0,2}\.{0,2}[\[\]]?` + // Duration + beaming
+    `(?:[_^]?\\?[()]|[_^]?~){0,2}` + // Slurs + ties
+    `(?:-[-.>!]){0,2}` + // Articulations
+    `(?:\\[ms]?[pf]{1,3})?` + // Dynamic
+    `(?:\\[<>])?` + // Hairpin
+    `(?:[-^_]\\\w+){0,2}` + // Markup
+    `$`)
 )
 
 func lintNoteComponentOrder(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  errs := make([]lyLine, 0, 10)
   for _, line := range lines {
     notes := reNoteChord.FindAllString(line.text, -1)
     for _, note := range notes {
       note = strings.ReplaceAll(note, "`)", "")
       note = strings.ReplaceAll(note, "`", "")
       if !reNoteComponents.MatchString(note) {
-        errors = append(errors, lyLine{num: line.num, text: note})
+        errs = append(errs, lyLine{num: line.num, text: note})
       }
     }
   }
-  return errors
+  return errs
 }
 
 var (
   reBoundChord = regexp.MustCompile(`@[Mm7d]\S+ `)
   reNoteDuration = regexp.MustCompile(
-    `^\S+[123468]|` + // next note with duration
-    `^[.<][a-g]`, // skip {{ .a }}, <c e>8
+    `^\S+[123468]|` + // Next note with duration
+    `^[.<][a-g]`, // Skip {{ .a }}, <c e>8
   )
 )
 
 func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
-  errors := make([]lyLine, 0, 10)
+  errs := make([]lyLine, 0, 10)
   for _, line := range lines {
     chords := reBoundChord.FindAllStringIndex(line.text, -1)
     for _, idx := range chords {
@@ -253,19 +238,19 @@ func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
       nextNote := line.text[idx[1]:]
       nextNote = strings.TrimLeft(nextNote, " {|}%")
       if nextNote != "" && !reNoteDuration.MatchString(nextNote) {
-        errors = append(errors, lyLine{num: line.num, text: chord})
+        errs = append(errs, lyLine{num: line.num, text: chord})
       }
     }
   }
-  return errors
+  return errs
 }
 
-func printErrors(w io.Writer, title string, errors []lyLine) {
+func printErrors(w io.Writer, title string, errs []lyLine) {
   _, _ = fmt.Fprintf(w, "%s\n", YellowLight("%s", title))
-  for _, error := range errors {
-    err := strings.ReplaceAll(error.text, "%", "%%")
+  for _, error := range errs {
+    errText := strings.ReplaceAll(error.text, "%", "%%")
     _, _ = fmt.Fprintf(
-      w, "%s %s\n", BlueLight("%3d:", error.num), RedLight("%s", err),
+      w, "%s %s\n", BlueLight("%3d:", error.num), RedLight("%s", errText),
     )
   }
 }
@@ -275,52 +260,52 @@ func lintPiece(w io.Writer, piece *Piece) error {
   _, _ = fmt.Fprintf(
     w, "%s %s\n", Blue("lint"), BlueLight("%s", pieceFile),
   )
-  hasErrors := false
+  hasError := false
   lines, err := rawLines(pieceFile)
   if err != nil {
     return err
   }
-  errors := lintClefOttavaOctaveCheck(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing octave checks around clef or ottava", errors)
-    hasErrors = true
+  errs := lintClefOttavaOctaveCheck(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing octave checks around clef or ottava", errs)
+    hasError = true
   }
-  errors = lintBassIndicatorCheck(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing bass indicator", errors)
-    hasErrors = true
+  errs = lintBassIndicatorCheck(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing bass indicator", errs)
+    hasError = true
   }
   lines, err = cleanLines(pieceFile)
   if err != nil {
     return err
   }
-  errors = lintFirstNoteOctaveCheck(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing first note octave check or duration", errors)
-    hasErrors = true
+  errs = lintFirstNoteOctaveCheck(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing first note octave check or duration", errs)
+    hasError = true
   }
-  errors = lintNewContextOctaveCheck(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing new context octave check or duration", errors)
-    hasErrors = true
+  errs = lintNewContextOctaveCheck(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing new context octave check or duration", errs)
+    hasError = true
   }
-  errors = lintLineEndBarCheck(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing line end bar check", errors)
-    hasErrors = true
+  errs = lintLineEndBarCheck(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing line end bar check", errs)
+    hasError = true
   }
-  errors = lintNoteComponentOrder(lines)
-  if len(errors) > 0 {
-    printErrors(w, `* Unordered note components e.g. c'='4[(-.\mf\<^\tRit`, errors)
-    hasErrors = true
+  errs = lintNoteComponentOrder(lines)
+  if len(errs) > 0 {
+    printErrors(w, `* Unordered note components c'='4[(-.\mf\<^\tRit`, errs)
+    hasError = true
   }
-  errors = lintDurationAfterBoundChord(lines)
-  if len(errors) > 0 {
-    printErrors(w, "* Missing explicit duration after bound chord", errors)
-    hasErrors = true
+  errs = lintDurationAfterBoundChord(lines)
+  if len(errs) > 0 {
+    printErrors(w, "* Missing explicit duration after bound chord", errs)
+    hasError = true
   }
-  if hasErrors {
-    return fmt.Errorf("piece %s has linting errors", piece.ID)
+  if hasError {
+    return fmt.Errorf("%s: lint error", piece.ID)
   }
   return nil
 }
