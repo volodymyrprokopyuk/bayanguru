@@ -103,16 +103,12 @@ var (
   reHasMusic = regexp.MustCompile(`[a-g]`)
 )
 
-func cleanLines(pieceFile string) ([]lyLine, error) {
-  data, err := os.ReadFile(pieceFile)
-  if err != nil {
-    return nil, err
-  }
+func cleanLines(raw []lyLine) ([]lyLine, error) {
   num := 1
   var lines []lyLine
-  for text := range strings.SplitSeq(string(data), "\n") {
-    if !reExcludeLine.MatchString(text) {
-      clean := reRemoveKnownCmd.ReplaceAllLiteralString(text, "")
+  for _, r := range raw {
+    if !reExcludeLine.MatchString(r.text) {
+      clean := reRemoveKnownCmd.ReplaceAllLiteralString(r.text, "")
       clean = reRemoveOtherCmd.ReplaceAllLiteralString(clean, "")
       clean = strings.Trim(clean, " ")
       if clean != "" && reHasMusic.MatchString(clean) {
@@ -261,45 +257,45 @@ func lintPiece(w io.Writer, piece *Piece) error {
     w, "%s %s\n", Blue("lint"), BlueLight("%s", pieceFile),
   )
   hasError := false
-  lines, err := rawLines(pieceFile)
+  raw, err := rawLines(pieceFile)
   if err != nil {
     return err
   }
-  errs := lintClefOttavaOctaveCheck(lines)
+  errs := lintClefOttavaOctaveCheck(raw)
   if len(errs) > 0 {
     printErrors(w, "* Missing octave checks around clef or ottava", errs)
     hasError = true
   }
-  errs = lintBassIndicatorCheck(lines)
+  errs = lintBassIndicatorCheck(raw)
   if len(errs) > 0 {
     printErrors(w, "* Missing bass indicator", errs)
     hasError = true
   }
-  lines, err = cleanLines(pieceFile)
+  clean, err := cleanLines(raw)
   if err != nil {
     return err
   }
-  errs = lintFirstNoteOctaveCheck(lines)
+  errs = lintFirstNoteOctaveCheck(clean)
   if len(errs) > 0 {
     printErrors(w, "* Missing first note octave check or duration", errs)
     hasError = true
   }
-  errs = lintNewContextOctaveCheck(lines)
+  errs = lintNewContextOctaveCheck(clean)
   if len(errs) > 0 {
     printErrors(w, "* Missing new context octave check or duration", errs)
     hasError = true
   }
-  errs = lintLineEndBarCheck(lines)
+  errs = lintLineEndBarCheck(clean)
   if len(errs) > 0 {
     printErrors(w, "* Missing line end bar check", errs)
     hasError = true
   }
-  errs = lintNoteComponentOrder(lines)
+  errs = lintNoteComponentOrder(clean)
   if len(errs) > 0 {
     printErrors(w, `* Unordered note components c'='4[(-.\mf\<^\tRit`, errs)
     hasError = true
   }
-  errs = lintDurationAfterBoundChord(lines)
+  errs = lintDurationAfterBoundChord(clean)
   if len(errs) > 0 {
     printErrors(w, "* Missing explicit duration after bound chord", errs)
     hasError = true
