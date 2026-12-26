@@ -18,7 +18,7 @@
   a='16 gis fis e d cis b a | b cis b cis d e fis gis |
   a='16\<^\tRit b cis e a <a, cis>16 16 \af 16\! <b=' d> |
 
-  \tempo Sostenuno
+  \tempo Sostenuto
   <a=' cis e>8\f fis' <e, a cis>4 | <fis b d> <e a cis>8 e' |
   <d,=' fis b>4 <cis e a> | <e a cis> <a cis e>8 8 |
   <a=' d fis>8 a' <a, cis e> a' | <d, fis b> gis <a, e' a> <e a cis> |
