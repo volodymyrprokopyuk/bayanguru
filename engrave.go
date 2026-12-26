@@ -13,7 +13,6 @@ import (
 	"text/template"
 
 	pdf "github.com/pdfcpu/pdfcpu/pkg/api"
-	"github.com/pdfcpu/pdfcpu/pkg/pdfcpu/model"
 )
 
 type engraveOpt struct {
@@ -28,22 +27,28 @@ type engraveOpt struct {
   ids []string
 }
 
-func copyFile(src, dst string) (int64, error) {
-  srcFile, err := os.Open(src) //nolint:gosec,gocritic
+func copyFile(src, dst string) error {
+  data, err := os.ReadFile(src)
   if err != nil {
-    return 0, err
+    return err
   }
-  defer func() {
-    _ = srcFile.Close()
-  }()
-  dstFile, err := os.Create(dst) //nolint:gosec,gocritic
+  file, err := os.OpenFile(
+    dst, os.O_WRONLY | os.O_CREATE | os.O_EXCL, 0o644,
+  )
   if err != nil {
-    return 0, err
+    return err
   }
-  defer func() {
-    _ = dstFile.Close()
-  }()
-  return io.Copy(dstFile, srcFile)
+  _, err = file.Write(data)
+  if err != nil {
+    _ = os.Remove(dst)
+    return err
+  }
+  err = file.Close()
+  if err != nil {
+    _ = os.Remove(dst)
+    return err
+  }
+  return nil
 }
 
 func initPiece(piece *Piece) error {
@@ -69,7 +74,7 @@ func initPiece(piece *Piece) error {
     initFile = "initVc2.ly"
   }
   initFile = filepath.Join(TemplateDir, initFile)
-  _, err = copyFile(initFile, pieceFile)
+  err = copyFile(initFile, pieceFile)
   if err != nil {
     return err
   }
@@ -78,13 +83,17 @@ func initPiece(piece *Piece) error {
 }
 
 func initLyrics(piece *Piece) error {
-  lyrFile := filepath.Join(LyricsDir, lyricsFile(piece.Tit))
+  lyrFile := resolveLyrics(piece)
+  if lyrFile == "" {
+    return fmt.Errorf("%s: lyrics are disabled", piece.ID)
+  }
+  lyrFile = filepath.Join(LyricsDir, lyrFile)
   _, err := os.Stat(lyrFile)
   if err == nil {
     return fmt.Errorf("%s: %s already exists", piece.ID, lyrFile)
   }
   initFile := filepath.Join(TemplateDir, "initLyr.ly")
-  _, err = copyFile(initFile, lyrFile)
+  err = copyFile(initFile, lyrFile)
   if err != nil {
     return err
   }
@@ -150,15 +159,13 @@ func engraveScore(w io.Writer, pieceScore, pieceFile string) error {
   return lyCmd.Run()
 }
 
-var pdfCfg = model.NewDefaultConfiguration()
-
 func optimizeScore(w io.Writer, pieceFile string) error {
   piecePDF := filepath.Join(PieceDir, pieceFile + ".pdf")
   _, _ = fmt.Fprintf(
     w, "%s %s\n", Blue("optimize"), BlueLight("%s", piecePDF),
   )
   return pdf.OptimizeFile(
-    context.Background(), piecePDF, piecePDF, pdfCfg, nil,
+    context.Background(), piecePDF, piecePDF, nil, nil,
   )
 }
 
@@ -287,7 +294,7 @@ func templatePiece(
       return lhErr
     }
     piece.LeftHand = stradella(w.String())
-    if opt.excludeLyrics && piece.LyricsFile != "" {
+    if !opt.excludeLyrics && piece.LyricsFile != "" {
       w.Reset()
       lyrErr := tpl.ExecuteTemplate(&w, piece.LyricsFile, piece)
       if lyrErr != nil {
@@ -364,25 +371,25 @@ func pieceEngraver(
 }
 
 func engravePieces(pieces []*Piece, opt *engraveOpt) error {
-  ctx, cancel := context.WithCancel(context.Background())
-  defer cancel()
-  n := min(len(pieces), runtime.GOMAXPROCS(0))
-  pieceCh, errorCh := make(chan *Piece), make(chan error, n)
-  // Error goroutine create
-  var err error
-  var errorWG sync.WaitGroup
-  errorWG.Go(func() {
-    err = <- errorCh
-    // Cancel context on the first error
-    if err != nil {
-      cancel()
-    }
-  })
   // Piece template pool create
   tplPool, err := templatePool("piece.ly")
   if err != nil {
     return err
   }
+  ctx, cancel := context.WithCancel(context.Background())
+  defer cancel()
+  n := min(len(pieces), runtime.GOMAXPROCS(0))
+  pieceCh, errorCh := make(chan *Piece), make(chan error, n)
+  // Error goroutine create
+  var engraveErr error
+  var errorWG sync.WaitGroup
+  errorWG.Go(func() {
+    engraveErr = <- errorCh
+    // Cancel context on the first error
+    if engraveErr != nil {
+      cancel()
+    }
+  })
   // Piece engravers start
   var pieceWG sync.WaitGroup
   for range n {
@@ -404,7 +411,7 @@ func engravePieces(pieces []*Piece, opt *engraveOpt) error {
   // Error channel wait
   close(errorCh)
   errorWG.Wait()
-  return err
+  return engraveErr
 }
 
 func engrave (opt *engraveOpt) error {
@@ -418,7 +425,7 @@ func engrave (opt *engraveOpt) error {
     pieceID := opt.ids[0]
     piece, exist := pieceMap[pieceID]
     if !exist {
-      return fmt.Errorf("%s: piece not found", pieceID)
+      return fmt.Errorf("%s: piece ID not found", pieceID)
     }
     return initPiece(piece)
   }
@@ -427,7 +434,7 @@ func engrave (opt *engraveOpt) error {
     pieceID := opt.ids[0]
     piece, exist := pieceMap[pieceID]
     if !exist {
-      return fmt.Errorf("%s: piece not found", pieceID)
+      return fmt.Errorf("%s: piece ID not found", pieceID)
     }
     return initLyrics(piece)
   }
@@ -442,10 +449,15 @@ func engrave (opt *engraveOpt) error {
       pieces = append(pieces, piece)
     }
   } else {
+    seen := map[string]bool{}
     for _, pieceID := range opt.ids {
+      if seen[pieceID] {
+        return fmt.Errorf("%s: duplicate piece ID", pieceID)
+      }
+      seen[pieceID] = true
       piece, exist := pieceMap[pieceID]
       if !exist {
-        return fmt.Errorf("%s: piece not found", pieceID)
+        return fmt.Errorf("%s: piece ID not found", pieceID)
       }
       pieces = append(pieces, piece)
     }

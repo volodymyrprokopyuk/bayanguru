@@ -38,7 +38,7 @@ var stChords = map[string]string{
 
   "cisM": "gis, cis eis",
   "cism": "gis, cis e",
-  "cis7": "bis, c eis",
+  "cis7": "b, cis eis",
   "cisd": "ais, cis e",
 
   "fisM": "ais, cis fis",

@@ -116,30 +116,6 @@ func (p *Piece) augment() {
   }
 }
 
-func (p *Piece) addLirycs(lyrics map[string]bool) error {
-  // Explicit none lyrics
-  if p.Lyr == None {
-    return nil
-  }
-  // Explicit Lyrics2
-  if p.Lyr != "" {
-    lyrFile := lyricsFile(p.Lyr)
-    _, exist := lyrics[lyrFile]
-    if !exist {
-      return fmt.Errorf("%s: lyrics %s not found", p.ID, lyrFile)
-    }
-    p.LyricsFile = lyrFile
-    return nil
-  }
-  // Automatic Lyrics
-  lyrFile := lyricsFile(p.Tit)
-  _, exist := lyrics[lyrFile]
-  if exist {
-    p.LyricsFile = lyrFile
-  }
-  return nil
-}
-
 func (p *Piece) describe() {
   var desc []string
   // Origin (org), style (sty), genre (gnr)
@@ -158,7 +134,7 @@ func (p *Piece) describe() {
       desc = append(desc, "Арпеджіо.")
     }
     if hasInterval(frmBss) {
-      desc = append(desc, "Інтревали.")
+      desc = append(desc, "Інтервали.")
     }
     if hasChord(frmBss) {
       desc = append(desc, "Акорди.")
@@ -211,11 +187,17 @@ func (p *Piece) check() error {
   if !reID.MatchString(p.ID) {
     return fmt.Errorf("%s: invalid piece ID: %s", p.ID, p.ID)
   }
+  if p.Tit == "" {
+    return fmt.Errorf("%s: empty piece title", p.ID)
+  }
   if p.Art != "" && !reArt.MatchString(p.Art) {
     return fmt.Errorf("%s: invalid arrangement type: %s", p.ID, p.Art)
   }
   if !reLcs.MatchString(p.Lcs) {
     return fmt.Errorf("%s: invalid license: %s", p.ID, p.Lcs)
+  }
+  if p.Src == "" {
+    return fmt.Errorf("%s: empty piece source", p.ID)
   }
   if !reOrg.MatchString(p.Org) {
     return fmt.Errorf("%s: invalid origin: %s", p.ID, p.Org)

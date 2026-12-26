@@ -31,10 +31,10 @@ func rawLines(pieceFile string) ([]lyLine, error) {
 
 var (
   reClefOttava = regexp.MustCompile(
-    `(\S*) (:?\\clef (:?treble|bass)|\\ottava #\d) (\S*)`,
+    `(\S*) (?:\\clef (?:treble|bass)|\\ottava #\d) (\S*)`,
   )
   reNoteOrChord = regexp.MustCompile(`^<?[a-g]`)
-  reChordEnd = regexp.MustCompile(`[a-g](:?es|is){0,2}'*>`)
+  reChordEnd = regexp.MustCompile(`[a-g](?:es|is){0,2}'*>`)
 )
 
 func lintClefOttavaOctaveCheck(lines []lyLine) []lyLine {
@@ -43,7 +43,7 @@ func lintClefOttavaOctaveCheck(lines []lyLine) []lyLine {
     clean := strings.ReplaceAll(line.text, " | ", " ")
     match := reClefOttava.FindAllStringSubmatch(clean, -1)
     for _, group := range match {
-      left, all, right := group[1], group[0], group[4]
+      left, all, right := group[1], group[0], group[2]
       if (reNoteOrChord.MatchString(left) &&
         !strings.Contains(left, "=") &&
         !reChordEnd.MatchString(left)) ||
@@ -56,7 +56,7 @@ func lintClefOttavaOctaveCheck(lines []lyLine) []lyLine {
   return errs
 }
 
-var reBassIndicator = regexp.MustCompile(`(:?st|pu|fr)Bass`)
+var reBassIndicator = regexp.MustCompile(`(?:st|pu|fr)Bass`)
 
 func lintBassIndicatorCheck(lines []lyLine) []lyLine {
   for _, line := range lines {
@@ -73,8 +73,8 @@ var (
     `^{{ end }}$`,
     `^\\accidentalStyle [-\w]+$`,
     `^\\relative {$|^}$`,
-    `^\\lyr(:?One|Two|Three)Col`,
-    `^\\(:?noPageBreak|pageBreak)`,
+    `^\\lyr(?:One|Two|Three)Col`,
+    `^\\(?:noPageBreak|pageBreak)`,
     `^ +{{ template "\w+" }}$`,
     `^ +\\tempo (?:\w+|"[^"]+")$`,
     `^ +\\clef (?:treble|bass)$`,

@@ -42,7 +42,7 @@ func readCatalogFile(name string) ([]*Piece, error) {
   }
   err = yaml.Load(data, &catalog, yaml.WithKnownFields())
   if err != nil {
-    return nil, err
+    return nil, fmt.Errorf("%s: %w", name, err)
   }
   return catalog.Pieces, nil
 }
@@ -61,6 +61,17 @@ func listLyricsFiles() (map[string]bool, error) {
     }
   }
   return files, nil
+}
+
+func resolveLyrics(piece *Piece) string {
+  switch piece.Lyr {
+  case None: // Explicit none lyrics
+    return ""
+  case "": // Implicit Lyrics from tit
+    return lyricsFile(piece.Tit)
+  default: // Explicit Lyrics2 from lyr
+    return lyricsFile(piece.Lyr)
+  }
 }
 
 func readPieces(catalog string) (map[string]*Piece, error) {
@@ -89,10 +100,10 @@ func readPieces(catalog string) (map[string]*Piece, error) {
       if checkErr != nil {
         return nil, checkErr
       }
-      // Lyrics add
-      lyrErr := piece.addLirycs(lyrics)
-      if lyrErr != nil {
-        return nil, lyrErr
+      // Lyrics resolve
+      lyrFile := resolveLyrics(piece)
+      if lyrics[lyrFile] {
+        piece.LyricsFile = lyrFile
       }
       // Piece ID check uniqueness
       _, exist := pieceMap[piece.ID]

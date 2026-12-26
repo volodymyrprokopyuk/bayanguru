@@ -125,7 +125,7 @@ var queries = map[string]string{
   "ens": "piece ensemble",
 }
 
-func buildQueries(cmd *cli.Command) (map[string]string, error) {
+func buildQueries(cmd *cli.Command) map[string]string {
   qs := map[string]string{}
   for name := range queries {
     query := cmd.String(name)
@@ -133,7 +133,7 @@ func buildQueries(cmd *cli.Command) (map[string]string, error) {
       qs[name] = query
     }
   }
-  return qs, nil
+  return qs
 }
 
 func playAction(ctx context.Context, cmd *cli.Command) error {
@@ -147,11 +147,7 @@ func playAction(ctx context.Context, cmd *cli.Command) error {
     list: list,
   }
   // Queries build
-  qs, err := buildQueries(cmd)
-  if err != nil {
-    return err
-  }
-  opt.queries = qs
+  opt.queries = buildQueries(cmd)
   // Pieces play
   return play(opt)
 }
