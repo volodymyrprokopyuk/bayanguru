@@ -104,7 +104,6 @@ var (
 )
 
 func cleanLines(raw []lyLine) ([]lyLine, error) {
-  num := 1
   var lines []lyLine
   for _, r := range raw {
     if !reExcludeLine.MatchString(r.text) {
@@ -112,11 +111,10 @@ func cleanLines(raw []lyLine) ([]lyLine, error) {
       clean = reRemoveOtherCmd.ReplaceAllLiteralString(clean, "")
       clean = strings.Trim(clean, " ")
       if clean != "" && reHasMusic.MatchString(clean) {
-        line := lyLine{num: num, text: strings.Trim(clean, " ")}
+        line := lyLine{num: r.num, text: strings.Trim(clean, " ")}
         lines = append(lines, line)
       }
     }
-    num++
   }
   return lines, nil
 }

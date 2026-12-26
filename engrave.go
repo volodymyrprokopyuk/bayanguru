@@ -2,6 +2,7 @@ package bayanguru
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -22,6 +23,7 @@ type engraveOpt struct {
   initLyrics bool
   includeMeta bool
   excludeLyrics bool
+  forceEngrave bool
   lint bool
   optimize bool
   ids []string
@@ -148,7 +150,8 @@ func templatePool(targetFile string) (*sync.Pool, error) {
 func engraveScore(w io.Writer, pieceScore, pieceFile string) error {
   piecePDF := filepath.Join(PieceDir, pieceFile)
   _, _ = fmt.Fprintf(
-    w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", piecePDF))
+    w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", piecePDF),
+  )
   lyCmd := exec.Command( //nolint:gosec,gocritic
     "lilypond", "-d", "backend=cairo", "-l", "WARN",
     "-f", "pdf", "-o", piecePDF, "-",
@@ -306,6 +309,28 @@ func templatePiece(
   return nil
 }
 
+func isOutdated(dst string, srcs ...string) (bool, error) {
+  dstInfo, err := os.Stat(dst)
+  // Destination does not exist
+  if errors.Is(err, os.ErrNotExist) {
+    return true, nil
+  }
+  if err != nil {
+    return false, err
+  }
+  for _, src := range srcs {
+    srcInfo, srcErr := os.Stat(src)
+    if srcErr != nil {
+      return false, srcErr
+    }
+    // Source updated
+    if srcInfo.ModTime().After(dstInfo.ModTime()) {
+      return true, nil
+    }
+  }
+  return false, nil
+}
+
 func engravePiece(
   w io.Writer, tplPool *sync.Pool, piece *Piece, opt *engraveOpt,
 ) error {
@@ -318,10 +343,28 @@ func engravePiece(
       return err
     }
   }
+  // Outdated PDF check
+  piecePDF := filepath.Join(PieceDir, piece.File + ".pdf")
+  pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
+  sources := []string{pieceFile}
+  if piece.LyricsFile != "" {
+    lyrFile := filepath.Join(LyricsDir, piece.LyricsFile)
+    sources = append(sources, lyrFile)
+  }
+  outdated, err := isOutdated(piecePDF, sources...)
+  if err != nil {
+    return err
+  }
+  if !opt.forceEngrave && !outdated {
+    _, _ = fmt.Fprintf(
+      w, "%s %s\n", Green("up-to-date"), BlueLight(piecePDF),
+    )
+    return nil
+  }
   // Templates create
   tpl := tplPool.Get().(*template.Template) //nolint:errcheck,gocritic
   defer tplPool.Put(tpl)
-  err := templatePiece(tpl, piece, opt)
+  err = templatePiece(tpl, piece, opt)
   if err != nil {
     return err
   }

@@ -27,6 +27,7 @@ func engraveAction(ctx context.Context, cmd *cli.Command) error {
   initLyrics := cmd.Bool("init-lyrics")
   includeMeta := cmd.Bool("include-meta")
   excludeLyrics := cmd.Bool("exclude-lyrics")
+  forceEngrave := cmd.Bool("force-engrave")
   lint := cmd.Bool("lint")
   optimize := cmd.Bool("optimize")
   ids := cmd.Args().Slice()
@@ -45,6 +46,7 @@ func engraveAction(ctx context.Context, cmd *cli.Command) error {
     initLyrics: initLyrics,
     includeMeta: includeMeta,
     excludeLyrics: excludeLyrics,
+    forceEngrave: forceEngrave,
     lint: lint,
     optimize: optimize,
     ids: ids,
@@ -63,7 +65,8 @@ func engraveCmd() *cli.Command {
 `
    bayanguru engrave [-c catalog] pieces... [--init] [--init-lyrics]
    bayanguru engrave [-c catalog] --book books...
-   bayanguru engrave --include-meta --exclude-lyrics --lint --optimize`,
+   bayanguru engrave --include-meta --exclude-lyrics
+     --force-engrave --lint --optimize`,
     Action: engraveAction,
   }
   cmd.Flags = []cli.Flag{
@@ -93,6 +96,10 @@ func engraveCmd() *cli.Command {
     &cli.BoolFlag{
       Name: "exclude-lyrics",
       Usage: "exclude lyrics after piece score",
+    },
+    &cli.BoolFlag{
+      Name: "force-engrave",
+      Usage: "force engraving up-to-date piece",
     },
     &cli.BoolFlag{
       Name: "lint",
