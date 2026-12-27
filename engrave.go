@@ -60,7 +60,7 @@ func initPiece(piece *Piece) error {
   if err == nil {
     return fmt.Errorf("%s: %s already exists", piece.ID, pieceFile)
   }
-  err = os.MkdirAll(pieceDir, 0o755) //nolint:gosec,gocritic
+  err = os.MkdirAll(pieceDir, 0o755)
   if err != nil {
     return err
   }
@@ -152,9 +152,14 @@ func engraveScore(w io.Writer, pieceScore, pieceFile string) error {
   _, _ = fmt.Fprintf(
     w, "%s %s\n", Blue("engrave"), BlueLight("%s.pdf", piecePDF),
   )
-  lyCmd := exec.Command( //nolint:gosec,gocritic
-    "lilypond", "-d", "backend=cairo", "-l", "WARN",
-    "-f", "pdf", "-o", piecePDF, "-",
+  lyCmd := exec.Command(
+    "lilypond",
+    "-d", "backend=cairo",
+    "-d", "no-point-and-click", // PDF size reduction
+    "-d", "warning-as-error",
+    "-l", "WARN",
+    "-f", "pdf",
+    "-o", piecePDF, "-",
   )
   lyCmd.Stdin = strings.NewReader(pieceScore)
   lyCmd.Stdout = w
@@ -357,12 +362,12 @@ func engravePiece(
   }
   if !opt.forceEngrave && !outdated {
     _, _ = fmt.Fprintf(
-      w, "%s %s\n", Blue("up-to-date"), BlueLight(piecePDF),
+      w, "%s %s\n", Blue("up-to-date"), BlueLight("%s", piecePDF),
     )
     return nil
   }
   // Templates create
-  tpl := tplPool.Get().(*template.Template) //nolint:errcheck,gocritic
+  tpl := tplPool.Get().(*template.Template)
   defer tplPool.Put(tpl)
   err = templatePiece(tpl, piece, opt)
   if err != nil {

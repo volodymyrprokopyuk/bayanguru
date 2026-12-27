@@ -23,7 +23,6 @@ type playOpt struct {
 }
 
 func filterPlayed(pieces map[string]*Piece) error {
-  //nolint:gosec,gocritic
   file, err := os.OpenFile(PlayedFile, os.O_CREATE | os.O_RDONLY, 0o644)
   if err != nil {
     return err
@@ -41,11 +40,11 @@ func filterPlayed(pieces map[string]*Piece) error {
 
 func openPiece(piece *Piece) error {
   piecePDF := filepath.Join(PieceDir, piece.File + ".pdf")
-  return exec.Command("xdg-open", piecePDF).Run() //nolint:gosec,gocritic
+  return exec.Command("xdg-open", piecePDF).Run()
 }
 
 func addToPlayed(pieceID string) error {
-  file, err := os.OpenFile( //nolint:gosec,gocritic
+  file, err := os.OpenFile(
     PlayedFile, os.O_CREATE | os.O_WRONLY | os.O_APPEND, 0o644,
   )
   if err != nil {

@@ -239,173 +239,33 @@ markupInsideSlur = {
 ))
 
 % Lyrics
-#(define-markup-command (lyrOneColOne layout props a aa)
-  (markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT) {
-          \line { \vspace #1.5 #a #aa }
+#(define-markup-command (lyrColumns layout props cols args)
+  (index? markup-list?)
+  (define (verses args)
+    (if (null? args) '()
+      (cons #{ \markup \line { \vspace #1.5 #(car args) #(cadr args) } #}
+        (verses (cddr args)))))
+  (let* ((cells (list->vector (verses args)))
+         (len (vector-length cells))
+         (rows (ceiling-quotient len cols)))
+    (interpret-markup layout props
+      #{
+        \markup \fill-line {
+          \column {
+            \override #'(padding . 10)
+            \table #(make-list cols LEFT) #(append-map
+              (lambda (row)
+                (map (lambda (col)
+                  (let ((i (+ row (* col rows))))
+                    (if (< i len) (vector-ref cells i) (markup #:null))))
+                  (iota cols)))
+              (iota rows))
+          }
         }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrOneColTwo layout props a aa b bb)
-  (markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #b #bb }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrOneColThree layout props a aa b bb c cc)
-  (markup? markup? markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #c #cc }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrOneColFour layout props a aa b bb c cc d dd)
-  (markup? markup? markup? markup? markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #c #cc }
-          \line { \vspace #1.5 #d #dd }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrTwoColTwo layout props a aa b bb)
-  (markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT ,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #b #bb }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrTwoColFour layout props a aa b bb c cc d dd)
-  (markup? markup? markup? markup?
-   markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT ,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #c #cc }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #d #dd }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrTwoColSix layout props a aa b bb c cc d dd e ee f ff)
-  (markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT ,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #d #dd }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #e #ee }
-          \line { \vspace #1.5 #c #cc }
-          \line { \vspace #1.5 #f #ff }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrTwoColEight layout props a aa b bb c cc d dd e ee f ff g gg h hh)
-  (markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT ,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #e #ee }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #f #ff }
-          \line { \vspace #1.5 #c #cc }
-          \line { \vspace #1.5 #g #gg }
-          \line { \vspace #1.5 #d #dd }
-          \line { \vspace #1.5 #h #hh }
-        }
-      }
-    }
-  #}
-))
-#(define-markup-command (lyrTwoColTen layout props a aa b bb c cc d dd e ee f ff g gg h hh i ii j jj)
-  (markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?
-   markup? markup? markup? markup?)
-  (interpret-markup layout props
-  #{
-    \markup \fill-line {
-      \column {
-        \override #'(padding . 10)
-        \table #`(,LEFT ,LEFT) {
-          \line { \vspace #1.5 #a #aa }
-          \line { \vspace #1.5 #f #ff }
-          \line { \vspace #1.5 #b #bb }
-          \line { \vspace #1.5 #g #gg }
-          \line { \vspace #1.5 #c #cc }
-          \line { \vspace #1.5 #h #hh }
-          \line { \vspace #1.5 #d #dd }
-          \line { \vspace #1.5 #i #ii }
-          \line { \vspace #1.5 #e #ee }
-          \line { \vspace #1.5 #j #jj }
-        }
-      }
-    }
-  #}
-))
+      #}
+    )
+  )
+)
 #(define-markup-command (lyrRep layout props lyr n)
   (markup? markup?)
   (interpret-markup layout props
@@ -554,7 +414,7 @@ tocSection = #(define-music-function
   {{ end }}
 }
 {{ if .Lyrics }}
-\markup \column {
+\markuplist {
   {{ if .Aut }}
     \fill-line { \null \italic "{{ .Aut }}" }
   {{ end }}
