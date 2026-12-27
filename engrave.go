@@ -357,7 +357,7 @@ func engravePiece(
   }
   if !opt.forceEngrave && !outdated {
     _, _ = fmt.Fprintf(
-      w, "%s %s\n", Green("up-to-date"), BlueLight(piecePDF),
+      w, "%s %s\n", Blue("up-to-date"), BlueLight(piecePDF),
     )
     return nil
   }

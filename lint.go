@@ -21,9 +21,8 @@ func rawLines(pieceFile string) ([]lyLine, error) {
   }
   num := 1
   var lines []lyLine
-  for text := range strings.SplitSeq(string(data), "\n") {
-    line := lyLine{num: num, text: text}
-    lines = append(lines, line)
+  for line := range strings.SplitSeq(string(data), "\n") {
+    lines = append(lines, lyLine{num: num, text: line})
     num++
   }
   return lines, nil
@@ -34,7 +33,7 @@ var (
     `(\S*) (?:\\clef (?:treble|bass)|\\ottava #\d) (\S*)`,
   )
   reNoteOrChord = regexp.MustCompile(`^<?[a-g]`)
-  reChordEnd = regexp.MustCompile(`[a-g](?:es|is){0,2}'*>`)
+  reChordEnd = regexp.MustCompile(`[a-g](?:es|is){0,2}[',]*>`)
 )
 
 func lintClefOttavaOctaveCheck(lines []lyLine) []lyLine {
@@ -103,20 +102,19 @@ var (
   reHasMusic = regexp.MustCompile(`[a-g]`)
 )
 
-func cleanLines(raw []lyLine) ([]lyLine, error) {
+func cleanLines(raw []lyLine) []lyLine {
   var lines []lyLine
-  for _, r := range raw {
-    if !reExcludeLine.MatchString(r.text) {
-      clean := reRemoveKnownCmd.ReplaceAllLiteralString(r.text, "")
+  for _, line := range raw {
+    if !reExcludeLine.MatchString(line.text) {
+      clean := reRemoveKnownCmd.ReplaceAllLiteralString(line.text, "")
       clean = reRemoveOtherCmd.ReplaceAllLiteralString(clean, "")
       clean = strings.Trim(clean, " ")
       if clean != "" && reHasMusic.MatchString(clean) {
-        line := lyLine{num: r.num, text: strings.Trim(clean, " ")}
-        lines = append(lines, line)
+        lines = append(lines, lyLine{num: line.num, text: clean})
       }
     }
   }
-  return lines, nil
+  return lines
 }
 
 var (
@@ -132,7 +130,7 @@ var (
 )
 
 func lintFirstNoteOctaveCheck(lines []lyLine) []lyLine {
-  errs := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
     fstNote := reFirstNote.FindString(line.text)
     if fstNote != "" {
@@ -150,7 +148,7 @@ var reNewContext = regexp.MustCompile(
 )
 
 func lintNewContextOctaveCheck(lines []lyLine) []lyLine {
-  errs := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
     fstNote := reNewContext.FindString(line.text)
     if fstNote != "" {
@@ -168,7 +166,7 @@ var reBarCheck = regexp.MustCompile(
 )
 
 func lintLineEndBarCheck(lines []lyLine) []lyLine {
-  errs := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
     if !reBarCheck.MatchString(line.text) {
       suffix := 0
@@ -201,7 +199,7 @@ var (
 )
 
 func lintNoteComponentOrder(lines []lyLine) []lyLine {
-  errs := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
     notes := reNoteChord.FindAllString(line.text, -1)
     for _, note := range notes {
@@ -216,7 +214,7 @@ func lintNoteComponentOrder(lines []lyLine) []lyLine {
 }
 
 var (
-  reBoundChord = regexp.MustCompile(`@[Mm7d]\S+ `)
+  reBoundChord = regexp.MustCompile(`@[Mm7d]\S* `)
   reNoteDuration = regexp.MustCompile(
     `^\S+[123468]|` + // Next note with duration
     `^[.<][a-g]`, // Skip {{ .a }}, <c e>8
@@ -224,7 +222,7 @@ var (
 )
 
 func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
-  errs := make([]lyLine, 0, 10)
+  var errs []lyLine
   for _, line := range lines {
     chords := reBoundChord.FindAllStringIndex(line.text, -1)
     for _, idx := range chords {
@@ -241,10 +239,9 @@ func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
 
 func printErrors(w io.Writer, title string, errs []lyLine) {
   _, _ = fmt.Fprintf(w, "%s\n", YellowLight("%s", title))
-  for _, error := range errs {
-    errText := strings.ReplaceAll(error.text, "%", "%%")
+  for _, err := range errs {
     _, _ = fmt.Fprintf(
-      w, "%s %s\n", BlueLight("%3d:", error.num), RedLight("%s", errText),
+      w, "%s %s\n", BlueLight("%3d:", err.num), RedLight("%s", err.text),
     )
   }
 }
@@ -269,10 +266,7 @@ func lintPiece(w io.Writer, piece *Piece) error {
     printErrors(w, "* Missing bass indicator", errs)
     hasError = true
   }
-  clean, err := cleanLines(raw)
-  if err != nil {
-    return err
-  }
+  clean := cleanLines(raw)
   errs = lintFirstNoteOctaveCheck(clean)
   if len(errs) > 0 {
     printErrors(w, "* Missing first note octave check or duration", errs)
