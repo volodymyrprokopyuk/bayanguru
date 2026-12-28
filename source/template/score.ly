@@ -321,7 +321,7 @@ tocSection = #(define-music-function
   }
 }
 
-{{ define "pieceTOCEntry" }}
+{{ define "pieceTOCItem" }}
   \markup {
     \caps id: "{{ .ID }}" "{{ .Tit }}"
     {{ if .Com }} \italic "{{ .Com }}" {{ end }}

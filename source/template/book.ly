@@ -55,13 +55,13 @@
         }
         \tocSection "tocSec{{ $i }}" \markup "{{ .Tit }}"
         {{ range .Pieces }}
-          \tocItem "tocSec{{ $i }}"."{{ .ID }}" {{ template "pieceTOCEntry" . }}
+          \tocItem "tocSec{{ $i }}"."{{ .ID }}" {{ template "pieceTOCItem" . }}
           {{ template "pieceScore" . }}
         {{ end }}
       {{ end }}
     {{ else }} % Book without sections
       {{ range .Pieces }}
-        \tocItem {{ template "pieceTOCEntry" . }}
+        \tocItem {{ template "pieceTOCItem" . }}
         {{ template "pieceScore" . }}
       {{ end }}
     {{ end }}
