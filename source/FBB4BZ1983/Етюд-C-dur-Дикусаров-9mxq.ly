@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo Moderado
+  \tempo Moderato
   \clef treble
   \key c \major
   \time 4/4

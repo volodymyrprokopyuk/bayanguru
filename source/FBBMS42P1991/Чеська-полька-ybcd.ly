@@ -22,7 +22,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo Gaio
+  \tempo Giocoso
   \clef treble
   \key g \major
   \time 2/4

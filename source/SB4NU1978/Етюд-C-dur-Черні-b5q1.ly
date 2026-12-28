@@ -9,7 +9,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Lento con espressivo"
+  \tempo "Lento espressivo"
   \clef treble
   \key c \major
   \time 4/4

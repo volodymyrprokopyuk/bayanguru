@@ -66,6 +66,43 @@ func lintBassIndicatorCheck(lines []lyLine) []lyLine {
   return []lyLine{{num: len(lines), text: "missing bass indicator"}}
 }
 
+func wordSet(words string) map[string]bool {
+  set := map[string]bool{}
+  for word := range strings.FieldsSeq(words) {
+    set[word] = true
+  }
+  return set
+}
+
+var (
+  reTempo = regexp.MustCompile(`\\tempo (?:"([^"]+)"|(\w+))`)
+  tempoWords = wordSet(`
+    grave largo larghetto lento adagio andante andantino moderato
+    allegretto allegro vivace vivo presto prestissimo
+    agitato animato appassionato brillante cantabile comodo dolce energico
+    espressivo giocoso giusto grazioso largamente leggiero maestoso marcato
+    mesto pesante risoluto rubato scherzando semplice sostenuto tranquillo
+    accelerando stringendo mosso moto tempo i l'istesso
+    a assai con di ma meno molto non più poco quasi sempre tanto troppo
+    anima brio fuoco spirito
+    marcia mazurka minuetto polacca polka valse
+  `)
+)
+
+func lintTempoSpelling(lines []lyLine) []lyLine {
+  var errs []lyLine
+  for _, line := range lines {
+    for _, match := range reTempo.FindAllStringSubmatch(line.text, -1) {
+      for word := range strings.FieldsSeq(match[1] + match[2]) {
+        if !tempoWords[strings.ToLower(word)] {
+          errs = append(errs, lyLine{num: line.num, text: word})
+        }
+      }
+    }
+  }
+  return errs
+}
+
 var (
   reExcludeLine = regexp.MustCompile(strings.Join([]string{
     `^{{ define "\w+" }}$`,
@@ -264,6 +301,11 @@ func lintPiece(w io.Writer, piece *Piece) error {
   errs = lintBassIndicatorCheck(raw)
   if len(errs) > 0 {
     printErrors(w, "* Missing bass indicator", errs)
+    hasError = true
+  }
+  errs = lintTempoSpelling(raw)
+  if len(errs) > 0 {
+    printErrors(w, "* Unknown tempo word", errs)
     hasError = true
   }
   clean := cleanLines(raw)

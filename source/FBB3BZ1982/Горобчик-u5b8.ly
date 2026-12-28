@@ -9,7 +9,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Allegretto scherzoso"
+  \tempo "Allegretto scherzando"
   \clef treble
   \key c \major
   \time 4/4

@@ -14,7 +14,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo Commodo
+  \tempo Comodo
   \clef treble
   \key c \major
   \time 4/4

@@ -10,7 +10,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Allegro al unghero"
+  \tempo Allegro
   \clef treble
   \key f \major
   \time 2/4

@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo Solenne
+  \tempo Maestoso
   \clef treble
   \key g \major
   \time 4/4

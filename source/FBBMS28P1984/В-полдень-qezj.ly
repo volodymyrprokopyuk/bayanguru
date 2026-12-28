@@ -5,7 +5,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Moderato largamento"
+  \tempo "Moderato largamente"
   \clef treble
   \key c \major
   \time 4/4

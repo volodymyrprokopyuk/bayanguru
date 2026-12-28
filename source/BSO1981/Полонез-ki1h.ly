@@ -21,7 +21,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Tempo di pollaca"
+  \tempo "Tempo di polacca"
   \clef treble
   \key a \minor
   \time 3/4

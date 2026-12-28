@@ -24,7 +24,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo Solenne
+  \tempo Maestoso
   \clef treble
   \key bes \major
   \time 4/4

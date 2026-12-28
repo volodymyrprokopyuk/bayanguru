@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo Andantion
+  \tempo Andantino
   \clef treble
   \key a \minor
   \time 4/4

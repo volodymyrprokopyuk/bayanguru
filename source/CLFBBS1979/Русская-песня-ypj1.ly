@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo Alegretto
+  \tempo Allegretto
   \clef treble
   \key a \minor
   \time 4/4

@@ -34,7 +34,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Tranquillo caloroso"
+  \tempo "Tranquillo espressivo"
   \clef treble
   \key b \minor
   \time 6/8
