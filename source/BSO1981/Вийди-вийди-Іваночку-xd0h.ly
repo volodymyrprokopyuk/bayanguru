@@ -4,7 +4,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Vivo"
+  \tempo Vivo
   \clef treble
   \key a \minor
   \time 3/4

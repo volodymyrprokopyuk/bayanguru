@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo "Lento. Rubato"
+  \tempo "Lento rubato"
   \clef treble
   \key f \major
   \time 3/4

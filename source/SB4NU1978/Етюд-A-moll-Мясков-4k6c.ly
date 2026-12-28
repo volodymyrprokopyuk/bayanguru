@@ -15,7 +15,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Allegro moderator, dramatico"
+  \tempo "Allegro moderato dramatico"
   \clef treble
   \key a \minor
   \time 4/4

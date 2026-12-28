@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo "Sostenuto, cantabile"
+  \tempo "Sostenuto cantabile"
   \clef treble
   \key a \minor
   \time 4/4

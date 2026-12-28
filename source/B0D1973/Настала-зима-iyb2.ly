@@ -8,7 +8,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo Moderator
+  \tempo Moderato
   \clef treble
   \key c \major
   \time 4/4

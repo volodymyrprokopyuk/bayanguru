@@ -45,7 +45,7 @@
 
 {{ define "rightHand" }}
 \relative {
-  \tempo "Con moto, energico"
+  \tempo "Con moto energico"
   \clef treble
   \key f \major
   \time 3/4

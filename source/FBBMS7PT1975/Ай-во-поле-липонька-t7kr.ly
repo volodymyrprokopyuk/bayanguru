@@ -1,6 +1,6 @@
 {{ define "rightHand" }}
 \relative {
-  \tempo "Non troppo adagio. Cantabile"
+  \tempo "Non troppo adagio cantabile"
   \clef treble
   \key bes \major
   \time 4/4
