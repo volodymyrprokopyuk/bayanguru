@@ -34,6 +34,7 @@ aPes = \markup \italic pesante
 % Dynamic
 dCre = \markup \lower #3 \italic "cresc."
 dDim = \markup \lower #3 \italic "dim."
+
 #(define-markup-command (dAlt layout props d1 d2) (markup? markup?)
   (interpret-markup layout props
     #{
@@ -41,7 +42,8 @@ dDim = \markup \lower #3 \italic "dim."
         \dynamic #d1 \bold \italic ( \dynamic #d2 \bold \italic )
       }
     #}
-))
+  )
+)
 
 % Tempo
 tRit = "rit."
@@ -57,6 +59,7 @@ barFermata = \mark \markup \musicglyph #"scripts.ufermata"
 barSegno = \mark \markup \segno
 segnoTrio = \markup { \fontsize #2 "Trio" }
 segnoCoda = \markup { \fontsize #2 "Coda" }
+
 segnoRep = #(define-music-function (a b) (markup? markup?)
   #{
     \tweak direction #DOWN \textEndMark \markup {
@@ -64,6 +67,7 @@ segnoRep = #(define-music-function (a b) (markup? markup?)
     }
   #}
 )
+
 segnoDC = \segnoRep \markup { D.C. al \coda } "e poi la Coda"
 segnoDS = \segnoRep \markup { D.S. \segno al \coda } "e poi la Coda"
 
@@ -175,6 +179,7 @@ markupInsideSlur = {
   \once \override TextScript.outside-staff-priority = ##f
   \once \override TextScript.avoid-slur = #'inside
 }
+
 #(define-markup-command (uTurn layout props up) (markup?)
   (interpret-markup layout props
     #{
@@ -183,7 +188,9 @@ markupInsideSlur = {
          \musicglyph "scripts.turn"
       }
     #}
-))
+  )
+)
+
 #(define-markup-command (dTurn layout props down) (markup?)
   (interpret-markup layout props
   #{
@@ -193,6 +200,7 @@ markupInsideSlur = {
     }
   #}
 ))
+
 #(define-markup-command (udTurn layout props up down) (markup? markup?)
   (interpret-markup layout props
   #{
@@ -232,6 +240,7 @@ markupInsideSlur = {
     )
   )
 )
+
 #(define-markup-command (lyrRep layout props lyr n)
   (markup? markup?)
   (interpret-markup layout props
@@ -239,6 +248,7 @@ markupInsideSlur = {
     \markup { \line { #lyr \hspace #3 \italic \concat { (#n) } } }
   #}
 ))
+
 #(define-markup-command (lyrChorus layout props) ()
   (interpret-markup layout props
   #{
@@ -311,83 +321,81 @@ tocSection = #(define-music-function
   }
 }
 
-{{ define "pieceTocItem" }}
-\tocItem \markup {
-  \caps id: "{{ .ID }}" "{{ .Tit }}"
-  {{ if .Com }} \italic "{{ .Com }}" {{ end }}
-  {{ if .Arr }} \italic "{{ .UkrArt }}{{ .Arr }}" {{ end }}
-  {{ if .Aut }} \italic "{{ .Aut }}" {{ end }}
-}
+{{ define "pieceTOCEntry" }}
+  \markup {
+    \caps id: "{{ .ID }}" "{{ .Tit }}"
+    {{ if .Com }} \italic "{{ .Com }}" {{ end }}
+    {{ if .Arr }} \italic "{{ .UkrArt }}{{ .Arr }}" {{ end }}
+    {{ if .Aut }} \italic "{{ .Aut }}" {{ end }}
+  }
+{{ end }}
+
+{{ define "bayan" }}
+  \new PianoStaff = bayan <<
+    \new Staff = rightHand { {{ .RightHand }} }
+    \new Staff = leftHand { {{ .LeftHand }} }
+  >>
 {{ end }}
 
 {{ define "pieceScore" }}
-\score {
-  \header {
-    tit = "{{ .Tit }}"
-    sub = "{{ .Sub }}"
-    com = "{{ .Com }}"
-    arr = "{{ .UkrArt }}{{ .Arr }}"
-    id = "{{ .ID }}"
-    org = "{{ .Org }}"
-    sty = "{{ .Sty }}"
-    gnr = "{{ .Gnr }}"
-    ton = "{{ .Ton | join ` ` }}"
-    frm = "{{ .Frm | join ` ` }}"
-    bss = "{{ .Bss | join ` ` }}"
-    lvl = "{{ .Lvl }}"
+  \score {
+    \header {
+      tit = "{{ .Tit }}"
+      sub = "{{ .Sub }}"
+      com = "{{ .Com }}"
+      arr = "{{ .UkrArt }}{{ .Arr }}"
+      id = "{{ .ID }}"
+      org = "{{ .Org }}"
+      sty = "{{ .Sty }}"
+      gnr = "{{ .Gnr }}"
+      ton = "{{ .Ton | join ` ` }}"
+      frm = "{{ .Frm | join ` ` }}"
+      bss = "{{ .Bss | join ` ` }}"
+      lvl = "{{ .Lvl }}"
+    }
+    {{ if eq .Ens "sol" }}
+      {{ template "bayan" . }}
+    {{ end }}
+    {{ if eq .Ens "duo" }}
+      <<
+        \new PianoStaff = bayanOne <<
+          \new Staff = rightHandOne { {{ .RightHandOne }} }
+          \new Staff = leftHandOne { {{ .LeftHandOne }} }
+        >>
+        \new PianoStaff = bayanTwo <<
+          \new Staff = rightHandTwo { {{ .RightHandTwo }} }
+          \new Staff = leftHandTwo { {{ .LeftHandTwo }} }
+        >>
+      >>
+    {{ end }}
+    {{ if eq .Ens "vc1" }}
+      <<
+        \new ChoirStaff = choir <<
+          \override ChoirStaff.SystemStartBracket.collapse-height = #4
+          \new Staff = vocal { {{ .Vocal }} }
+        >>
+        {{ template "bayan" . }}
+      >>
+    {{ end }}
+    {{ if eq .Ens "vc2" }}
+      <<
+        \new ChoirStaff = choir <<
+          \new Staff = vocalOne { {{ .VocalOne }} }
+          \new Staff = vocalTwo { {{ .VocalTwo }} }
+        >>
+        {{ template "bayan" . }}
+      >>
+    {{ end }}
   }
-  {{ if eq .Ens "sol" }}
-    \new PianoStaff = bayan <<
-      \new Staff = rightHand { {{ .RightHand }} }
-      \new Staff = leftHand { {{ .LeftHand }} }
-    >>
+  {{ if .Lyrics }}
+    \markuplist {
+      {{ if .Aut }}
+        \fill-line { \null \italic "{{ .Aut }}" }
+      {{ end }}
+      {{ .Lyrics }}
+    }
+    \pageBreak
   {{ end }}
-  {{ if eq .Ens "duo" }}
-    <<
-      \new PianoStaff = bayanOne <<
-        \new Staff = rightHandOne { {{ .RightHandOne }} }
-        \new Staff = leftHandOne { {{ .LeftHandOne }} }
-      >>
-      \new PianoStaff = bayanTwo <<
-        \new Staff = rightHandTwo { {{ .RightHandTwo }} }
-        \new Staff = leftHandTwo { {{ .LeftHandTwo }} }
-      >>
-    >>
-  {{ end }}
-  {{ if eq .Ens "vc1" }}
-    <<
-      \new ChoirStaff = choir <<
-        \override ChoirStaff.SystemStartBracket.collapse-height = #4
-        \new Staff = vocal { {{ .Vocal }} }
-      >>
-      \new PianoStaff = bayan <<
-        \new Staff = rightHand { {{ .RightHand }} }
-        \new Staff = leftHand { {{ .LeftHand }} }
-      >>
-    >>
-  {{ end }}
-  {{ if eq .Ens "vc2" }}
-    <<
-      \new ChoirStaff = choir <<
-        \new Staff = vocalOne { {{ .VocalOne }} }
-        \new Staff = vocalTwo { {{ .VocalTwo }} }
-      >>
-      \new PianoStaff = bayan <<
-        \new Staff = rightHand { {{ .RightHand }} }
-        \new Staff = leftHand { {{ .LeftHand }} }
-      >>
-    >>
-  {{ end }}
-}
-{{ if .Lyrics }}
-\markuplist {
-  {{ if .Aut }}
-    \fill-line { \null \italic "{{ .Aut }}" }
-  {{ end }}
-  {{ .Lyrics }}
-}
-\pageBreak
-{{ end }}
 {{ end }}
 
 {{ block "piece" . }} {{ end }}
