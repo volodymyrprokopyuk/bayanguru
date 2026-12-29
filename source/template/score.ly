@@ -167,6 +167,43 @@ trio = #(define-music-function (vone vtwo vthree)
 % Volta
 hSpace = \once \override NoteHead.extra-spacing-width = #'(-2.5 . 0)
 
+% Slur open towards a bar line
+#(define ((open-slur dir) slur)
+  (let* ((sys (ly:grob-system slur))
+         (x-of (lambda (grob) (ly:grob-relative-coordinate grob sys X)))
+         (sgn (ly:grob-property slur 'direction))
+         (pts (ly:slur::calc-control-points slur))
+         (pts (if (= dir RIGHT) pts (reverse pts))) ; Closed end first
+         (note (x-of (ly:item-get-column (ly:spanner-bound slur dir))))
+         (bars (filter (lambda (col) ; Bar lines beyond the open end
+             (and (eq? #t (ly:grob-property col 'non-musical))
+                  (not (interval-empty? (ly:grob-extent col col X)))
+                  (> (* dir (- (x-of col) note)) 0)))
+           (ly:grob-array->list (ly:grob-object sys 'columns)))))
+    (if (null? bars) (ly:slur::calc-control-points slur)
+      (let* ((edges (map (lambda (col)
+                 (* dir (interval-index (ly:grob-extent col sys X) (- dir))))
+               bars))
+             (x0 (car (first pts)))
+             (x1 (- (* dir (- (apply min edges) 0.4)) (x-of slur)))
+             (dx (- x1 x0))
+             (y0 (cdr (first pts)))
+             (y1 (+ (cdr (last pts)) (* sgn 0.5)))
+             (top (* sgn (max (* sgn (cdr (second pts)))
+                              (* sgn (cdr (third pts)))
+                              (+ (max (* sgn y0) (* sgn y1)) 0.6))))
+             (new (list (cons x0 y0)
+                        (cons (+ x0 (* 0.3 dx)) top)
+                        (cons (+ x0 (* 0.7 dx)) top)
+                        (cons x1 y1))))
+        (if (= dir RIGHT) new (reverse new))
+      )
+    )
+  )
+)
+slurOut = \tweak control-points #(open-slur RIGHT) \etc
+slurIn = \tweak control-points #(open-slur LEFT) \etc
+
 sSlur = #(define-music-function (dir prs mus) (symbol? alist? ly:music?)
   (let* ((bs (assoc-get 'wb prs 2.0)) ;; Vertical base line
          (sh (assoc-get 'ws prs 0.5)) ;; Horizontal shift
