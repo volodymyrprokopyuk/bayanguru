@@ -213,30 +213,38 @@ markupInsideSlur = {
 ))
 
 % Lyrics
-#(define-markup-command (lyrColumns layout props cols args)
+#(define-markup-list-command (lyrColumns layout props cols args)
   (index? markup-list?)
   (define (verses args)
     (if (null? args) '()
-      (cons #{ \markup \line { \vspace #1.5 #(car args) #(cadr args) } #}
+      (cons (interpret-markup layout props
+          #{ \markup \line { \vspace #1.5 #(car args) #(cadr args) } #})
         (verses (cddr args)))))
-  (let* ((cells (list->vector (verses args)))
-         (len (vector-length cells))
-         (rows (ceiling-quotient len cols)))
-    (interpret-markup layout props
-      #{
-        \markup \fill-line {
-          \column {
-            \override #'(padding . 10)
-            \table #(make-list cols LEFT) #(append-map
-              (lambda (row)
-                (map (lambda (col)
-                  (let ((i (+ row (* col rows))))
-                    (if (< i len) (vector-ref cells i) (markup #:null))))
-                  (iota cols)))
-              (iota rows))
+  (define (width cell) (interval-end (ly:stencil-extent cell X)))
+  (define (fit cell wd) ; Same width for all cells in a column
+    (make-stencil-markup
+      (ly:make-stencil (ly:stencil-expr cell) (cons 0 wd)
+        (ly:stencil-extent cell Y))))
+  (let* ((cells (verses args))
+         (rows (ceiling-quotient (length cells) cols))
+         (cell (lambda (row col)
+           (let ((i (+ row (* col rows))))
+             (if (< i (length cells)) (list-ref cells i) empty-stencil))))
+         (widths (map (lambda (col)
+           (apply max 0 (map width (filter (lambda (c) (not (ly:stencil-empty? c)))
+             (map (lambda (row) (cell row col)) (iota rows))))))
+           (iota cols))))
+    (interpret-markup-list layout props
+      (map (lambda (row)
+        #{
+          \markup \fill-line {
+            \override #'(word-space . 10)
+            \line #(map (lambda (col) (fit (cell row col) (list-ref widths col)))
+              (iota cols))
           }
-        }
-      #}
+        #})
+        (iota rows)
+      )
     )
   )
 )
@@ -388,13 +396,14 @@ tocSection = #(define-music-function
     {{ end }}
   }
   {{ if .Lyrics }}
-    \markuplist {
-      {{ if .Aut }}
-        \fill-line { \null \italic "{{ .Aut }}" }
-      {{ end }}
-      {{ .Lyrics }}
+    \paper {
+      page-breaking = #ly:minimal-breaking
     }
-    \pageBreak
+    {{ if .Aut }}
+      \markup \fill-line { \null \italic "{{ .Aut }}" }
+      \noPageBreak
+    {{ end }}
+    \markuplist { {{ .Lyrics }} }
   {{ end }}
 {{ end }}
 

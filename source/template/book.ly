@@ -18,14 +18,6 @@
       \unless \on-page #2 \fromproperty #'page:page-number-string
       \if \on-last-page \logoURL \null
     }
-    bookTitleMarkup = \markup \column {
-      \vspace #12
-      \fill-line { \fontsize #7 \bold \fromproperty #'header:tit }
-      \vspace #1
-      \fill-line { \fontsize #5 \bold \fromproperty #'header:sub }
-      \vspace #3
-      \fill-line { \logoURL }
-    }
     tocTitleMarkup = \markup \column {
       \fill-line { \fontsize #4 \bold "Зміст" }
       \vspace #1
@@ -41,31 +33,43 @@
     }
   }
   \book {
-    \header {
-      tit = "{{ .Tit }}"
-      sub = "{{ .Sub }}"
+    % Book cover
+    \bookpart {
+      \markup \column {
+        \vspace #12
+        \fill-line { \fontsize #7 \bold "{{ .Tit }}" }
+        \vspace #1
+        \fill-line { \fontsize #5 \bold "{{ .Sub }}" }
+        \vspace #3
+        \fill-line { \logoURL }
+      }
+      \pageBreak \markup \null
     }
-    \pageBreak \markup \null \pageBreak
-    {{ if len .Sections }} % Book with sections
+    % Book with sections
+    {{ if len .Sections }}
       {{ range $i, $sec := .Sections }}
-        \pageBreak
-        \markup \column {
-          \fill-line { \fontsize #6 \bold \caps "{{ .Tit }}" }
-          \vspace #1
+        \bookpart {
+          \markup \column {
+            \fill-line { \fontsize #6 \bold \caps "{{ .Tit }}" }
+            \vspace #1
+          }
+          \tocSection "tocSec{{ $i }}" \markup "{{ .Tit }}"
+          {{ range .Pieces }}
+            \tocItem "tocSec{{ $i }}"."{{ .ID }}" {{ template "pieceTOCItem" . }}
+            {{ template "pieceScore" . }}
+          {{ end }}
         }
-        \tocSection "tocSec{{ $i }}" \markup "{{ .Tit }}"
+      {{ end }}
+    % Book without sections
+    {{ else }}
+      \bookpart {
         {{ range .Pieces }}
-          \tocItem "tocSec{{ $i }}"."{{ .ID }}" {{ template "pieceTOCItem" . }}
+          \tocItem {{ template "pieceTOCItem" . }}
           {{ template "pieceScore" . }}
         {{ end }}
-      {{ end }}
-    {{ else }} % Book without sections
-      {{ range .Pieces }}
-        \tocItem {{ template "pieceTOCItem" . }}
-        {{ template "pieceScore" . }}
-      {{ end }}
+      }
     {{ end }}
-    \pageBreak
-    \markuplist \table-of-contents
+    % Book TOC
+    \bookpart { \markuplist \table-of-contents }
   }
 {{ end }}
