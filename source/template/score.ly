@@ -16,6 +16,15 @@ stBass = \markup \larger \box Г % Готовий бас = stradella bass
 puBass = \markup \larger \box Б % Чистий бас = pure bass
 frBass = \markup \larger \box В % Виборна система = free bass
 
+% Chord bound to a different bass note
+bound = #(define-music-function (root chord) (ly:pitch? ly:music?)
+  #{
+    \afterGrace 1/4 #chord {
+      \fixed c { \once \hide Stem \parenthesize $root 4 }
+    }
+  #}
+)
+
 % Pitch
 pOss = \markup \italic ossia
 

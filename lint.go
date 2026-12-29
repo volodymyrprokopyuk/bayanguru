@@ -250,30 +250,6 @@ func lintNoteComponentOrder(lines []lyLine) []lyLine {
   return errs
 }
 
-var (
-  reBoundChord = regexp.MustCompile(`@[Mm7d]\S* `)
-  reNoteDuration = regexp.MustCompile(
-    `^\S+[123468]|` + // Next note with duration
-    `^[.<][a-g]`, // Skip {{ .a }}, <c e>8
-  )
-)
-
-func lintDurationAfterBoundChord(lines []lyLine) []lyLine {
-  var errs []lyLine
-  for _, line := range lines {
-    chords := reBoundChord.FindAllStringIndex(line.text, -1)
-    for _, idx := range chords {
-      chord := line.text[idx[0]:idx[1]]
-      nextNote := line.text[idx[1]:]
-      nextNote = strings.TrimLeft(nextNote, " {|}%")
-      if nextNote != "" && !reNoteDuration.MatchString(nextNote) {
-        errs = append(errs, lyLine{num: line.num, text: chord})
-      }
-    }
-  }
-  return errs
-}
-
 func printErrors(w io.Writer, title string, errs []lyLine) {
   _, _ = fmt.Fprintf(w, "%s\n", YellowLight("%s", title))
   for _, err := range errs {
@@ -327,11 +303,6 @@ func lintPiece(w io.Writer, piece *Piece) error {
   errs = lintNoteComponentOrder(clean)
   if len(errs) > 0 {
     printErrors(w, `* Unordered note components c'='4[(-.\mf\<^\tRit`, errs)
-    hasError = true
-  }
-  errs = lintDurationAfterBoundChord(clean)
-  if len(errs) > 0 {
-    printErrors(w, "* Missing explicit duration after bound chord", errs)
     hasError = true
   }
   if hasError {

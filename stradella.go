@@ -145,10 +145,7 @@ func lyNotation(stChord string) string {
     chord = fmt.Sprintf(`\fixed c' { <%s>%s%s }`, triad, mods, name)
   }
   if bind != "" {
-    return fmt.Sprintf(
-      `\afterGrace 1/4 %s { \fixed c { \once \hide Stem \parenthesize %s4 } }`,
-      chord, root,
-    )
+    return fmt.Sprintf(`\bound %s %s`, root, chord)
   }
   return chord
 }
