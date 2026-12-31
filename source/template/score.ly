@@ -253,12 +253,11 @@ markupInsideSlur = {
         (ly:stencil-extent cell Y))))
   (let* ((cells (verses args))
     (rows (ceiling-quotient (length cells) cols))
-    (cell (lambda (row col)
+    (cell (lambda (row col) ; Missing cells keep their place
       (let ((i (+ row (* col rows))))
-        (if (< i (length cells)) (list-ref cells i) empty-stencil))))
+        (if (< i (length cells)) (list-ref cells i) point-stencil))))
     (widths (map (lambda (col)
-      (apply max 0 (map width (filter (lambda (c) (not (ly:stencil-empty? c)))
-        (map (lambda (row) (cell row col)) (iota rows))))))
+      (apply max (map (lambda (row) (width (cell row col))) (iota rows))))
       (iota cols))))
     (interpret-markup-list layout props
       (map (lambda (row)
