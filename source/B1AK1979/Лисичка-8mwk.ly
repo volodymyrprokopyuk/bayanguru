@@ -18,7 +18,7 @@
 \relative {
   \clef bass
   \key c \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c=8(-\stBass cM!) cM cM | c( cM) cM cM |
   f,=,8( fM!) fM fM | c'( cM!) cM cM |
   \meter 1/4 1,1,1,1

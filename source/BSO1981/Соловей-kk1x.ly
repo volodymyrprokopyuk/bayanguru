@@ -47,14 +47,14 @@
   \tempo Andante
   f,=''8( a)-. e( a)-. | d,( e32[ d cis d] f8 e) |
   a,='8( a') b,( cis | d) <a f'>[( <g cis> <f d'>]) |
-  c'=''8( d32[ c b c]) d'8-.->^\aTen \hSpace c-.^\aTen |
-  a,='8( bes32[ a gis a]) bes'8-.->^\aTen \hSpace a-.^\aTen |
+  c'=''8( d32[ c b c]) d'8-.->^\aTen c-.^\aTen |
+  a,='8( bes32[ a gis a]) bes'8-.->^\aTen a-.^\aTen |
   g,='8( a16 bes) a8( g | f) <c' a'>[( <bes e>\sf <a f'>]) |
   a='4(\p b8 cis) | d( e32[ d cis d]) e8 f |
   g,='16( a' g fis f e) \acc { g=''8 } f16( d | c4) r |
   \trio { b'='8\p c16 d c8 b | } { f'='4 gis=' | } { d'='2 | }
   <c,=' e a>8 r a'' r | \acc { bes=''8 } a8-.^\tSos a-. a-. a-. |
-  \acc { bes=''8 } a4. \trill gis16.^\aTen \hSpace a32 | d8 d,='' r4 \fermata |
+  \acc { bes=''8 } a4. \trill gis16.^\aTen a32 | d8 d,='' r4 \fermata |
 
   e=''4( \acc { g=''8 } f8 e | d4 a) |
   e'=''8( f32[ e dis e] \acc { g=''8 } f8 e | d4) r |
@@ -71,7 +71,7 @@
 \relative {
   \clef bass
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   d=4-\stBass a8 a | d4 r | {{ template "lh1" }}
   a=,8 a7! a7 a7 | d dm! dm dm | g,=,8 g7! g7 g7 | c cM! cM cM | d4 e= |
   a+am!2 | a+aM! | d+dm! \fermata |

@@ -41,7 +41,7 @@
 \relative {
   \clef bass
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \duo {
     d=2 | a | bes | g | r8 g'8( f e) | g,2 | d'= \fermata |
   } {

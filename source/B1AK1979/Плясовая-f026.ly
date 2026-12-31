@@ -15,7 +15,7 @@
   \repeat segno 2 {
     \volta 1
     d'='8(\mf g) g-. g-. | d( g) g 4 | a8-. a( b a | g)-. g-. g4 |
-    \meter 1/2 #'(1)
+    \meter 1/2 1
     \duo { d'='8( g) g-. g-. | d( g) g='4 | } { b=2 | b= | }
     <c,=' a'>8 8 <d b'> <c a'> | <b= g'>8 8 4 \fine \bar "||"
 

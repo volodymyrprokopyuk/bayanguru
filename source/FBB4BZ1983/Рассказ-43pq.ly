@@ -13,7 +13,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   r8\p \duo {
     a'='8\( c e | d f e c | b d c b | g2~ | g8 a f g |
     e='8 c d e | c a b c | <gis=_~ d'^~>2 | 4.\) \fermata %

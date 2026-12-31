@@ -8,7 +8,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "rh1" (w `e''=''8(\p`) }}
   a='8(\< c e \af 8\! a | g\> e \af 4\! e4) |
   fis=''8( d d fis | e2) |

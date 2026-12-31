@@ -4,7 +4,7 @@
   \clef treble
   \key g \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \repeat volta 2 {
     d'='8\< \dAlt "mf" "pp" g <d b'> \af 8\! <e d'> |
     <f=' d'>8(\>_\aSta <fis c'>)-. a \af 8\! fis | d\< fis a <a c> |
@@ -25,7 +25,7 @@
 \relative {
   \clef bass
   \key g \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g,=,8-\frBass d'_\aSta d, d' | \rep 2 { a=,8 d d, d'= | }
   \rep 2 { g,=,8 d' d, d'= | } \rep 2 { a=,8 d d, d'= | }
   g,=,8( e')-. <g,=, d'>4-> |

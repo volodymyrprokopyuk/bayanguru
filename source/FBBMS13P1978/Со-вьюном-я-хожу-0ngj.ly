@@ -34,7 +34,7 @@
     f=2 | d4 c | f2 | f | d4 c | f a | bes g | c,2 | f |
     bes=4 g | c,2 | f=4 s4 |
   }
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \clef treble
   f'='4 e | <d f> <c e>8 bes | <a c>2 | r8 f'[ e ees='] \clef bass |
   d='8 g, c <c, bes'> | a' c, r f, | bes a g d' | bes' g, c bes' |

@@ -12,7 +12,7 @@
   \clef treble
   \key g \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \duo {
     {{ template "rh1a" (w `d''=''8\(\p\<`) }} | g2~ | g4.\) b8 \rest |
     {{ template "rh1a" (w `d=''8\(\mp\<`) }} | bes2~ | bes4.\) b8 \rest |
@@ -41,7 +41,7 @@
 \relative {
   \clef bass
   \key g \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   bes=8(-\frBass g ees c | d2) | g8( f ees d | g, ees' g) r |
   bes,=,8( d ees c | f2) | bes,8( c d ees | f ges bes) r |
   g=2( | ges | f) | f,8( c' f) r | g2( | ges | c,8)-> d ees e | f=4 r |

@@ -4,7 +4,7 @@
   \clef treble
   \key d \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   d'='4\mf f | g8 f e d | <cis g' a>2 | R2 |
   a=4 <f a d> | <a d f>4. d8 | <bes e> g' <cis, f> e | d4 a |
   <a= f'>4 d | <bes g'>8( f') e( d) | cis( d) e( cis) | a4 a |
@@ -24,7 +24,7 @@
 \relative {
   \clef bass
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   <d= f a>4-\frBass r | <d g bes> r | a'-. e-. | a, r |
   \rep 4 { d,=,8 a'4 a=,8 | } | <d, d'> a'4 a8 | g d'4 d8 |
   \rep 2 { a=,8 <e' g>4 8 | } \rep 2 { f=8 <a c> c, <a'= c> | }

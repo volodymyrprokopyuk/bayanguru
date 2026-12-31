@@ -18,7 +18,7 @@
   \clef treble
   \key d \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "rh1" (w `d''=''8->\f cis_\aLeg`) }}
   {{ template "rh2" (w `r8\p a'='8`) }}
   {{ template "rh2" (w `r8 a='8`) }}
@@ -43,7 +43,7 @@
 \relative {
   \clef treble
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `<d'=' f a>4-\frBass <d g bes>_\aSta`) }}
   \rep 2 { d='4 a | e' a,= | } \clef treble |
 

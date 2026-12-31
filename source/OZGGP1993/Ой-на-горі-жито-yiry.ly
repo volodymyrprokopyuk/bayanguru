@@ -8,7 +8,7 @@
   \clef treble
   \key g \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g'='8\mf g <g b> <a c> | {{ template "rh1" }}
   g='4\mf <g b>8( <a c>) | {{ template "rh1" }}
   <g=' b>8\mf <g d'> <fis a>8 8 | <g b> <fis b> <e c'> <fis a> |
@@ -23,7 +23,7 @@
 \relative {
   \clef bass
   \key g \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   R2 | g,=,8-\frBass g b c | d4. c8 | b a g4 | R2 | g4 b8 c |
   d=4. c8 | b a g4 | R2 | b'8 d a a | b b c a | b d a a | b[ a16 b] c8 a= |
   \duo { s4 b=4 | c2 | b=4. } { b=8[ <a c>] g fis | e c d4 | g8[ d] g,=, } r8 |

@@ -15,7 +15,7 @@
 \relative {
   \clef treble
   \key c \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c'='8-\frBass g c_\aSta g | c g c bes | a f a f | e g c cis |
   d='2( | c) | b( | c=') |
 }

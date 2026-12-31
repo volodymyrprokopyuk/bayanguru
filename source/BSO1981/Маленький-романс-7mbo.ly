@@ -4,7 +4,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \repeat segno 2 {
     \volta 1
     r8\p c''=''8( gis a | f4 e | e' a,8 c | cis4 d) |

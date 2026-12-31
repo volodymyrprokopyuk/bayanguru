@@ -4,7 +4,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   e''=''8(\mp g a g) | e( g a g) | d'( g, a g) | c( g) g4 |
   \rep 2 { e=''8( g a g='') | } | d'( g, d' e) | c( g') c,4 |
   a=''8( c d c) | g( c d c) | f( c d c) | e( c) c4 |

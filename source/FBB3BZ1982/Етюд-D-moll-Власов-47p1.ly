@@ -25,7 +25,7 @@
 \relative {
   \clef treble
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `d'='8(-\frBass`) }} {{ template "lh1" (w `d='8(`) }}
   <d=' f>2 \duo { d'='2 | } { bes=4( g=) | } |
   a=16[( bes a bes] a bes a bes) | a'8( g f e) |

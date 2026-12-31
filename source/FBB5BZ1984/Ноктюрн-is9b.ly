@@ -12,7 +12,7 @@
   \clef treble
   \key cis \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   <e''='' gis>8\(\p <cis a'>_\aDol <dis fis> <bis gis'> |
   <cis='' e>4_\aLeg <a fis'> | <bis dis>4 <gis e'> | <a cis>4~ 8\) r8 |
   <b=' dis>8\( <a cis> <gis b> <fis a> | <e gis>4 <cis e> |
@@ -52,7 +52,7 @@
 \relative {
   \clef bass
   \key cis \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \rep 3 { R2 | } | r8 cis=8---\frBass dis-- eis-- |
   fis=8\( fisis gis a | ais4 b | bis e | cis8 a gis e=\) |
 

@@ -12,7 +12,7 @@
   \clef treble
   \key g \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { d'='8(\mp | }
   g='8 a bes c | d bes g) g'( | ees c g) g'( | d4.) d8( |
   c=''8 bes a c | bes a g bes | a\< e fis \af 8\! g | fis4.)\> \af 8\! d8( |
@@ -31,7 +31,7 @@
 \relative {
   \clef bass
   \key g \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { r8 | }
   \duo {
     \mergeDifferentlyDottedOn

@@ -8,7 +8,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \repeat volta 2 {
     c''=''4(\mf g' | a8\> g f e | \af 8.\! g4) c,8(\< e |
     g=''4 g8 \af 8\! e | a g f a | g4\> \af 4\! c,) |

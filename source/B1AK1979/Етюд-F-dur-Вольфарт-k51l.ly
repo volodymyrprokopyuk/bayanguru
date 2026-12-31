@@ -16,7 +16,7 @@
   \clef treble
   \key f \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { f''=''8\f | }
   \repeat volta 2 {
     c=''8 a f c' | bes g e c' | bes g e d' | c[ a f] f'\p |

@@ -25,7 +25,7 @@
 \relative {
   \clef bass
   \key e \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   r4 b=4-\frBass | \rep 4 { r4 b= | } | r4 b8 c | b4. g8 |
   a=4 b | c8 b a4~ | a8 g fis4 | g a | b8[ b,] c b | e g fis e |
   d=8 f e d | c b a gis | a4 b | c16 b a g fis4 | g a | b b, |

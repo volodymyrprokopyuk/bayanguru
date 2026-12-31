@@ -25,7 +25,7 @@
 \relative {
   \clef bass
   \key g \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `g=8-\frBass` `_ \aSta`) }}
   {{ template "lh1" (w `g,=8` ``) }}
   d,=8( a') g4-- | d8 a' g g | g <f g> <e g> <ees g> |

@@ -13,7 +13,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   <e''='' c'>8[\mf r8 8] r | <d b'>[ r8 8] r | <e c'>2 | <e g> |
   <c='' a'>8[ r8 8] r | <b gis'>[ r8 8] r | <c a'>2 | <c e> |
   <a=' f'>8[\f r8 8] r | <g e'>2 | <aes f'>8[\p r8 8] r | <g e'>2 |
@@ -33,7 +33,7 @@
 \relative {
   \clef treble
   \key c \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c'='8\(-\frBass d e f | g a g f | e f e d | c d c b\) |
   a=8\( b c d | e f e d | c d c b | a b a g\) |
   f=8( g a b | c d c g) | f( g aes bes | c d e c=') |

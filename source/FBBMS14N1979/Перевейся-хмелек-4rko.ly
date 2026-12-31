@@ -40,7 +40,7 @@
   g=4( aes8 bes | c d ees4) | f ees8( c | d4) c8( f, | g4) aes( |
   g=4 f | ees) d8( c | f4) ees8( c | d4) c | g'8( f g aes | g4) g8( f | ees=2) |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \rep 3 { ees'='8 bes c bes= | } \rep 2 { ees='8 d c bes= | }
   c='8 d ees4 | \rep 2 { ees,=8 bes' ees bes= | }
   \rep 2 { ees,=8 bes' d bes= | } | ees, bes' ees d |

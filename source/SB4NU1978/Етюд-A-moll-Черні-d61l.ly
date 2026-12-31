@@ -5,7 +5,7 @@
   \key a \minor
   \time 2/4
   \duo {
-    \meter Voice 1/2 #'(1)
+    \meter Voice 1/2 1
     a'='8\p a gis a | c b b b | b b e d | d c c c |
     e=''8_\dCre e a g | g f f e | dis dis dis dis | dis e \af 16.\! d\> b=' |
 
@@ -23,7 +23,7 @@
     e,=''32\f d' a d e, c' a c d, b' f b c, a' fis a |
     b,='32 gis' e gis b,\> e d e a, e' c e gis, e' b \af 32\! e='' |
 
-    \meter Voice 1/2 #'(1)
+    \meter Voice 1/2 1
     s8\p a=''8 gis a | c b b b | b b e d | d c c c |
     c='''8\< cis d \af 8\! e | g\f f e d | d_\dDim c c b='' |
   } {
@@ -46,7 +46,7 @@
     c'=''32 e, a e c' e, a e c' d, gis d b' d, gis d |
     a'='32 c, e c a' c, e c aes' d, f d g d g f=' |
 
-    \meter Voice 1/2 #'(1)
+    \meter Voice 1/2 1
     e='8 g g g | g g g g | a a a a | a a a a |
     b='8 b b b | c c d d | e e d c | b b a gis=' |
 
@@ -68,7 +68,7 @@
 \relative {
   \clef bass
   \key a \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a,=,8-\stBass am! am am | e' eM! eM eM | e e7! e7 e7 | a, am! am am |
   a=,8 am! am a7! | d dm! d e | f f7! f7 f7 | e= e7! e7 e7 |
 

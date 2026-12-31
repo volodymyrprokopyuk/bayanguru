@@ -32,7 +32,7 @@
 \relative {
   \clef bass
   \key c \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c=8-\stBass cM! cM g | {{ template "lh1" (w `12`) }}
   c=4 b | e8 em! em b | e em! d[ d7!] | g, gM! gM d' | g,=, gM! gM r |
 

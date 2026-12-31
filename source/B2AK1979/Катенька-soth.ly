@@ -24,7 +24,7 @@
   \clef treble
   \key ees \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { bes'='8-. | }
   {{ template "rh1" (w `bes,='8-.`) }}
   a='8-. g'-. f-. ees-. | d-. f-. bes,-. d-. |

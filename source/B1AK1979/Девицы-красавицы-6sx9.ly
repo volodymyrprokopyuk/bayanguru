@@ -23,7 +23,7 @@
 \relative {
   \clef bass
   \key g \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `g,=,8(-\stBass`) }} | g,( gM!) gM gM |
   g=,8( gM!) gM gM | e'( em!) em em |
   a,=,8( am!) am am | d( dM!) dM dM |

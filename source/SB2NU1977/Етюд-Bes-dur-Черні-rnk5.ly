@@ -34,7 +34,7 @@
 \relative {
   \clef bass
   \key bes \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   bes,=,8(-\stBass besM!)-. besM-. besM-. | bes( besM)-. besM-. besM-. |
   bes=,8[_\aSim ees@M! eesM8 eesM] | bes besM! besM besM |
   a+f@M!8[ a+fM8 a+fM] r | bes+besM!8 bes+besM bes+besM r |

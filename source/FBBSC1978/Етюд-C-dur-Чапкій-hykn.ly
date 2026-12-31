@@ -4,7 +4,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c'='8\mf d_\aSta e d | c4 d8 e | f g f e | d2 |
   d='8 e f e | d4 e8 f | g a g f | e2 |
   e='8 f g f | e4 f8 g | f g a g | f4 g8 a |

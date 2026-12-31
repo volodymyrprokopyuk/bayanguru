@@ -44,7 +44,7 @@
 \relative {
   \clef treble
   \key a \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { r8 | }
   a=8-\frBass e' fis e | a, e' gis e | fis e gis e | b' e, a e |
   a,=8 e' fis e | a, e' gis e | b' e, gis e |

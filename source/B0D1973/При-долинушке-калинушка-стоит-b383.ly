@@ -12,7 +12,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 4 { c''=''8-.\mp e-. | }
   {{ template "rh1" (w `f=''8-.`) }} c,8-. e-. |
   {{ template "rh1" (w `f='8-.`) }} g''8-. e-. |

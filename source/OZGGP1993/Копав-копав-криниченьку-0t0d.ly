@@ -12,7 +12,7 @@
   \clef treble
   \key bes \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "rh1" (w `d'='8\mf`) }} | g='8( bes a g) |
   {{ template "rh1" (w `d='8`) }} | g='4( f=') |
 
@@ -33,7 +33,7 @@
 \relative {
   \clef bass
   \key bes \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `g,=,8-\frBass`) }} | g=8 <bes d> d, <bes' d> |
   {{ template "lh1" (w `g,=,8`) }} | <g= bes d>4( <f= a ees'>) |
 

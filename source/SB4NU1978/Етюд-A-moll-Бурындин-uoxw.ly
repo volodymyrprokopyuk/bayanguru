@@ -29,7 +29,7 @@
   \clef treble
   \key a \minor
   \time 3/4
-  \meter 3/4 #'(1)
+  \meter 3/4 1
   \repeat volta 2 {
     {{ template "rh1" (w `a'='8.(\mf`) }}
     \alternative {

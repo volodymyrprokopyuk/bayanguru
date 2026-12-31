@@ -4,7 +4,7 @@
   \clef treble
   \key g \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g'='8\mp bes_\aLeg d bes | ees c a g | f a c cis | d4 bes |
   ees,='8 g bes b | c bes aes g | fis a d c | d4 bes |
   b='8 d g d | f ees c bes | a c ees a, | c4 bes |
@@ -25,7 +25,7 @@
 \relative {
   \clef bass
   \key g \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g=8-\frBass d' bes d | g, ees' c ees | f, ees' c ees | f, d' bes d |
   g,=8 ees' des ees | aes, ees' c ees | a, d c fis | bes, g' d g |
   aes,=8  f' d f | g, ees' c ees | fis, ees' c ees | g, d' bes d |

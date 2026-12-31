@@ -29,7 +29,7 @@
   \clef treble
   \key c \major
   \time 3/4
-  \meter 1/4 #'(2 1)
+  \meter 1/4 2,1
   \repeat segno 2 {
     \volta 1
     {{ template "rh1" (w `fis''=''8(\mp`) }}

@@ -21,7 +21,7 @@
 \relative {
   \clef bass
   \key bes \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   <bes= d f>8-\frBass 8 8 8 | \rep 2 { <bes= d f>8 8 8 8 | }
   \rep 4 { <a= ees' f>8 8 8 8 | } \rep 2 { <bes= d f>8 8 8 8 | }
   \clef treble \rep 2 { <bes= c e g>8 8 8 8 | }

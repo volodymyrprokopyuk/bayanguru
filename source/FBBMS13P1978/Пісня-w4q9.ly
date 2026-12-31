@@ -29,7 +29,7 @@
 \relative {
   \clef bass
   \key e \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `b=8(-\frBass`) }}
   a,=,4 b | e8( fis g e) | <gis d'>4 <a c> |
   \duo { c'='2( | b8) s4. | d2~ | d8 s4. | s4 e4(~ | e dis=') | }

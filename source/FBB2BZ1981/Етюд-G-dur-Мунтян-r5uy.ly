@@ -8,7 +8,7 @@
   \clef treble
   \key g \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g'='8\(\mp a b c | d\< e d4 | b8 c d e | \af 2\! d2\) |
   e=''8\( d c b | c\> d c4 | d8 c b a | \af 2\! b2\) |
   g='8\(\< a b c | d e \af 4\! d4 | d8 e d e | g4~ g8\) g,( |

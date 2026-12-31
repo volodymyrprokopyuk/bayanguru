@@ -4,7 +4,7 @@
   \clef treble
   \key fis \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   R2\p | R2 | fis'='4\( cis | cis'4. a8 |
   b='8\< a gis \af 8\! fis | gis[ e] cis\) r |
   a'='4\(\p fis8 cis' | d4. cis8 |
@@ -45,7 +45,7 @@
 \relative {
   \clef bass
   \key fis \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   fis,=,8(-\stBass fism!) fism fism | fis( fism) fism fism |
   fis=,8_\aSim fism! fism fism | a[ fis@m! fism8 fism] |
   gis=,8[ b@m! bm8 bm] | cis cism! cism cism |

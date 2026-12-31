@@ -12,7 +12,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c''=''8-.\mf c-. c-. e-. | {{ template "rh1" }}
   a='8-. a-. a( b) | c( a gis e) | a-. a-. a='4-- |
   c=''4(\f e) | {{ template "rh1" }} | a4 a8( b) |

@@ -8,7 +8,7 @@
   \clef treble
   \key g \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   d'='8\mf d e fis | g4 b | a8 b c c | b4 d |
   {{ template "rh1" }} | g b d4 | {{ template "rh1" }} | g4 g=' \bar "|."
 }

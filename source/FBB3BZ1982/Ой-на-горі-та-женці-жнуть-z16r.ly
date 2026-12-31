@@ -12,7 +12,7 @@
   \clef treble
   \key d \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "rh1" (w `d''=''4\(\mf`) }} {{ template "rh1" (w `d'=''4\(`) }}
   f='8 f f a | c4 f8( ees | d) d d d | c( bes a g |
   f='8 g a4 | <d, d'>2) | <f d'>2\f |
@@ -28,7 +28,7 @@
 \relative {
   \clef bass
   \key d \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   R2 | {{ template "lh1" (w `d'='4\(-\frBass`) }}
   {{ template "lh1" (w `d'='4\(`) }}
   f=8 f f a | bes4. bes8 | a( g f e | d e f4 | d2) |

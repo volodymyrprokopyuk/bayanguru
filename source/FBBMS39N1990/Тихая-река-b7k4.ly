@@ -4,7 +4,7 @@
   \clef treble
   \key b \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \repeat segno 2 {
     fis'='8(\p a e a | d,4. b8) | a( d e b' | a2) |
     fis='8(\< a e \af 8\! a | fis a d b) | cis(\> d cis \af 8\! d | b='2) |
@@ -36,7 +36,7 @@
 \relative {
   \clef bass
   \key b \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   d@M!4-\stBass a@7!4 | \rep 2 { d@M!4 g@M!4 | } | a@m!4( d@M!4) |
   b@m!4 a@M!4 | d@M!4 b@m!4 | fis@7!4. fis@7!8 | b@m!2 |
 

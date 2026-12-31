@@ -48,7 +48,7 @@
   \rep 2 { d'='4.( b8 | e4 d8 c | b4 g=) | }
   a=8[( g fis e] | d4 e8 fis | g4 g) | a8[( g fis e] | d4 e8 fis | g=2) |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   b=8_\aSta a b g | c g b a | g a b c | b a b g | c g b a | g fis e d |
   <c= e>4 a'8 g | <c, fis>( e) fis d | b d g fis |
   <c= e>4 a'8 g | <c, fis>( e) fis d | <g,=, d'>2 |

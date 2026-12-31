@@ -21,7 +21,7 @@
   \key g \minor
   bes,=,8-\stBass besM! bes besM | bes besM bes besM |
   bes=,8 besM! f f7! | bes besM! bes besM |
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g=,8( gm!) gm gm | c( cm!) cm cm |
   d=8( d7!) d7 d7 | g,( gm!) gm gm |
   \meter 1/4 1,1

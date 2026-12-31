@@ -43,7 +43,7 @@
 \relative {
   \clef bass
   \key f \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   f,=,8-\stBass fM! fM fM | f fM fM fM | c' c7! c7 c7 | f, fM! fM fM |
   f=,8 fM! fM fM | f fM fM fM | g[ c@M! g=,8 g7!] | c@M![ cM8] cM4 |
 

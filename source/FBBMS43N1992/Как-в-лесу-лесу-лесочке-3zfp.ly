@@ -4,7 +4,7 @@
   \clef treble
   \key e \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   b'='8(\p b g g | a4 g8 fis | e4 g) | b8( b b d | c4 b8 a | e4 b') |
   fis='8( fis fis e | b4 b'8 a | e4 g) | fis8( fis fis e | b4 b'8 a | e='2) |
 
@@ -27,7 +27,7 @@
 \relative {
   \clef treble
   \key e \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   e'='2~-\frBass | e~ | e | g4( g8 e | a e g fis | e b e g,=) \clef bass |
   a=4( ais | b8 a g fis | g fis e d) | c4 a' | g8( cis, dis4) |
   e=8( b) <e,=, e'>4-> |

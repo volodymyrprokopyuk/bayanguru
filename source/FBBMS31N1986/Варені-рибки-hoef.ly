@@ -48,7 +48,7 @@
   c''=''16-\frBass d c a bes c bes g |
   a='16 bes a f g^\tRit a g c,=' \fermata \clef bass |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c='8( d c a | bes4 g) | bes8( c bes g | a4 f) |
   c=8( d e f | g4 bes) | a8( c bes g | a4 f) |
   <a= c>8 f' e d | g, bes e d | c d c bes |

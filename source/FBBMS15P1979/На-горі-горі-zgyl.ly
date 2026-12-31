@@ -17,7 +17,7 @@
   \clef treble
   \key g \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "rh1" (w `g'='8(\mf` `e-.`) }}
   {{ template "rh1" (w `g,='8(` `g-.`) }}
   {{ template "rh2" (w `b='8(\mp`) }} | b='4)-> r |
@@ -29,7 +29,7 @@
 \relative {
   \clef treble
   \key g \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   R2 | R2 | c'='8(-\frBass d e fis | g4)-> r | R2 | b4( g8)-. r |
   c,='8( d e fis | g4)-> r | R2 | R2 | {{ template "lh1" (w `g='4->`) }}
   R2 | g='8-. r e-. r | {{ template "lh1" (w `g='4`) }}

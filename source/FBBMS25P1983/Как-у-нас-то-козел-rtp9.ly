@@ -18,7 +18,7 @@
   \clef bass
   \key f \major
   \partial 4 { r4 | }
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   r8 bes=8-\frBass a g | r a g f | r bes c d | r c a fis | r g a bes |
   r a=8 g f | r d c bes | r c bes a | r g a bes | r a g f | r g e c |
   f=,4 \fermata %

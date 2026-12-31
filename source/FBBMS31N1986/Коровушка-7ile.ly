@@ -8,7 +8,7 @@
   \clef treble
   \key e \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   R2\mp | R2 | R2 | r4 b'='8(\< b | c b a \af 8\! g |
   b='8\> a g fis | \af 8.\! e4) b'8(\< b | \acc { d=''8 } c b a \af 8\! g |
   b='8\> a g fis | \af 8.\! e4) g8(\< g | a g fis \af 8\! e |
@@ -46,7 +46,7 @@
   a=8( <e g>) b( <e g>) | a( <d, fis>) c( <d fis>) |
   g,=,8( e') b( <e g>) | a( <e g>) b( <e g>) |
   a=8( <d, g>) b( <dis fis>) | b( <e= g>) r4 |
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c'='8( b a g | g a b a | g fis) e4( |
   c'='8 b a g | g a b a | g=4) b8( b |
 

@@ -129,7 +129,7 @@
   {{ template "lh1" (w `a,=,8[(` `8 r` `8 r`) }}
   {{ template "lh3" (w `<e'= a c>8`) }}
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a,=,8( b c cis | d e f4) | e8( fis g gis | a b c4) |
   a=8( b c cis | d e f4) | e,8( fis g gis | a) r <a,=, e' a c> r |
 
@@ -142,7 +142,7 @@
   {{ template "lh1" (w `a=,8[(` `4` `8 r`) }}
   {{ template "lh3" (w `<a=, e' a c>8->`) }}
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \clef treble
   r8 <a'= e' a c>8 8 8 | r <d f a d>[ r8 8] |
   r8 <e=' gis d'>8 8 8 | r <a, e' a c>[ r8 8] | 8 r %
@@ -163,7 +163,7 @@
   {{ template "lh5" (w `a=,4(`) }} | a4( e) |
   {{ template "lh5" (w `a,=,4(`) }} | a=8 r r4 |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `a,=,8[(` `4` `8 8`) }}
   \meter 1/4 1,1
   {{ template "lh5" (w `a,=,4(`) }} | a8-> r <a,=, e' a c>-> r |

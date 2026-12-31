@@ -28,7 +28,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a'='8\p a a a | a( c b a | gis) gis gis gis | gis( b a gis) |
   a='8 a a a | a\( c b a | gis b e gis, | a c16 b a8[\) b]( |
   \repeat volta 2 {

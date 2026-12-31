@@ -32,7 +32,7 @@
   \clef treble
   \key g \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   <d'=' g>8\mf 8 8 8 | 8 bes' a g | <d fis>8 8 8 8 | 8 a' g fis |
   <d=' g>8 8 8 8 | 8[ bes'] <ees, a> g | {{ template "rh1" }}
   <d=' f bes>8 8 8 8 | 8[ d'] <f, c'> bes |

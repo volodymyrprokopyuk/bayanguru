@@ -50,7 +50,7 @@
   d=8 b@m! e8 e7! | gis, e@7! e'8 a@M! | b8 e@7! gis8 e@7! | e'8 a@M! b8 bm! |
   e=8 e7! b e@7! | cis8 a@M! a=,8 r |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a=,8-\puBass a a a | \rep 2 { a=,8 a a a=, | } | a gis fis e |
   d=,8 d e e | d d cis' cis= |
 

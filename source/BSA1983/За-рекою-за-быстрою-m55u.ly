@@ -22,7 +22,7 @@
     fis='8( e) e( dis) | d( cis) cis( dis) | e='2 |
   }
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   e''='''8\p fis e d | cis b a gis | a b gis fis | e fis e d |
   cis=''8 b a gis | a b cis4~ | cis8 a cis e | d e cis e | b e a, b |
   \duo { cis''=''4\<^\tRit <a cis> | b8 cis \af 4\! a4 | <gis=' e'>2\f \fermata \bar "|." }

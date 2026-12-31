@@ -26,7 +26,7 @@
 \relative {
   \clef bass
   \key bes \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   {{ template "lh1" (w `bes,=,8-\stBass`) }} | bes besM! besM besM |
   {{ template "lh1" (w `bes=,8`) }} | bes=,[ besM!] besM r |
 

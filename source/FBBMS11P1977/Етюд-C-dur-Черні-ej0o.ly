@@ -9,7 +9,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \af 2\! <e'=' c'>2\mf\> |
   \duo { <e'=' c'>4(\p 4 | c'-> b='8) } { s2 | f'='4~ f='8 } r8 |
   \duo { <f'=' d'>4(_\dCre 4 | d'->\< \af 8\! c=''8) } { s2 | g'='4~ g='8 } r8 |

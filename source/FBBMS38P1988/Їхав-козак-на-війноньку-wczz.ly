@@ -4,7 +4,7 @@
   \clef treble
   \key a \minor
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a'='4\(\p a8 b | c4 b8 a | b4\< e | a, \af 4\! g\) |
   c=''4\(\mf c8 d | e4 d8 c | d4 g | e=''2\) |
 
@@ -27,7 +27,7 @@
 \relative {
   \clef treble
   \key a \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a=4-\frBass f' | e2 | d | c4 r | c a' | g2 | f | c |
   <d=' a'>2 | <c a'>4 e | <f a>2 | e4 r | d2 | e4 e | a,2 | a=4 r |
 

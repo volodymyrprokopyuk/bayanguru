@@ -8,7 +8,7 @@
   \clef treble
   \key c \major
   \time 2/4
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   g'='4(\mf e8) e-. | g4( e8) e-. | g( f e d | c2) |
   {{ template "rh1" }}
   {{ template "rh1" }} \bar "|."
@@ -19,7 +19,7 @@
 \relative {
   \clef bass
   \key c \major
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   c=8(-\stBass cM!) cM cM | c( cM) cM cM |
   g=,8_\aSim gM! gM gM | c cM! cM cM |
   f,=,8 fM! fM fM | c' cM! cM cM |

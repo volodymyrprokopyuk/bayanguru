@@ -38,7 +38,7 @@
   e=8 eM! d e@M! | cis8 a@M! b8 e@7! | a8 aM! gis e@M! | fis8 a@M! e8 e7! |
   a=,8 aM! gis cis@7! | fis8 fism! e fis@m! | dis8 b@7! b'8 b7! | e d cis b=, |
 
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \rep 3 { a=,8 aM! aM e'= | } a, aM! aM gis | cis cis7! cis7 cis |
   fis,=,8 fism! fism fis | b b7! b7 b |
   \meter 1/4 1,1

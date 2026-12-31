@@ -51,7 +51,7 @@
 \relative {
   \clef bass
   \key e \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   e=8-.-\frBass <g b e>-. <a c e>4 |
   {{ template "lh1" }} | fis=8-. a-. b,-. a'-. | e8-. <g b e>-. <a c e>4 |
   {{ template "lh1" }} | b,=,8-. a'-. <e= g>4 |

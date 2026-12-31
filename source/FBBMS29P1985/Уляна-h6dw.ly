@@ -28,7 +28,7 @@
 \relative {
   \clef bass
   \key g \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   \partial 8 { r8 | }
   {{ template "lh1" (w `bes,=,8-\frBass`) }} | a,=,8 f' ees f | d f f, r |
   {{ template "lh1" (w `bes=,8`) }} | a,=,8 f' f, r | bes16[( c d c] bes=,8) r |

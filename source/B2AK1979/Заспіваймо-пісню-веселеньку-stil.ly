@@ -30,7 +30,7 @@
 \relative {
   \clef bass
   \key a \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   a,=,8(-\stBass am!) am am | a( am) am am |
   e'=8( e7!) e7 e7 | a,( am!) am am |
   a=,8( am!) am am | d( dm!) dm dm |
