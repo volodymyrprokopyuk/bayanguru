@@ -9,10 +9,8 @@
   \repeat volta 2 {
     d,='8 d bes' bes | a g f\) f\( | a a g a |
     \alternative {
-      \volta 1 { f='4.\) f8 \sSlur nf #'() ( | }
-      \volta 2 {
-        \hSpace f='4.) \sSlur ub #'((wb . 2.5)) ( r8) \bar "|."
-      }
+      \volta 1 { f='4.\) f8^\slurOut ( | }
+      \volta 2 { f='4.) \slurMan uin #'() ( r8) \bar "|." }
     }
   }
 }

@@ -22,8 +22,7 @@ bound = #(define-music-function (root chord) (ly:pitch? ly:music?)
     \afterGrace 1/4 #chord {
       \fixed c { \once \hide Stem \parenthesize $root 4 }
     }
-  #}
-)
+  #})
 
 % Pitch
 pOss = \markup \italic ossia
@@ -50,9 +49,7 @@ dDim = \markup \lower #3 \italic "dim."
       \markup \concat {
         \dynamic #d1 \bold \italic ( \dynamic #d2 \bold \italic )
       }
-    #}
-  )
-)
+    #}))
 
 % Tempo
 tRit = "rit."
@@ -74,8 +71,7 @@ segnoRep = #(define-music-function (a b) (markup? markup?)
     \tweak direction #DOWN \textEndMark \markup {
       \italic \right-column { #a #b }
     }
-  #}
-)
+  #})
 
 segnoDC = \segnoRep \markup { D.C. al \coda } "e poi la Coda"
 segnoDS = \segnoRep \markup { D.S. \segno al \coda } "e poi la Coda"
@@ -99,8 +95,7 @@ keyCancelChangeBar = \once {
     key-signature
     staff-bar
     time-signature
-    custos
-  ))
+    custos))
   \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
 }
 
@@ -119,8 +114,7 @@ keyCancelBarChange = \once {
     staff-bar
     key-signature
     time-signature
-    custos
-  ))
+    custos))
   \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
 }
 
@@ -135,13 +129,11 @@ meter = #(define-music-function (scope moment beat)
     \set #scope .beamExceptions = #'()
     \set #scope .beatBase = #(/ (car moment) (cdr moment))
     \set #scope .beatStructure = #beat
-  #}
-)
+  #})
 
 % Repetition
 rep = #(define-music-function (n mus) (integer? ly:music?)
-  #{ \repeat unfold #n { #mus } #}
-)
+  #{ \repeat unfold #n { #mus } #})
 
 % Voices
 duo = #(define-music-function (vone vtwo) (ly:music? ly:music?)
@@ -150,8 +142,7 @@ duo = #(define-music-function (vone vtwo) (ly:music? ly:music?)
       \new Voice = voiceOne \relative { \voiceOne #vone }
       \new Voice = voiceTwo \relative { \voiceTwo #vtwo }
     >>
-  #}
-)
+  #})
 
 trio = #(define-music-function (vone vtwo vthree)
   (ly:music? ly:music? ly:music?)
@@ -161,64 +152,80 @@ trio = #(define-music-function (vone vtwo vthree)
       \new Voice = voiceTwo \relative { \voiceTwo #vtwo }
       \new Voice = voiceThree \relative { \voiceThree #vthree }
     >>
-  #}
-)
+  #})
 
-% Volta
-hSpace = \once \override NoteHead.extra-spacing-width = #'(-2.5 . 0)
+% Volta in and out slurs
+#(define (repeat-bar? col)
+  (any (lambda (grob)
+    (and (grob::has-interface grob 'bar-line-interface)
+         (let ((glyph (ly:grob-property grob 'glyph-name)))
+           (and (string? glyph) (string-prefix? ":" glyph)))))
+    (ly:grob-array->list (ly:grob-object col 'elements))))
 
-% Slur open towards a bar line
 #(define ((open-slur dir) slur)
   (let* ((sys (ly:grob-system slur))
-         (x-of (lambda (grob) (ly:grob-relative-coordinate grob sys X)))
-         (sgn (ly:grob-property slur 'direction))
-         (pts (ly:slur::calc-control-points slur))
-         (pts (if (= dir RIGHT) pts (reverse pts))) ; Closed end first
-         (note (x-of (ly:item-get-column (ly:spanner-bound slur dir))))
-         (bars (filter (lambda (col) ; Bar lines beyond the open end
-             (and (eq? #t (ly:grob-property col 'non-musical))
-                  (not (interval-empty? (ly:grob-extent col col X)))
-                  (> (* dir (- (x-of col) note)) 0)))
-           (ly:grob-array->list (ly:grob-object sys 'columns)))))
-    (if (null? bars) (ly:slur::calc-control-points slur)
-      (let* ((edges (map (lambda (col)
-                 (* dir (interval-index (ly:grob-extent col sys X) (- dir))))
-               bars))
-             (x0 (car (first pts)))
-             (x1 (- (* dir (- (apply min edges) 0.4)) (x-of slur)))
-             (dx (- x1 x0))
-             (y0 (cdr (first pts)))
-             (y1 (+ (cdr (last pts)) (* sgn 0.5)))
-             (top (* sgn (max (* sgn (cdr (second pts)))
-                              (* sgn (cdr (third pts)))
-                              (+ (max (* sgn y0) (* sgn y1)) 0.6))))
-             (new (list (cons x0 y0)
-                        (cons (+ x0 (* 0.3 dx)) top)
-                        (cons (+ x0 (* 0.7 dx)) top)
-                        (cons x1 y1))))
-        (if (= dir RIGHT) new (reverse new))
-      )
-    )
-  )
-)
-slurOut = \tweak control-points #(open-slur RIGHT) \etc
+    (sgn (ly:grob-property slur 'direction))
+    (x-ext (lambda (grob) (ly:grob-extent grob sys X)))
+    (bound-x (lambda (side) ; Note center or line edge
+      (let ((bound (ly:spanner-bound slur side)))
+        (if (grob::has-interface bound 'note-column-interface)
+          (interval-center (x-ext bound))
+          (interval-index (x-ext (ly:item-get-column bound)) (- side))))))
+    (cols (filter (lambda (col)
+      (and (eq? #t (ly:grob-property col 'non-musical))
+           (not (interval-empty? (x-ext col)))))
+      (ly:grob-array->list (ly:grob-object sys 'columns))))
+    (beyond (lambda (side x)
+      (filter (lambda (col)
+        (> (* side (- (interval-center (x-ext col)) x)) 0)) cols)))
+    (left (bound-x LEFT))
+    (right (bound-x RIGHT))
+    (bar (if (= dir RIGHT)
+      (or (find repeat-bar? (beyond RIGHT left))
+          (find (const #t) (beyond RIGHT right)))
+      (find (const #t) (reverse (beyond LEFT left)))))
+    (bar-x (and bar (cdr (x-ext bar))))
+    (x0 (if (and bar (= dir LEFT)) (+ bar-x 0.2) left))
+    (x1 (if (and bar (= dir RIGHT)) (- bar-x 0.2) right))
+    (staff (ly:grob-object slur 'staff-symbol))
+    (common (ly:grob-common-refpoint slur staff Y))
+    (y-out (lambda (grob) ; Outer edge on the slur side
+      (* sgn (interval-index (ly:grob-extent grob common Y) sgn))))
+    (notes (filter (lambda (note)
+      (<= (- x0 0.1) (interval-center (x-ext note)) (+ x1 0.1)))
+      (ly:grob-array->list (ly:grob-object slur 'note-columns))))
+    (base (+ 0.5 (apply max (y-out staff) (map y-out notes))))
+    (top (+ base (min 2 (+ 0.7 (* 0.08 (- x1 x0))))))
+    (point (lambda (part y)
+      (cons (- (+ x0 (* part (- x1 x0)))
+            (ly:grob-relative-coordinate slur sys X))
+        (- (* sgn y) (ly:grob-relative-coordinate slur common Y))))))
+    (list (point 0 base) (point 0.3 top) (point 0.7 top) (point 1 base))))
+
+#(define (open-slur-print slur) ; Hide the part after the repeat bar line
+  (let* ((parts (ly:spanner-broken-into (ly:grob-original slur)))
+        (before (take-while (lambda (part) (not (eq? part slur))) parts)))
+    (if (any (lambda (part)
+      (repeat-bar? (ly:item-get-column (ly:spanner-bound part RIGHT)))) before)
+      empty-stencil
+      (ly:slur::print slur))))
+
+slurOut = \tweak stencil #open-slur-print \tweak control-points #(open-slur RIGHT) \etc
 slurIn = \tweak control-points #(open-slur LEFT) \etc
 
-sSlur = #(define-music-function (dir prs mus) (symbol? alist? ly:music?)
+slurMan = #(define-music-function (dir prs mus) (symbol? alist? ly:music?)
   (let* ((bs (assoc-get 'wb prs 2.0)) ;; Vertical base line
-         (sh (assoc-get 'ws prs 0.5)) ;; Horizontal shift
-         (wd (assoc-get 'ww prs 1.0)) ;; Slur width
-         (ht (assoc-get 'wh prs 1.0)) ;; Slur height
-         (dt (assoc-get 'wd prs 0.0)) ;; Vertical delta
-         (sign (if (memq dir '(nf nb)) 1 -1)) ;; n = above, u = below
-         (back (memq dir '(nb ub))) ;; f = forward, b = backward
-         (xs (map (lambda (n) (+ sh (* wd (if back (- n 3) n)))) (iota 4)))
-         (ys (list bs (+ bs ht) (+ bs ht) (+ bs dt))))
+    (sh (assoc-get 'ws prs 0.5)) ;; Horizontal shift
+    (wd (assoc-get 'ww prs 1.0)) ;; Slur width
+    (ht (assoc-get 'wh prs 1.0)) ;; Slur height
+    (dt (assoc-get 'wd prs 0.0)) ;; Vertical delta
+    (sign (if (memq dir '(nout nin)) 1 -1)) ;; n = above, u = below
+    (back (memq dir '(nin uin))) ;; in = inward, out = outward
+    (xs (map (lambda (n) (+ sh (* wd (if back (- n 3) n)))) (iota 4)))
+    (ys (list bs (+ bs ht) (+ bs ht) (+ bs dt))))
     (tweak 'control-points
       (map (lambda (x y) (cons x (* sign y))) xs (if back (reverse ys) ys))
-      mus)
-  )
-)
+      mus)))
 
 % Turns
 markupInsideSlur = {
@@ -233,30 +240,26 @@ markupInsideSlur = {
          \raise #-1 \teeny #up
          \musicglyph "scripts.turn"
       }
-    #}
-  )
-)
+    #}))
 
 #(define-markup-command (dTurn layout props down) (markup?)
   (interpret-markup layout props
-  #{
-    \markup \center-column {
-      \musicglyph "scripts.turn"
-      \lower #-1 \teeny #down
-    }
-  #}
-))
+    #{
+      \markup \center-column {
+        \musicglyph "scripts.turn"
+        \lower #-1 \teeny #down
+      }
+    #}))
 
 #(define-markup-command (udTurn layout props up down) (markup? markup?)
   (interpret-markup layout props
-  #{
-    \markup \center-column {
-      \raise #-1 \teeny #up
-      \musicglyph "scripts.turn"
-      \lower #-1 \teeny #down
-    }
-  #}
-))
+    #{
+      \markup \center-column {
+        \raise #-1 \teeny #up
+        \musicglyph "scripts.turn"
+        \lower #-1 \teeny #down
+      }
+    #}))
 
 % Lyrics
 #(define-markup-list-command (lyrColumns layout props cols args)
@@ -264,7 +267,7 @@ markupInsideSlur = {
   (define (verses args)
     (if (null? args) '()
       (cons (interpret-markup layout props
-          #{ \markup \line { \vspace #1.5 #(car args) #(cadr args) } #})
+        #{ \markup \line { \vspace #1.5 #(car args) #(cadr args) } #})
         (verses (cddr args)))))
   (define (width cell) (interval-end (ly:stencil-extent cell X)))
   (define (fit cell wd) ; Same width for all cells in a column
@@ -272,14 +275,14 @@ markupInsideSlur = {
       (ly:make-stencil (ly:stencil-expr cell) (cons 0 wd)
         (ly:stencil-extent cell Y))))
   (let* ((cells (verses args))
-         (rows (ceiling-quotient (length cells) cols))
-         (cell (lambda (row col)
-           (let ((i (+ row (* col rows))))
-             (if (< i (length cells)) (list-ref cells i) empty-stencil))))
-         (widths (map (lambda (col)
-           (apply max 0 (map width (filter (lambda (c) (not (ly:stencil-empty? c)))
-             (map (lambda (row) (cell row col)) (iota rows))))))
-           (iota cols))))
+    (rows (ceiling-quotient (length cells) cols))
+    (cell (lambda (row col)
+      (let ((i (+ row (* col rows))))
+        (if (< i (length cells)) (list-ref cells i) empty-stencil))))
+    (widths (map (lambda (col)
+      (apply max 0 (map width (filter (lambda (c) (not (ly:stencil-empty? c)))
+        (map (lambda (row) (cell row col)) (iota rows))))))
+      (iota cols))))
     (interpret-markup-list layout props
       (map (lambda (row)
         #{
@@ -289,32 +292,25 @@ markupInsideSlur = {
               (iota cols))
           }
         #})
-        (iota rows)
-      )
-    )
-  )
-)
+        (iota rows)))))
 
 #(define-markup-command (lyrRep layout props lyr n)
   (markup? markup?)
   (interpret-markup layout props
-  #{
-    \markup { \line { #lyr \hspace #3 \italic \concat { (#n) } } }
-  #}
-))
+    #{
+      \markup { \line { #lyr \hspace #3 \italic \concat { (#n) } } }
+    #}))
 
 #(define-markup-command (lyrChorus layout props) ()
   (interpret-markup layout props
-  #{
-    \markup { \hspace #5 \italic Приспів }
-  #}
-))
+    #{
+      \markup { \hspace #5 \italic Приспів }
+    #}))
 
 % TOC
 tocSection = #(define-music-function
   (label text) (symbol-list-or-symbol? markup?)
-  (add-toc-item! 'tocSectionMarkup text label)
-)
+  (add-toc-item! 'tocSectionMarkup text label))
 
 \layout {
   \context {

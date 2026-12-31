@@ -13,11 +13,8 @@
     \duo { e'='8\( <e fis> | g b a g16 fis e8 d | g4. b='8\) } %
     { s4 | e'='4 e c | b4. d='8 } <b'=' d>8( 8 | <a c>4 <g b> <fis a b> |
     \alternative {
-      \volta 1 {
-        <e=' g b e>2) e8 \sSlur nf #'((ws . 1) (ww . 1.3)) ( %
-        e='8) \sSlur nb #'((wb . 2.5) (ws . 7)) ( |
-      }
-      \volta 2 { \hSpace <e=' g b e>2) r4 \bar "|." }
+      \volta 1 { <e=' g b e>2) e8^\slurOut ( e='8) | }
+      \volta 2 { <e=' g b e>2 \slurMan nin #'((wb . 3)) ( r4) \bar "|." }
     }
   }
 }

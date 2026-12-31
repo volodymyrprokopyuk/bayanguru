@@ -20,10 +20,9 @@
     {{ template "rh1" (w `fis='4\(`) }}
     \alternative {
       \volta 1 {
-        e='4\) g8 \sSlur nf #'((wb . 3) (ws . 1.5) (ww . 1.5)) ( b=') %
-        \sSlur nb #'((wb . -0.5) (ws . 8)) ( |
+        e='4\) g8^\slurOut ( b=') \slurMan nin #'((ws . 7)) ( |
       }
-      \volta 2 { \hSpace e,='2) \bar "|." }
+      \volta 2 { e,='2) \bar "|." }
     }
   }
 }
@@ -37,8 +36,7 @@
   {{ template "rh2" (w `e='4\( a8`) }} | e4\) e8_\( g=' |
 
   c=''4. b8 | a4. g16 a | b4. a8 | g4 fis8 e\) |
-  {{ template "rh2" (w `b=4\( a'8`) }} | e4\) e8 %
-  \sSlur uf #'((wb . 3) (ww . 1.8)) ( g) %
-  \sSlur ub #'((wb . 3) (ws . 8)) ( | e='2) |
+  {{ template "rh2" (w `b=4\( a'8`) }} |
+  e='4\) e8_\slurOut ( g) \slurMan uin #'((wb . 3) (ws . 7)) ( | e='2) |
 }
 {{ end }}

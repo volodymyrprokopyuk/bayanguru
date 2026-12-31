@@ -42,8 +42,8 @@
       \alternative {
         \volta 1 { <fis=' a>2 <f=' b>4) | }
         \volta 2 {
-          <fis=' a>2 <f b>4 \sSlur ub #'((wb . 2.5) (ww . 2.8)) ( |
-          e='8)(\pp  g c g e g) | c( g e g c g=') |
+          <fis=' a>2_\slurIn ( <f b>4) |
+          e='8(\pp  g c g e g) | c( g e g c g=') |
         }
       }
     }

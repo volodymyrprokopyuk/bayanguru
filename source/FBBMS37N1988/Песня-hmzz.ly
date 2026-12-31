@@ -23,7 +23,7 @@
       \tempo "Più mosso"
       e='4. d8 e[ fis] | a4 g) b8( b | b4. a8 d[ a] | b2) g8( g |
       g='4. fis8 a8[ g] | b4 d,) d8( d | e4. e8 fis[ e] |
-      b=2) e8 \sSlur nf #'((ww . 1.5) (ws . 1)) ( g=') \bar "||"
+      b=2) e8 \slurMan nout #'((ww . 2)) ( g=') \bar "||"
     } {
       s4 | c'='2. | b2 r4 | c4 e fis | g2 r4 | e4 c~ c |
       d='4 d s4 | g,2 a4~ | a=2 %

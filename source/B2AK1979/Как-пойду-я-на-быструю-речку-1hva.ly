@@ -20,12 +20,10 @@
     <g=' b>4 <fis a>8 <e g> <fis d'> <a c> <g b> <fis a> |
     \alternative {
       \volta 1 {
-        \af 2.\! <e=' e'>2.\)\> %
-        b'='8\< \sSlur nf #'((wb . 3.5) (ws . 1.3) (ww . 2)) ( %
-        \af 16.\! <a=' b>8) |
+        \af 2.\! <e=' e'>2.\)\> b'='8\<^\slurOut ( \af 16.\! <a=' b>8) |
       }
       \volta 2 {
-        \hSpace \af 2.\! <e=' e'>2.\> -\sSlur ub #'((wb . 3)) ( %
+        \af 2.\! <e=' e'>2.\>-\slurMan uin #'((wb . 3)) ( %
         e='16)\< fis g \af 16\! a=' |
       }
     }

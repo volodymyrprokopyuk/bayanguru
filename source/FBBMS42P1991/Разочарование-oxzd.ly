@@ -29,9 +29,9 @@
     } { s4 | \rep 3 { s2 | } | a'='4 g=' | s4 } %
     b='8( dis | e4.\ppp b'8 |
     \alternative {
-      \volta 1 { e='''4) \fermata r8 b,='8 \sSlur nf #'() ( | }
+      \volta 1 { e='''4) \fermata r8 b,='8^\slurOut ( | }
       \volta 2 {
-        \hSpace e'='''4) \sSlur nb #'((wb . 6)) ( \fermata r) \bar "|."
+        e'='''4) \slurMan nin #'((wb . 6)) ( \fermata r) \bar "|."
       }
     }
   }
@@ -53,6 +53,6 @@
   e=,4 d''~(-> | d8 c b a=) |
   \duo { a=8( g fis e) | dis4( e8 g | b=4) \fermata } %
   { b,=,2~ | b~ | b=,4 \fermata } <b= fis' a>4( | <e=' g>2~ |
-  <e=' g>4) \fermata r4 | 4 \sSlur nb #'((wb . 6)) ( \fermata r) |
+  <e=' g>4) \fermata r4 | 4 \repeatTie \fermata r |
 }
 {{ end }}

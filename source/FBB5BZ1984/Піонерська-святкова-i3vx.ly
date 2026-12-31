@@ -40,9 +40,7 @@
     <g=' a>4)\> <fis d'>2(-> <c fis>4 |
     \alternative {
       \volta 1 { \af 4.\! <b= g'>2.) g'8-.\f g'=''-. | }
-      \volta 2 {
-        \hSpace <b,,= g'>2. \sSlur ub #'((wb . 4.5)) ( d'8)\mf cis='' |
-      }
+      \volta 2 { <b,,= g'>2. \slurMan uin #'((wb . 4.5)) ( d'8)\mf cis='' | }
     }
   }
 

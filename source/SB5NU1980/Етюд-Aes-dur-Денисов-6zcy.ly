@@ -1,5 +1,6 @@
 {{ define "rh1" }}
-  <aes,= des f>8) 8 8 <bes des g>8 {{ .a }} 8 8 | <c ees aes>8 8 <ees=' aes c> %
+  <aes,= des f>8) 8 8 <bes des g>8 {{ .a }} 8 8 |
+  <c=' ees aes>8 8 <ees=' aes c> %
 {{ end }}
 
 {{ define "rightHand" }}
@@ -20,8 +21,7 @@
     <f=' bes ees>8 8 <f bes des> <ees g c>8_\dDim 8 <des g bes> |
     \alternative {
       \volta 1 {
-        <c=' ees aes>8 8 <ees aes c> %
-        <c=' ees aes>4 ees='8 \sSlur uf #'((wb . 3)) ( |
+        <c=' ees aes>8 8 <ees aes c> <c=' ees aes>4 ees='8_\slurOut ( |
       }
       \volta 2 {
         <c=' ees aes>8) <ees aes c> <aes c ees> <c ees aes>4 aes'=''8( |
@@ -53,7 +53,7 @@
       \volta 1 {
         <aes=' c f>8 8 <aes c ees> <ees g c>8 8 <des g bes> |
         <c=' ees aes>8\> <ees aes c> <aes c ees> <c ees aes>4 %
-        \af 8\! aes'=''8\p-\sSlur nf #'((wb . 4)) ( |
+        \af 8\! aes'=''8\p^\slurOut ( |
       }
       \volta 2 {
         <aes,=' des fes>8)^\tAcc 8 <des fes aes> %
@@ -62,7 +62,8 @@
     }
     <des,=' fes aes>8\> 8 <fes aes des> <aes, des fes>8 8 \af 8\! <des fes aes> |
     <aes= d f>8\mf 8(^\tRit bes') <aes, d g>8 8( f') |
-    <aes,= c f>8\> <aes c ees> <c ees aes> <ees aes c>4 \fermata \af 16\! ees8(\p |
+    <aes,= c f>8\> <aes c ees> <c ees aes> <ees aes c>4 \fermata %
+    \af 16\! ees='8(\p |
     \tempo Lento
     <aes,= des f>8) 8( bes') <bes, des g>8 8( c') |
     \duo { aes'='4.~ aes='4 } { <c'=' ees>8( <bes des> <b d> <c=' ees>4) } %
@@ -79,7 +80,7 @@
   bes,=,4.\(-\puBass ees | aes ees8 ees4\) |
   bes'=4.\( ees,8 ees4 | aes,4. ees'4\) r8 |
   bes=,4.\( ees | aes f8 f4\) | bes4.\( ees,4. | aes,4.~ aes4\) r8 |
-  \hSpace aes=,4.~ aes=,4 \sSlur nb #'((wb . 2.5) (ww . 3.7)) ( r8) |
+  aes=,4.~^\slurIn ( aes=,4) r8 |
 
   ees'=4.\( aes, | ees' aes, | des4. aes | des_~ des+desM!4\) r8 |
   f=4.\( bes, | f' bes, | ees bes | ees~ ees=4\) r8 |

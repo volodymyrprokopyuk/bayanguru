@@ -36,12 +36,12 @@
     a='8\p a a a | a\( c b a |
     \alternative {
       \volta 1 {
-        gis='8 b  e gis, | a c16 b a8[\) b='] \sSlur nf #'((wb . 1)) ( |
+        gis='8 b  e gis, | a c16 b a8[\) b=']^\slurOut ( |
       }
       \volta 2 {
-        gis='8)^\tRit b e %
-        \sSlur nb #'((wb . 1.5) (ws . 4) (ww . 4.5) (wh . 2)) ( gis,) |
-        \duo { a'='8[ c16( b]) a='8 b \rest \fermata | } { e'='8[ f] e=' s8 | }
+        gis='8)^\tRit^\slurIn ( b e gis,) |
+        \duo { a'='8[ c16( b]) a='8 b \rest \fermata | }
+        { e'='8[ f] e=' s8 | }
       }
     }
   }
@@ -57,8 +57,7 @@
     \alternative {
       \volta 1 { {{ template "rh2" }} }
       \volta 2 {
-        gis=''16 a b gis e d' c b | a8 %
-        \sSlur nb #'((wb . 4) (ww . 8) (wh . 3)) ( r) <a='' c e a> r |
+        gis=''16^\slurIn ( a b gis e d' c b | a8) r <a='' c e a> r |
       }
     }
   }
@@ -108,7 +107,7 @@
   e='8) r r {{ template "lh1" }} %
   c=4.( d8 | e4 f | g) r | r8 g4\( gis8 | a4. b8 | c4 d |
   e='8\) r r {{ template "lh1" }} %
-  e'='8 \sSlur nb #'((wb . 5)) ( r) r %
+  e'='8 \slurMan nin #'((wb . 5)) ( r) r %
   \clef treble <e=' gis d'>8 | <e a c> r <a,= e' a c> r \clef bass |
 
   {{ template "lh2" }} <e=, e'>8.( fis'16 e fis gis a | b c d8 c <e, b'>) |

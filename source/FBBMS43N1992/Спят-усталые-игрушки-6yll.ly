@@ -39,8 +39,7 @@
     \alternative {
       \volta 1 { \duo { <fis'=' a d>2. } { r4 b=8 a= r4 } r4 | }
       \volta 2 {
-        \hSpace <fis=' a d>4 \sSlur nb #'() ( <a a'>8)-. <b b'>-. %
-        <fis'='' a d>4-- r4 \bar "|."
+        <fis=' a d>4 <a a'>8-. <b b'>-. <fis'='' a d>4-- r4 \bar "|."
       }
     }
   }

@@ -26,10 +26,7 @@
         b='4 ais cis | fis,2. | b4\) b\( b | b2.~ | b4 a g | fis d cis |
         \alternative {
           \volta 1 { b=2.\) | }
-          \volta 2 {
-            \hSpace b=2._~ \sSlur nf #'((wb . 0) (ws . -2) (ww . 4.5)) ( |
-            b=2.) \bar "|."
-          }
+          \volta 2 { b=2._~ \slurMan nin #'() ( | b=2.) \bar "|." }
         }
       }
     } {

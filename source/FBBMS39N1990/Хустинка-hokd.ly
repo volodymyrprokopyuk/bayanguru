@@ -19,7 +19,7 @@
     <d=' f d'>8(\> <c ees g c> <bes e g bes> \af 8\! <c d fis a> |
     \alternative {
       \volta 1 { \af 2\! <bes= d g>2)\< | }
-      \volta 2 { \hSpace <bes= d g>2 \sSlur ub #'((wb . 4.5)) ( | }
+      \volta 2 { <bes= d g>2 \slurMan uin #'((wb . 4.5)) ( | }
     }
   }
 

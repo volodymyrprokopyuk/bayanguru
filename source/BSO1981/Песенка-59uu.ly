@@ -22,8 +22,8 @@
         \duo { e'='2 \codaMark 2 | } { d'='4 cis=' | }
       }
       \volta 2 {
-        \hSpace
-        f='8[-. \sSlur ub #'((wb . 3)) ( r16) d]( e8[)-. r16 cis] d='2 \fine \bar "||"
+        f='8[-. \slurMan uin #'((wb . 3)) ( r16) d]( e8[)-. r16 cis] %
+        d='2 \fine \bar "||"
       }
     }
   }
@@ -40,7 +40,7 @@
   \clef bass
   \key d \minor
   d=4-\stBass dm!_\aSta dm \rep 2 { a=,4( | d)-. dm! dm } bes( |
-  a=,4)-. e@M! a2 | a4-. \sSlur ub #'((wb . 3)) ( aM!) d= dm! |
+  a=,4)-. e@M! a2 | a4-. \slurMan uin #'((wb . 3)) ( aM!) d= dm! |
 
   {{ template "lh1" (w `g,=,4`) }} a@m! am4 |
   {{ template "lh1" (w `g=,4`) }} a@M! a=,4 |

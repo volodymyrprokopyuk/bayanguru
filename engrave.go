@@ -341,13 +341,6 @@ func engravePiece(
 ) error {
   // Piece print
   piece.print(w)
-  // Piece lint
-  if opt.lint {
-    err := lintPiece(w, piece)
-    if err != nil {
-      return err
-    }
-  }
   // Outdated PDF check
   piecePDF := filepath.Join(PieceDir, piece.File + ".pdf")
   pieceFile := filepath.Join(SourceDir, piece.Src, piece.File + ".ly")
@@ -365,6 +358,13 @@ func engravePiece(
       w, "%s %s\n", Blue("up-to-date"), BlueLight("%s", piecePDF),
     )
     return nil
+  }
+  // Piece lint
+  if opt.lint {
+    err := lintPiece(w, piece)
+    if err != nil {
+      return err
+    }
   }
   // Templates create
   tpl := tplPool.Get().(*template.Template)

@@ -26,13 +26,9 @@
     b='4 <b d>4~ 8) d,[( g b] | <c e>4 <c d>) r8 a[( c b] |
     \alternative {
       \volta 1 {
-        g='2~ g8) d[\< %
-        \sSlur nf #'((wb . 2.5) (ws . 1) (ww . 2) (wh . 1.9) (wd . 0.7)) ( %
-        g='8) \af 16.\! b='] |
+        g='2~ g8) d[\<^\slurOut ( g='8) \af 16.\! b='] |
       }
-      \volta 2 {
-        \hSpace <g=' b g'>2~ \sSlur nb #'((wb . 3.5)) ( 4) r \bar "|."
-      }
+      \volta 2 { <g=' b g'>2~^\slurIn ( 4) r \bar "|." }
     }
   }
 }

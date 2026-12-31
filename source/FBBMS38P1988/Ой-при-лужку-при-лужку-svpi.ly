@@ -14,8 +14,8 @@
   \repeat volta 2 {
     f'=''4(\mf f8 g ees4 d8 c | g'4 g8 f ees4 g) | f4.( ees8 d ees c4 |
     \alternative {
-      \volta 1 { g'=''2. d=''4) \sSlur nf #'((wb . 3.5) (ws . 7)) ( | }
-      \volta 2 { \hSpace g=''1) \bar "|." }
+      \volta 1 { g'=''2. d=''4) \slurMan nin #'((wb . 3.5) (ws . 9)) ( | }
+      \volta 2 { g=''1) \bar "|." }
     }
   }
 }
@@ -27,6 +27,6 @@
   \key g \minor
   bes=2\(-\frBass g | ees' d4 c | bes2 d4 f | ees2 d4 bes\) |
   r2 c'=''4\( bes8 a | g2 c4 bes | a f bes a |
-  g='2.\) \sSlur nf #'((wb . 2.5) (ws . 15)) ( r4 | g='1) |
+  g='2.\) \slurMan nin #'((ws . 17)) ( r4 | g='1) |
 }
 {{ end }}

@@ -18,11 +18,9 @@
     <c='' e>4( <b d>4. <a c>8 | <a c>4 <g b>4.) <a c>8 |
     <g=' b>4^( fis4.\> \af 8\! g8 |
     \alternative {
-      \volta 1 {
-        e='2)\p r8 e='8 \sSlur nb #'((wb . -1) (ws . 8)) ( |
-      }
+      \volta 1 { e='2)\p r8 e='8 \slurMan nin #'((ws . 6)) ( | }
       \volta 2 {
-        \hSpace e='2.)\p |
+        e='2.)\p |
         \duo { b'='4( cis dis='' | <g,='_~ b_~ e^~ >2.\> | \af 2\! 2) } %
         { b'='2. | s2. | s2 } r4 \bar "|."
       }

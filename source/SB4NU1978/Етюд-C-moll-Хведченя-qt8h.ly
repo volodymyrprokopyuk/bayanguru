@@ -19,7 +19,9 @@
       {{ template "rh1" }}
       \alternative {
         \volta 1 { c=''16 ees, g c g c ees g, c8\) r g='4 | }
-        \volta 2 { c=''16( g ees' c g' c, ees g c='''8) r r4 \bar "||" }
+        \volta 2 {
+          c=''16^\slurIn ( g ees' c g' c, ees g c='''8) r r4 \bar "||"
+        }
       }
     }
 
@@ -36,8 +38,7 @@
             \alternative {
               \volta 1 { ees,='16 c' g c ees, c' g c ees,4\) bes'='\sf | }
               \volta 2 {
-                \hSpace ees,='16\> %
-                \sSlur nb #'((wb . 4) (ws . 18) (ww . 7) (wh . 2)) ( %
+                ees,='16\>^\slurIn ( %
                 c'=''16 g c ees, c' g c \af 4\! ees,4) g='\sf \bar "||"
               }
             }

@@ -12,10 +12,7 @@
     b='4( a8[ c] b a |
     \alternative {
       \volta 1 { g='8 e b16 cis dis e fis g a ais=') | }
-      \volta 2 {
-        g='8 \sSlur ub #'((wb . 4) (ww . 3) (ws . 8) (wd . -2)) ( e %
-        b=2) \fermata \bar "|."
-      }
+      \volta 2 { g='8_\slurIn ( e b=2) \fermata \bar "|." }
     }
   }
 }

@@ -17,8 +17,7 @@
     {{ template "rh1" }} | g b4 g8( | {{ template "rh1" }}
     \alternative {
       \volta 1 {
-        g='8 b g %
-        \tuplet 3/2 { g='16[ \sSlur uf #'((wb . 2.5) (ww . 2)) ( a g='] | }
+        g='8 b g \tuplet 3/2 { g='16[_\slurOut ( a g='] | }
       }
       \volta 2 { g='8) b g=' r | }
     }

@@ -14,9 +14,9 @@
     b='8 c b b | a4) a8( c | a g e g |
     \alternative {
       \volta 1 {
-        a='4) a8 \sSlur nf #'((ww . 2)) ( e'='') \sSlur nf #'((ws . 4)) ( |
+        a='4) a8^\slurOut ( e'='') \slurMan nin #'((ws . 6)) ( |
       }
-      \volta 2 { \hSpace a,='4) \bar "|." }
+      \volta 2 { a,='4) \bar "|." }
     }
   }
 }

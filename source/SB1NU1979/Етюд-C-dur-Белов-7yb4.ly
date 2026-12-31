@@ -15,13 +15,8 @@
     f=''16) d( f g e) c( e g | d) b( d e c) a( c e |
     d=''16) a( b e d c b a |
     \alternative {
-      \volta 1 {
-        g='8) g' g16 g, %
-        \sSlur nf #'((wb . 0) (ww . 2.2) (wh . 2.8) (wd . 2)) ( a='16 b |
-      }
-      \volta 2 {
-        \hSpace g='8)\mf \sSlur nb #'((wb . 0)) ( g') c,='' r \bar "|."
-      }
+      \volta 1 { g='8) g' g16 g,^\slurOut ( a='16 b | }
+      \volta 2 { g='8)\mf^\slurIn ( g') c,='' r \bar "|." }
     }
   }
 }

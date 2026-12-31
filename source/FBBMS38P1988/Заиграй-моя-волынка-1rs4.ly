@@ -16,7 +16,7 @@
     c=''4.(\< \af 8\! c8 | f e d f |
     \alternative {
       \volta 1 { e=''4\> \af 4\! c) | }
-      \volta 2 { \hSpace e=''4 \sSlur nb #'((wb . 2.5)) ( <e='' c'>) \bar "|." }
+      \volta 2 { e=''4^\slurIn ( <e='' c'>) \bar "|." }
     }
   }
 }

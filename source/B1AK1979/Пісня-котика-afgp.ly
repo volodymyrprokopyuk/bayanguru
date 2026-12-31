@@ -9,7 +9,7 @@
     d=''8 d( c8.) c16( | b8) b( a8. g16) | fis8( d fis a |
     \alternative {
       \volta 1 { g='4) b=' | }
-      \volta 2 { \hSpace g='4 \sSlur ub #'() ( g='8) r \bar "|." }
+      \volta 2 { g='4_\slurIn ( g='8) r \bar "|." }
     }
   }
 }
@@ -19,9 +19,9 @@
 \relative {
   \clef bass
   \key g \major
-  c=8-\stBass a@m! d8 dM! | g, gM! b g@M |
-  c=8 a@m! d8 dM! | b g@M! d8 g@M |
+  c=8-\stBass a@m! d8 dM! | g, gM! b g@M! |
+  c=8 a@m! d8 dM! | b g@M! d8 g@M! |
   g,=,8 gM! a d@7! | b8 g@M! c8 a@m! |
-  d=8 dM! d d7! | g, gM! d' g@M | g,=,8 gM! g+gM r |
+  d=8 dM! d d7! | g, gM! d' g@M! | g,=,8 gM! g+gM r |
 }
 {{ end }}

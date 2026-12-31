@@ -27,11 +27,10 @@
       \volta 1 {
         <d='' f>8^\tATem <c e>) \duo { d''=''4 } { b'='8 a=' } %
         <c='' e>8( <b d> <a c>) <d f>( |
-        <c='' e>8 <b d> <a c> <gis b> a4.) a='8 \sSlur uf #'() ( |
+        <c='' e>8 <b d> <a c> <gis b> a4.) a='8_\slurOut ( |
       }
       \volta 2 {
-        \hSpace <d='' f>8) %
-        \sSlur nb #'((wb . 2.5) (ws . 7) (ww . 3.5) (wh . 1.5)) ( %
+        <d='' f>8)^\slurIn ( %
         <c='' e>8 <b_~ d>) <b f' a> \fermata <c e>8( <b d> <a c>) <d f>( |
         <c='' e>8\> <b d> <a c> <gis e'> \af 4.\! <a=' a'>4.) r8 \bar "|."
       }

@@ -13,7 +13,7 @@
       g=''16(-> a b8)-. e,16(-> fis g8)-. |
       \alternative {
         \volta 1 {
-          cis,=''16(-> d e8)-. a, a16[ \sSlur uf #'((ww . 2)) ( g=']) |
+          cis,=''16(-> d e8)-. a, a16[_\slurOut ( g=']) |
         }
         \volta 2 {
           cis=''16(-> d e8)-. <fis, d'>\f \fine \bar "!!" %
@@ -34,7 +34,7 @@
     <b=' d>8 <g b> <f a> <f b> | <e a> <e g>4-> 16 16 |
     \duo { g'='8 a16 g fis8 g=' | } { cis'='4 cis8 cis=' | }
     <b= g'>8 <b d>16 16 <b g'>8 <d b'> | \acc { dis'=''8 } e8 c a-. <c, fis>-. |
-    <b= a'>8-> <b g'>4-> a'16 \sSlur uf #'((ww . 2)) ( g=') \bar "||"
+    <b= a'>8-> <b g'>4-> a'16_\slurOut ( g=') \bar "||"
     \keyCancelChangeBar
     \key d \major
   }

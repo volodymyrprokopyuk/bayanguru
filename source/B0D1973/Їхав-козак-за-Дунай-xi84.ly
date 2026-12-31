@@ -21,8 +21,8 @@
     b='8 b b b | b d c b\) |
     {{ template "rh1" }}
     \alternative {
-      \volta 1 { a='4 b='\) | }
-      \volta 2 { \hSpace a='4 \sSlur nb #'((wb . 0.7)) ( r) \bar "|." }
+      \volta 1 { a='4 b='\) \slurMan nin #'((ws . 7)) ( | }
+      \volta 2 { a='4) r \bar "|." }
     }
   }
 }

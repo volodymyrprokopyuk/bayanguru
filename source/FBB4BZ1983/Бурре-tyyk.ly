@@ -11,7 +11,7 @@
     \alternative {
       \volta 1 { b='4) a-. g-. \af 4\! a-. | b2.\f c=''4-. | }
       \volta 2 {
-        \hSpace b='4\< \sSlur nb #'() ( a)-. g-. \af 4\! dis-. | e2.\f c4(\p |
+        b='4\<^\slurIn ( a)-. g-. \af 4\! dis-. | e2.\f c4(\p |
       }
     }
   }
@@ -22,10 +22,11 @@
     \alternative {
       \volta 1 {
         c=''4-. gis( a) e8( fis | g4) g-. a-. a-. |
-        fis='2. c='4\p \sSlur uf #'((wb . 4)) ( %
+        fis='2. c='4\p_\slurOut ( %
       }
       \volta 2 {
-        c'=''4)-. gis( a) d8(\< c | b4) a-. g-. \af 4\! dis-. | e='2.\f \bar "|."
+        c'=''4)-. gis( a) d8(\< c | b4) a-. g-. \af 4\! dis-. |
+        e='2.\f \bar "|."
       }
     }
   }
@@ -39,11 +40,11 @@
   \partial 4 { r4 | }
   dis=2(-\frBass e4) r | fis2( g4) e-. | dis-. cis( b cis | dis b) b-. r |
   b=,2( c4) r | e2( c4) b8( a | g4) fis-. e-. fis-. | b-. fis-. b,-. r |
-  g'=,4 \sSlur ub #'((wb . 3)) ( fis)-. b-. b-. | e-. b-. e,-. e'=( |
+  g'=,4_\slurIn ( fis)-. b-. b-. | e-. b-. e,-. e'=( |
 
   dis=4) b-. b-. a( | g) b-. b-. c( | b a8 b c4) cis-. | dis-. b-. b,-. r |
   b'=,2( c4) r | e2( c4) c8( dis | e4) e-. fis-. fis-. |
-  dis=4-. fis-. b,-. e \sSlur nf #'() ( | e2)( c4) b8( a |
+  dis=4-. fis-. b,-. e^\slurOut ( | e2)( c4) b8( a |
   g=,4) fis-. b-. b-. | e-. b-. e,=,-. %
 }
 {{ end }}

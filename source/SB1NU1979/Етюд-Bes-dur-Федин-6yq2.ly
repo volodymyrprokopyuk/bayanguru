@@ -15,10 +15,7 @@
     c=''16\( bes a g f ees d c |
     \alternative {
       \volta 1 { d='16 f c f bes, c d ees='\) | }
-      \volta 2 {
-        \hSpace d='16 \sSlur ub #'((wb . 4.5) (ws . 9) (ww . 4)) ( %
-        f='16 c f bes,=8) r \bar "|."
-      }
+      \volta 2 { d='16_\slurIn ( f='16 c f bes,=8) r \bar "|." }
     }
   }
 }
