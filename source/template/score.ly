@@ -271,12 +271,19 @@ markupInsideSlur = {
         #})
         (iota rows)))))
 
-#(define-markup-command (lyrRep layout props lyr n)
-  (markup? markup?)
+#(define-markup-command (lyrVerse layout props lines) (markup-list?)
+  (define (add line lines) ; A number repeats the line before it
+    (if (and (string? line) (string->number line) (pair? lines))
+      (cons
+        #{
+          \markup \line {
+            #(car lines) \hspace #3 \italic \concat { ( #line ) }
+          }
+        #}
+        (cdr lines))
+      (cons line lines)))
   (interpret-markup layout props
-    #{
-      \markup { \line { #lyr \hspace #3 \italic \concat { (#n) } } }
-    #}))
+    (make-column-markup (reverse (fold add '() lines)))))
 
 #(define-markup-command (lyrChorus layout props) ()
   (interpret-markup layout props
