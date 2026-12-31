@@ -81,43 +81,19 @@ segnoDS = \segnoRep \markup { D.S. \segno al \coda } "e poi la Coda"
 l = \bar "|" % For \timeAbbrev
 \defineBarLine "!!" #'("!!" "!!" "!!")
 
-keyCancelChangeBar = \once {
-  \override Score.BreakAlignment.break-align-orders =
-  #(make-vector 3 '(
-    left-edge
-    staff-ellipsis
-    cue-end-clef
-    ambitus
-    breathing-sign
-    signum-repetitionis
-    clef
-    cue-clef
-    key-cancellation
-    key-signature
-    staff-bar
-    time-signature
-    custos))
-  \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
-}
+% Bar line after key cancellation and key change
+keyCancelChangeBar = #(define-music-function () ()
+  #{
+    \once \breakAlignInsert #begin-of-line-invisible staff-bar after key-signature
+    \once \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
+  #})
 
-keyCancelBarChange = \once {
-  \override Score.BreakAlignment.break-align-orders =
-  #(make-vector 3 '(
-    left-edge
-    staff-ellipsis
-    cue-end-clef
-    ambitus
-    breathing-sign
-    signum-repetitionis
-    clef
-    cue-clef
-    key-cancellation
-    staff-bar
-    key-signature
-    time-signature
-    custos))
-  \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
-}
+% Bar line between key cancellation and key change
+keyCancelBarChange = #(define-music-function () ()
+  #{
+    \once \breakAlignInsert #begin-of-line-invisible staff-bar after key-cancellation
+    \once \override Staff.KeyCancellation.extra-spacing-width = #'(-1.5 . 0)
+  #})
 
 % Aliases
 acc = #acciaccatura
