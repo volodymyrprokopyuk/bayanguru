@@ -100,11 +100,11 @@ acc = #acciaccatura
 af = #after
 
 % Meter
-meter = #(define-music-function (scope moment beat)
-  ((symbol? 'Staff) fraction? list?)
+meter = #(define-music-function (scope base beat)
+  ((symbol? 'Staff) fraction? number-list?)
   #{
     \set #scope .beamExceptions = #'()
-    \set #scope .beatBase = #(/ (car moment) (cdr moment))
+    \set #scope .beatBase = #(/ (car base) (cdr base))
     \set #scope .beatStructure = #beat
   #})
 

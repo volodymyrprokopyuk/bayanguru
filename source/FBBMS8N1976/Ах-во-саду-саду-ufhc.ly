@@ -35,18 +35,23 @@
 \relative {
   \clef bass
   \key c \major
-  c@M!8[-\stBass a@m!8] f@M!8[ g@7!8] | c@M!8[ a@m!8] c@M!8[ f@M!8] |
-  a@m!8[ c@M!8] d@m!8[ e@7!8] | \rep 2 { a@m!8[ c@M!8] } |
-  d@m!4 e@m!4 | \rep 2 { a@m!8[ c@M!8] } | f@M!4 g@7!4 | c@M!8[ f@M!8] c@M!4 |
+  c@M!8[-\stBass a@m!8] f@M!8[ g@7!8] |
+  c@M!8[ a@m!8] c@M!8[ f@M!8] |
+  a@m!8[ c@M!8] d@m!8[ e@7!8] |
+  \rep 2 { a@m!8[ c@M!8] } |
+  d@m!4 e@m!4 | \rep 2 { a@m!8[ c@M!8] } |
+  f@M!4 g@7!4 | c@M!8[ f@M!8] c@M!4 |
 
-  e=8 c@M! f,8 g@7! | e'8 c@M! f,8 d@m! | g8 c@M! d'8 g@7! | c8 cM! b e@7! |
-  c=8 a@m! e8 e7! | a, am! f f7! | fis a@m! gis8 e@7! | a8 am! b=, g@7! |
+  e=8 c@M! f,8 g@7! | e'8 c@M! f,8 d@m! |
+  g=,8 c@M! d'8 g@7! | c8 cM! b e@7! |
+  c=8 a@m! e8 e7! | a, am! f f7! |
+  fis=,8 a@m! gis8 e@7! | a8 am! b=, g@7! |
 
   c=8-\puBass a b g | a g a b | c a b g | c d c b |
   a=,8 a g b | c c c c | a a g b | c g c=4 \clef treble |
 
   \key c \minor
-  \meter 1/2 #'(1)
+  \meter 1/2 1
   r8 ees''=''-\frBass d c | r f ees d | r g, aes g | r bes aes g |
   r8 ees'='' d c | r bes c d | r d( ees f | g f ees d) |
   c=''8( bes aes g) | bes( aes g f) | r g aes g | r g ees d |
