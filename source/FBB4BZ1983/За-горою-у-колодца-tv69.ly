@@ -17,7 +17,7 @@
   \time 2/4
   \repeat volta 2 {
     \duo {
-      d'='4(_\markup \dAlt p mp d | bes'8 bes a g | a f f4) |
+      d'='4( \dAlt "p" "mp" d | bes'8 bes a g | a f f4) |
       f='4( c' | bes8 bes a g | a2) | c4\mf c8( a | d) d( c bes |
       {{ template "rh1a" (w ``) }} | \af 2\! d'=''2\< |
       <a=' c>4\f c8( a | <bes d>8) 8( <a c> <g bes> |

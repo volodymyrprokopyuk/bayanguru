@@ -90,7 +90,7 @@
   }
 
   \repeat volta 2 {
-    <c,='' e g c>8_\markup \dAlt f p \arpeggio %
+    <c,='' e g c>8 \dAlt "f" "p" \arpeggio %
     {{ template "t1" (w `g'=''16( a g`) }} f8)-. e-. |
     {{ template "t1" (w `e=''16( f e`) }} d8) %
     {{ template "t1" (w `d=''16( e d`) }} c8) |

@@ -9,7 +9,7 @@
   \key c \major
   \time 3/8
   \repeat volta 2 {
-    <c''='' g'>8(_\markup \dAlt p pp f) e | <b d>( e) f |
+    <c''='' g'>8( \dAlt "p" "pp" f) e | <b d>( e) f |
     <g,=' e'>8( f') g | <b, d>4. | <c g'>8( f) e |
     <b=' d>8( e) f | <g, e'>( f') <b, d> | c=''4. |
   }
@@ -24,14 +24,14 @@
 
   \repeat volta 2 {
     \ottava #1
-    g=''16(_\markup \dAlt mf p f' d b g b | c d e f g e) |
+    g=''16( \dAlt "mf" "p" f' d b g b | c d e f g e) |
     e='''16( f d b g b | c d e c b a) | g( f' d b g b | c d e f g e) |
     e='''16( f d b g b | c='''4) r8 |
     \ottava #0
   }
 
   \repeat volta 2 {
-    <c,='' g'>8(_\markup \dAlt p pp f) e | <b d>( e) f |
+    <c,='' g'>8( \dAlt "p" "pp" f) e | <b d>( e) f |
     <g,=' e'>8( f') g | <b, d>4. | <c g'>8( f) e | <b d>( e) f |
     <g,=' e'>8( f') <b, d> | c=''4. |
   }
@@ -45,7 +45,7 @@
   }
 
   \repeat volta 2 {
-    <g,=' c e g>8(_\markup \dAlt mf p <d' f>) \arpeggio <c e> |
+    <g,=' c e g>8( \dAlt "mf" "p" <d' f>) \arpeggio <c e> |
     <b=' d>8( <c e>) <d f> | <c e>( <d f>) <e g> | <b d>4. |
     <g=' c e g>8( <d' f>) \arpeggio <c e> |
     <b=' d>8( <c e>) <d f> | <c e>( <d f>) <f, b d> | <e=' g c>4. |

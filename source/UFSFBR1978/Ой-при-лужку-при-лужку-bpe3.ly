@@ -10,7 +10,7 @@
   \time 4/4
   \repeat segno 2 {
     \volta 1
-    g'='4_\markup \dAlt mf p d' bes d | c g8 a bes4. a8 |
+    g'='4 \dAlt "mf" "p" d' bes d | c g8 a bes4. a8 |
     g='4 d' bes d | c g8 a bes='2 |
     \repeat volta 2 {
       <d='' f>4 4 <c ees> <bes d>8 <a c> |

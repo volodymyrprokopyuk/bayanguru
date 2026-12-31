@@ -5,7 +5,7 @@
   \key a \minor
   \time 2/4
   \repeat volta 2 {
-    f'='16(_\markup \dAlt p mf e f e f e a c | f, e f e f e gis b) |
+    f'='16( \dAlt "p" "mf" e f e f e a c | f, e f e f e gis b) |
     f='16( e f e f e gis b | f e f e f e a c) |
     bes='16( a bes a bes a cis e | bes\< a bes a bes a d \af 16\! f) |
     \alternative {

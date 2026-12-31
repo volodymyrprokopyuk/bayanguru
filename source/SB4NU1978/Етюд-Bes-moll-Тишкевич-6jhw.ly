@@ -42,7 +42,7 @@
     \volta 2
     \repeat volta 2 {
       \undo \omit TupletNumber
-      <des,='' f des'>4_\markup \dAlt f p <des f bes> |
+      <des,='' f des'>4 \dAlt "f" "p" <des f bes> |
       <des='' f aes>4~ 8 r | <c ges' aes>4 <c ges' bes> |
       <c='' ges' c>4~ 8 r | <c ees ges c>4 <c ees ges bes> |
       <c='' f aes>4~ 8 r | <des f bes>4 <des fes g> |

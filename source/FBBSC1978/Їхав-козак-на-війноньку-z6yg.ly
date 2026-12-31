@@ -8,7 +8,7 @@
   c=''4\(\mf c8 d | e4 d8 c | d4 g | e=''2\) |
 
   \repeat volta 2 {
-    f=''4(_\markup \dAlt f p e8 d | e4 c) | d( c8 b | c4 a) |
+    f=''4( \dAlt "f" "p" e8 d | e4 c) | d( c8 b | c4 a) |
     a='4 a'8\( f | e[ d c b] | a2~ | a='4\) r |
   }
 }

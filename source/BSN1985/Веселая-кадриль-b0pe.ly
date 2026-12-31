@@ -31,10 +31,10 @@
   }
 
   \repeat volta 2 {
-    <ees='' g>16(->_\markup \dAlt p f <f aes> <ees g>8)-. r8 8 |
+    <ees='' g>16(-> \dAlt "p" "f" <f aes> <ees g>8)-. r8 8 |
     \rep 2 { <g='' bes>8(-> <f aes>) aes,16( bes aes='8) | }
     <f'='' aes>8(->\< <ees g>) c16 d ees \af 16\! f |
-    <ees='' g>16(->_\markup \dAlt f p <f aes> <ees g>8)-. r8 8 |
+    <ees='' g>16(-> \dAlt "f" "p" <f aes> <ees g>8)-. r8 8 |
     <g='' bes>8(-> <f aes>) aes,16( bes aes8) |
     <g'='' bes>8 <f aes> g16 f ees d |
     \alternative {

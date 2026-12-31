@@ -43,13 +43,14 @@ aPes = \markup \italic pesante
 dCre = \markup \lower #3 \italic "cresc."
 dDim = \markup \lower #3 \italic "dim."
 
-#(define-markup-command (dAlt layout props d1 d2) (markup? markup?)
-  (interpret-markup layout props
+dAlt = #(define-event-function (d1 d2) (markup? markup?)
+  (make-dynamic-script
     #{
       \markup \concat {
-        \dynamic #d1 \bold \italic ( \dynamic #d2 \bold \italic )
+        #d1 \normal-text \bold \italic ( #d2 \normal-text \bold \italic )
       }
-    #}))
+    #}
+))
 
 % Tempo
 tRit = "rit."

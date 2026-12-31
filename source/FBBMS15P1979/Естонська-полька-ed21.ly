@@ -6,7 +6,7 @@
   \time 2/4
   \meter 1/2 #'(1)
   \repeat volta 2 {
-    d'='8\<_\markup \dAlt mf pp g <d b'> \af 8\! <e d'> |
+    d'='8\< \dAlt "mf" "pp" g <d b'> \af 8\! <e d'> |
     <f=' d'>8(\>_\aSta <fis c'>)-. a \af 8\! fis | d\< fis a <a c> |
     <ais=' e'>8(\> <b d>)-. b \af 8\! g | d\< g <d b'> \af 8\! <e d'> |
     <f=' d'>8\> <fis c'> a \af 8\! fis | d\< fis <fis a> \af 8\! <e c'> |
