@@ -12,12 +12,12 @@
   \duo {
     {{ template "rh1a" (w `d'='4\mf` `a=4->`) }}
     {{ template "rh1a" (w `d'=''4` `a='4->`) }}
-    a='4\p e'_\dCre <a, d>2-- | cis8\f e cis e d cis b a |
+    cis=''8\p e cis_\dCre e d e fis4-- | cis8\f e cis e d cis b a |
     fis'=''8 a fis a g a b d | fis,4 e d=''2-> \bar "|."
   } {
-    s4 cis'='4 c b | a g fis s4 | s4 cis''8 d, c' d, b' d, |
-    a'='8 d, g d fis d s4 | cis8 e cis e d e fis4-- | s4 e fis2-- |
-    d'=''4 c b8 a g4 | a b8 cis d=''2-> |
+    s4 cis'='4 c b | a g fis s4 | s4 cis''4 c b |
+    a='4 g fis8 d s4 | a' e a2-- | a4 e fis2-- |
+    d'=''4 c b g' | a, b8 cis d=''2-> |
   }
 }
 {{ end }}
