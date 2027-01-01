@@ -3,6 +3,8 @@ package bayanguru
 import (
 	"context"
 	"errors"
+	"fmt"
+	"regexp"
 
 	"github.com/urfave/cli/v3"
 )
@@ -115,7 +117,7 @@ func engraveCmd() *cli.Command {
   return cmd
 }
 
-var queries = map[string]string{
+var queryMap = map[string]string{
   "tit": "piece title",
   "com": "piece composer",
   "arr": "piece arranger",
@@ -133,28 +135,35 @@ var queries = map[string]string{
 }
 
 func buildQueries(cmd *cli.Command) map[string]string {
-  qs := map[string]string{}
-  for name := range queries {
+  queries := map[string]string{}
+  for name := range queryMap {
     query := cmd.String(name)
     if query != "" {
-      qs[name] = query
+      queries[name] = query
     }
   }
-  return qs
+  return queries
 }
+
+var reSortKey = regexp.MustCompile(`^(?:tit|com|lvl|rnd)$`)
 
 func playAction(ctx context.Context, cmd *cli.Command) error {
   // Options read
   sort := cmd.String("sort")
   list := cmd.Bool("list")
+  ignorePlayed := cmd.Bool("ignore-played")
+  // Options check
+  if !reSortKey.MatchString(sort) {
+    return fmt.Errorf("invalid sort key %s", sort)
+  }
   // Options create
   opt := &playOpt{
     ids: cmd.Args().Slice(),
+    queries: buildQueries(cmd),
     sort: sort,
     list: list,
+    ignorePlayed: ignorePlayed,
   }
-  // Queries build
-  opt.queries = buildQueries(cmd)
   // Pieces play
   return play(opt)
 }
@@ -163,25 +172,27 @@ func playCmd() *cli.Command {
   cmd := &cli.Command{
     Name: "play",
     Usage: "Play pieces from catalog",
-    Description: "Play command searches, lists, and plays pieces",
+    Description: "Play command queries, sorts, lists, and plays pieces",
     ArgsUsage:
 `
-   bayanguru play pieces... [--query...] [--sort tit|com|lvl|rnd] [--list]`,
+   bayanguru play pieces... [--query...] [--sort tit|com|lvl|rnd] [--list] [--ignore-played]`,
     Action: playAction,
   }
   cmd.Flags = []cli.Flag{
     &cli.StringFlag{
       Name: "sort",
-      Usage: "sort or randomize pieces",
-      Aliases: []string{"s"},
+      Usage: "sort by title (tit), composer (com), level (lvl), or randomize (rnd) pieces",
     },
     &cli.BoolFlag{
       Name: "list",
       Usage: "list pieces without playing",
-      Aliases: []string{"l"},
+    },
+    &cli.BoolFlag{
+      Name: "ignore-played",
+      Usage: "do not track played pieces",
     },
   }
-  for name, usage := range queries {
+  for name, usage := range queryMap {
     flag := &cli.StringFlag{Name: name, Usage: usage}
     cmd.Flags = append(cmd.Flags, flag)
   }
