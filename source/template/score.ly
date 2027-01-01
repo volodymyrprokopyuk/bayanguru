@@ -131,7 +131,7 @@ trio = #(define-music-function (vone vtwo vthree)
     >>
   #})
 
-% Volta in and out slurs
+% In, out, and manual slurs in volta
 #(define (repeat-bar? col)
   (any (lambda (grob)
     (and (grob::has-interface grob 'bar-line-interface)
@@ -204,39 +204,23 @@ slurMan = #(define-music-function (dir prs mus) (symbol? alist? ly:music?)
       (map (lambda (x y) (cons x (* sign y))) xs (if back (reverse ys) ys))
       mus)))
 
-% Turns
-markupInsideSlur = {
-  \once \override TextScript.outside-staff-priority = ##f
-  \once \override TextScript.avoid-slur = #'inside
-}
-
-#(define-markup-command (uTurn layout props up) (markup?)
-  (interpret-markup layout props
+% Turns with an accidental above or below
+#(define (alt-turn order)
+  (define-music-function (note) (ly:music?)
+    (set! (ly:music-property note 'force-accidental) #t)
     #{
-      \markup \center-column {
-         \raise #-1 \teeny #up
-         \musicglyph "scripts.turn"
+      \once {
+        \set suggestAccidentals = ##t
+        \override AccidentalSuggestion.outside-staff-priority = ##f
+        \override AccidentalSuggestion.avoid-slur = #'inside
+        \override AccidentalSuggestion.font-size = #-3
+        \override AccidentalSuggestion.script-priority = #order
+        \hideNotes
       }
+      #note \turn \noBeam
     #}))
-
-#(define-markup-command (dTurn layout props down) (markup?)
-  (interpret-markup layout props
-    #{
-      \markup \center-column {
-        \musicglyph "scripts.turn"
-        \lower #-1 \teeny #down
-      }
-    #}))
-
-#(define-markup-command (udTurn layout props up down) (markup? markup?)
-  (interpret-markup layout props
-    #{
-      \markup \center-column {
-        \raise #-1 \teeny #up
-        \musicglyph "scripts.turn"
-        \lower #-1 \teeny #down
-      }
-    #}))
+upTurn = #(alt-turn 1)
+downTurn = #(alt-turn -1)
 
 % Lyrics
 #(define-markup-list-command (lyrColumns layout props cols args)

@@ -3,8 +3,8 @@
 {{ end }}
 
 {{ define "lh1" }}
-  b=,8[ g@7! g78 g7] b[ g@7 g78 g7] | c8 cM! cM cM c cM cM cM |
-  e=8[ c@M! cM8 cM] e[ c@M cM8 cM] | f[ d@m! dm8 dm] f=[ d@m dm8 dm] |
+  b=,8[ g@7! g78 g7] b[ g@7! g78 g7] | c8 cM! cM cM c cM! cM cM |
+  e=8[ c@M! cM8 cM] e[ c@M! cM8 cM] | f[ d@m! dm8 dm] f=[ d@m! dm8 dm] |
 {{ end }}
 
 {{ define "rightHand" }}
@@ -16,8 +16,8 @@
   \repeat volta 2 {
     {{ template "t1" (w `c''=''1\(\p` `b16( c` `d2)\)`) }} r2 |
     {{ template "t1" (w `d=''1\(` `c16( d` `e2)\)`) }} r8 g,\( c e |
-    \af 4. { \markupInsideSlur <>^\markup \dTurn \sharp } %
-    g=''2 c8 g f e | \acc { f=''8 } e d d4 \acc { e=''8 } d'4. c8\) |
+    \af 4. \downTurn fis=''8 g=''2 c8 g f e |
+    \acc { f=''8 } e d d4 \acc { e=''8 } d'4. c8\) |
     b=''2\( \trill \acc { a=''16 b } d8 c a fis |
     a=''2-> \acc { gis=''16 a b a } g8\) fis( f d='') |
   }
@@ -44,16 +44,16 @@
 \relative {
   \clef bass
   \key c \major
-  c=8(-\stBass cM!) cM cM c( cM) cM cM |
-  b=,8[( g@7!) g78 g7] b[_\aSim g@7 g78 g7] | {{ template "lh1" }}
+  c=8(-\stBass cM!) cM cM c( cM!) cM cM |
+  b=,8[( g@7!) g78 g7] b[_\aSim g@7! g78 g7] | {{ template "lh1" }}
   g,=,8 gM! gM gM d' d7! d7 d7 | g,=,[ d@7! d78 d7] g+gM! r r4 |
 
-  b=,8[ g@7! g78 g7] b[ g@7 g78 g7] | c cM! cM cM c cM cM cM |
-  d=8 d7! d7 d7 d d7 d7 d7 | g, gM! gM gM g gM gM gM |
-  b=,8[ g@7! g78 g7] b[ g@7 g78 g7] | c8[ a@m! am8 am] c[ a@m am8 am] |
+  b=,8[ g@7! g78 g7] b[ g@7! g78 g7] | c cM! cM cM c cM! cM cM |
+  d=8 d7! d7 d7 d d7! d7 d7 | g, gM! gM gM g gM! gM gM |
+  b=,8[ g@7! g78 g7] b[ g@7! g78 g7] | c8[ a@m! am8 am] c[ a@m! am8 am] |
   d=8[ g@M! gM8 gM] d= dM! dM dM | g+gM! r gM r c@M! r8 g@7! r8 |
 
-  c=8 cM! cM cM c cM cM cM | b[ g@7! g78 g7] b[ g@7 g78 g7] |
+  c=8 cM! cM cM c cM! cM cM | b[ g@7! g78 g7] b[ g@7! g78 g7] |
   {{ template "lh1" }} | g,=,8[ c@M! cM8 cM] g g7! g7 g7 |
   g=,8 g7! g7 g7 c+cM!4 r |
 }
