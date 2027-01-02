@@ -2,6 +2,7 @@ package bayanguru
 
 import (
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"regexp"
 	"slices"
@@ -11,168 +12,93 @@ import (
 	"golang.org/x/text/language"
 )
 
-func containsAny(form, query []string) bool {
-  return slices.ContainsFunc(form, func(frm string) bool {
-    return slices.Contains(query, frm)
-  })
-}
-
-func makeQueryMatch(query string) (func(string) bool, error) {
-  invert := strings.HasPrefix(query, "^")
-  query = strings.ReplaceAll(query, "^", "")
-  // Union of query values
-  query = strings.ReplaceAll(query, ",", "|") // --org ukr,rus => ukr || rus
-  query = fmt.Sprintf("(?i:%s)", query) // Case insensitive
-  reQuery, err := regexp.Compile(query)
-  if err != nil {
-    return nil, err
+func queryPiecesByID(
+  pieceMap map[string]*Piece, pieceIDs []string,
+) ([]*Piece, error) {
+  if len(pieceIDs) == 0 {
+    return slices.Collect(maps.Values(pieceMap)), nil
   }
-  match := func(subject string) bool {
-    m := reQuery.MatchString(subject)
-    // Global invert of query values
-    if invert { // --org ^ukr,rus => not (ukr || rus)
-      return !m
+  var pieces []*Piece
+  seen := map[string]bool{}
+  for _, pieceID := range pieceIDs {
+    if seen[pieceID] {
+      return nil, fmt.Errorf("%s: duplicate piece ID", pieceID)
     }
-    return m
+    seen[pieceID] = true
+    piece, exist := pieceMap[pieceID]
+    if !exist {
+      return nil, fmt.Errorf("%s: piece ID not found", pieceID)
+    }
+    pieces = append(pieces, piece)
   }
-  return match, nil
-}
-
-func makePieceMatch(queries map[string]string) (func(*Piece) bool, error) {
-  var ms []func(piece *Piece) bool
-  for name, query := range queries {
-    match, err := makeQueryMatch(query)
-    if err != nil {
-      return nil, err
-    }
-    switch name {
-    case "tit":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Tit)
-      })
-    case "com":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Com)
-      })
-    case "arr":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Arr)
-      })
-    case "art":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Art)
-      })
-    case "aut":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Aut)
-      })
-    case "lcs":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Lcs)
-      })
-    case "org":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Org)
-      })
-    case "sty":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Sty)
-      })
-    case "gnr":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Gnr)
-      })
-    case "ton":
-      ms = append(ms, func(piece *Piece) bool {
-        return slices.ContainsFunc(piece.Ton, match)
-      })
-    case "frm":
-      ms = append(ms, func(piece *Piece) bool {
-        return slices.ContainsFunc(piece.Frm, match)
-      })
-    case "bss":
-      ms = append(ms, func(piece *Piece) bool {
-        return slices.ContainsFunc(piece.Bss, match)
-      })
-    case "lvl":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Lvl)
-      })
-    case "ens":
-      ms = append(ms, func(piece *Piece) bool {
-        return match(piece.Ens)
-      })
-    }
-  }
-  match := func(piece *Piece) bool {
-    // Intersection of queries
-    for _, match := range ms { // --org && --bss
-      if !match(piece) {
-        return false
-      }
-    }
-    return true
-  }
-  return match, nil
+  return pieces, nil
 }
 
 func queryPieces(
-  pieces map[string]*Piece, queries map[string]string,
+  pieceMap map[string]*Piece, queries map[string]string,
 ) error {
-  match, err := makePieceMatch(queries)
-  if err != nil {
-    return err
-  }
-  for id, piece := range pieces {
-    if !match(piece) {
-      delete(pieces, id)
+  // Intersection of queries: --org && --sty
+  for name, query := range queries {
+    // Invert of all query terms: --org ^ukr,rus => not (ukr || rus)
+    query, invert := strings.CutPrefix(query, "^")
+    // Union of all query terms: --org ukr,rus => ukr || rus
+    query = strings.ReplaceAll(query, ",", "|")
+    // Case insensitive search
+    reQuery, err := regexp.Compile("(?i:" + query + ")")
+    if err != nil {
+      return fmt.Errorf("invalid query --%s: %w", name, err)
     }
+    maps.DeleteFunc(pieceMap, func(_ string, piece *Piece) bool{
+      match := slices.ContainsFunc(piece.project(name), reQuery.MatchString)
+      return match == invert
+    })
   }
   return nil
 }
 
-func sortByTit(piece *Piece) string {
+func sortByTit(piece *Piece) []string {
   // Sort studies by composer, then by title
   if piece.Gnr == Study {
     return sortByCom(piece)
   }
   // Sort by title, then by composer or arranger
-  return piece.Tit + sortByCom(piece)
+  return []string{piece.Tit, composer(piece), piece.ID}
 }
 
-func sortByCom(piece *Piece) string {
+func sortByCom(piece *Piece) []string {
   // Sort by composer or arranger, then by title
-  if len(piece.Com) > 3 {
-    return string([]rune(piece.Com)[3:]) + piece.Tit
-  }
-  if len(piece.Arr) > 3 {
-    return string([]rune(piece.Arr)[3:]) + piece.Tit
-  }
-  return piece.Tit
+  return []string{composer(piece), piece.Tit, piece.ID}
 }
 
-func sortByLvl(piece *Piece) string {
+func sortByLvl(piece *Piece) []string {
   // Sort by level, then by title
-  return piece.Lvl + sortByTit(piece)
+  return append([]string{piece.Lvl}, sortByTit(piece)...)
 }
 
-var sortMap = map[string]func(*Piece) string{
+var sortMap = map[string]func(*Piece) []string{
   "tit": sortByTit,
   "com": sortByCom,
   "lvl": sortByLvl,
 }
 
-var collator = collate.New(language.Und)
-
-func sortPieces(pieces []*Piece, sortKey func(*Piece) string) {
-  slices.SortStableFunc(pieces, func(a, b *Piece) int {
-    return collator.CompareString(sortKey(a), sortKey(b))
+func sortPieces(pieces []*Piece, sortKeys func(*Piece) []string) {
+  collator := collate.New(language.Ukrainian)
+  slices.SortFunc(pieces, func(a, b *Piece) int {
+    return slices.CompareFunc(
+      sortKeys(a), sortKeys(b), collator.CompareString,
+    )
   })
 }
 
 func shufflePieces(pieces []*Piece) {
   rand.Shuffle(len(pieces), func(i, j int) {
     pieces[i], pieces[j] = pieces[j], pieces[i]
+  })
+}
+
+func containsAny(form, query []string) bool {
+  return slices.ContainsFunc(form, func(frm string) bool {
+    return slices.Contains(query, frm)
   })
 }
 

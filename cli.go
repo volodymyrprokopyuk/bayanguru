@@ -152,10 +152,6 @@ func playAction(ctx context.Context, cmd *cli.Command) error {
   sort := cmd.String("sort")
   list := cmd.Bool("list")
   ignorePlayed := cmd.Bool("ignore-played")
-  // Options check
-  if !reSortKey.MatchString(sort) {
-    return fmt.Errorf("invalid sort key %s", sort)
-  }
   // Options create
   opt := &playOpt{
     ids: cmd.Args().Slice(),
@@ -163,6 +159,13 @@ func playAction(ctx context.Context, cmd *cli.Command) error {
     sort: sort,
     list: list,
     ignorePlayed: ignorePlayed,
+  }
+  // Options check
+  if len(opt.ids) > 0 && len(opt.queries) > 0 {
+    return errors.New("piece IDs and queries cannot be combined")
+  }
+  if opt.sort != "" && !reSortKey.MatchString(opt.sort) {
+    return fmt.Errorf("invalid sort key %s", opt.sort)
   }
   // Pieces play
   return play(opt)
@@ -189,7 +192,7 @@ func playCmd() *cli.Command {
     },
     &cli.BoolFlag{
       Name: "ignore-played",
-      Usage: "do not track played pieces",
+      Usage: "include already played and stop tracking new played pieces",
     },
   }
   for name, usage := range queryMap {

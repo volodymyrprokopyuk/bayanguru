@@ -1,6 +1,7 @@
 package bayanguru
 
 import (
+	"cmp"
 	"fmt"
 	"io"
 	"regexp"
@@ -84,7 +85,13 @@ func lyricsFile(tit string) string {
   return kebab + ".ly"
 }
 
-var reCleanStudyComposer = regexp.MustCompile(`.?\pL\.`)
+var reCleanInitials = regexp.MustCompile(`–?\pL+\.`)
+
+func composer(piece *Piece) string {
+  lastName := cmp.Or(piece.Com, piece.Arr)
+  clean := reCleanInitials.ReplaceAllString(lastName, "")
+  return strings.TrimSpace(clean)
+}
 
 func (p *Piece) augment() {
   // Subtitle (sub)
@@ -109,11 +116,44 @@ func (p *Piece) augment() {
   }
   // Score file
   if p.Gnr == Study {
-    com := reCleanStudyComposer.ReplaceAllLiteralString(p.Com, "")
-    p.File = scoreFile(p.Tit + com, p.ID)
+    p.File = scoreFile(p.Tit + " " + composer(p), p.ID)
   } else {
     p.File = scoreFile(p.Tit, p.ID)
   }
+}
+
+func (p *Piece) project(name string) []string {
+  switch name {
+  case "tit":
+    return []string{p.Tit}
+  case "com":
+    return []string{p.Com}
+  case "arr":
+    return []string{p.Arr}
+  case "art":
+    return []string{p.Art}
+  case "aut":
+    return []string{p.Aut}
+  case "lcs":
+    return []string{p.Lcs}
+  case "org":
+    return []string{p.Org}
+  case "sty":
+    return []string{p.Sty}
+  case "gnr":
+    return []string{p.Gnr}
+  case "ton":
+    return p.Ton
+  case "frm":
+    return p.Frm
+  case "bss":
+    return p.Bss
+  case "lvl":
+    return []string{p.Lvl}
+  case "ens":
+    return []string{p.Ens}
+  }
+  return nil
 }
 
 func (p *Piece) describe() {

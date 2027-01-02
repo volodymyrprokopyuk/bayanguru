@@ -35,7 +35,7 @@ func copyFile(src, dst string) error {
     return err
   }
   file, err := os.OpenFile(
-    dst, os.O_WRONLY | os.O_CREATE | os.O_EXCL, 0o644,
+    dst, os.O_CREATE | os.O_WRONLY | os.O_EXCL, 0o644,
   )
   if err != nil {
     return err
@@ -490,25 +490,10 @@ func engrave (opt *engraveOpt) error {
   // if opt.engraveBook {
   //   return engraveBooks(books, opt)
   // }
-  // Pieces filter by ID
-  var pieces []*Piece
-  if len(opt.ids) == 0 {
-    for _, piece := range pieceMap {
-      pieces = append(pieces, piece)
-    }
-  } else {
-    seen := map[string]bool{}
-    for _, pieceID := range opt.ids {
-      if seen[pieceID] {
-        return fmt.Errorf("%s: duplicate piece ID", pieceID)
-      }
-      seen[pieceID] = true
-      piece, exist := pieceMap[pieceID]
-      if !exist {
-        return fmt.Errorf("%s: piece ID not found", pieceID)
-      }
-      pieces = append(pieces, piece)
-    }
+  // Pieces query by ID
+  pieces, err := queryPiecesByID(pieceMap, opt.ids)
+  if err != nil {
+    return err
   }
   // Pieces engrave
   return engravePieces(pieces, opt)

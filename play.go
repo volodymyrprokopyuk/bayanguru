@@ -2,6 +2,7 @@ package bayanguru
 
 import (
 	"errors"
+	"fmt"
 	"os"
 	"os/exec"
 	"path/filepath"
@@ -34,7 +35,7 @@ func openPiece(piece *Piece) error {
 
 func trackPlayed(pieceID string) error {
   file, err := os.OpenFile(
-    PlayedFile, os.O_WRONLY | os.O_CREATE, 0o644,
+    PlayedFile, os.O_CREATE | os.O_WRONLY | os.O_APPEND, 0o644,
   )
   if err != nil {
     return err
@@ -54,28 +55,33 @@ func play(opt *playOpt) error {
     return err
   }
   // Pieces query
-  if len(opt.queries) > 0 {
-    queryErr := queryPieces(pieceMap, opt.queries)
-    if queryErr != nil {
-      return queryErr
-    }
+  err = queryPieces(pieceMap, opt.queries)
+  if err != nil {
+    return err
   }
-  // Pieces filter played
-  if !opt.ignorePlayed {
+  // Pieces filter played, except when explicit IDs
+  if !opt.ignorePlayed && len(opt.ids) == 0 {
     filterErr := filterPlayed(pieceMap)
     if filterErr != nil {
       return filterErr
     }
   }
-  // Pieces sort
-  var pieces []*Piece
-  for _, piece := range pieceMap {
-    pieces = append(pieces, piece)
+  // Pieces query by ID
+  pieces, err := queryPiecesByID(pieceMap, opt.ids)
+  if err != nil {
+    return err
   }
+  if len(pieces) == 0 {
+    fmt.Printf("%s\n", YellowLight("no pieces to play"))
+    return nil
+  }
+  // Pieces sort
   if opt.sort == "rnd" {
     shufflePieces(pieces)
   } else if opt.sort != "" {
     sortPieces(pieces, sortMap[opt.sort])
+  } else if len(opt.ids) == 0 {
+    sortPieces(pieces, sortByTit) // Default sort by title
   }
   // Pieces list and play
   for _, piece := range pieces {
@@ -84,7 +90,7 @@ func play(opt *playOpt) error {
       // Piece open
       openErr := openPiece(piece)
       if openErr != nil {
-        return openErr
+        return fmt.Errorf("%s: %w", piece.ID, openErr)
       }
       // Piece track played
       if !opt.ignorePlayed {

@@ -14,7 +14,7 @@ pieces:
       arr: М. Чайкін, src: BTBC1936,
       org: blr, sty: flk, gnr: sng, ton: ami, frm: vo2, bss: stb, lvl: elb }
   # BTB1989
-  - { id: 2q9x, tit: "Крижaчок", sub: blrfd,
+  - { id: 2q9x, tit: "Крижачок", sub: blrfd,
       arr: А. Стоянов, src: BTB1989,
       org: blr, sty: flk, gnr: dnc, ton: cmj, frm: var, bss: stb, lvl: elb }
   # School
