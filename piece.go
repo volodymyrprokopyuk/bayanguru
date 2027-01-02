@@ -221,6 +221,7 @@ var (
   )
   reLvl = regexp.MustCompile(`^(?:el|in|pr|vi)[abc]$`)
   reEns = regexp.MustCompile(`^(?:sol|duo|vc1|vc2)$`)
+  reMixedAlpha = regexp.MustCompile(`[a-zA-Z]\p{Cyrillic}|\p{Cyrillic}[a-zA-Z]`)
 )
 
 func (p *Piece) check() error {
@@ -268,6 +269,11 @@ func (p *Piece) check() error {
   }
   if !reEns.MatchString(p.Ens) {
     return fmt.Errorf("%s: invalid ensemble: %s", p.ID, p.Ens)
+  }
+  for _, text := range []string{p.Tit, p.Sub, p.Com, p.Arr, p.Aut, p.Lyr} {
+    if reMixedAlpha.MatchString(text) {
+      return fmt.Errorf("%s: mixed Cyrillic and Latin letters: %s", p.ID, text)
+    }
   }
   return nil
 }

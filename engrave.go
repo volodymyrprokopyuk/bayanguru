@@ -311,6 +311,14 @@ func templatePiece(
       piece.Lyrics = w.String()
     }
   }
+  // rg -no '\w*(?:[a-zA-Z]\p{Cyrillic}|\p{Cyrillic}[a-zA-Z])\w*' source/lyrics
+  if piece.Lyrics != "" {
+    if reMixedAlpha.MatchString(piece.Lyrics) {
+      return fmt.Errorf(
+        "%s: mixed Cyrillic and Latin letters in lyrics", piece.ID,
+      )
+    }
+  }
   return nil
 }
 
